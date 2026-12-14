@@ -64,7 +64,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   assert.ok(oceanicLight.primary.$extensions['com.greglum.kuroform'].oklch)
 
   const manifest = JSON.parse(readFileSync(resolve(ROOT, 'tokens/dist/manifest.json'), 'utf8'))
-  assert.equal(manifest.roles.length, 37)
+  assert.equal(manifest.roles.length, 40)
   assert.ok(manifest.accessibility.slate.darkHighContrast.minTextContrastWcag >= 7.0)
   assert.ok(manifest.accessibility.oceanic.light.apcaBodyOnSurface >= 90)
 
@@ -77,7 +77,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   for (const surface of SURFACES) {
     for (const mode of ['light', 'lightHighContrast']) {
       const palette = source.surfaces[surface][mode]
-      for (const role of ['primary', 'accent', 'success', 'warning', 'danger']) {
+      for (const role of ['primary', 'accent', 'success', 'warning', 'danger', 'warm']) {
         const ratio = contrastRatio(palette[role], blend15(palette[role], palette.muted))
         assert.ok(ratio >= 4.5, `${surface}.${mode}.${role} 15% tint on muted failed AA (${ratio.toFixed(2)})`)
       }
@@ -85,7 +85,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   }
 })
 
-test('CSS layers, shadcn bridge, SCSS, font assets, and 74 Asset Catalog colorsets exist', () => {
+test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorsets exist', () => {
   const transitionRe = /transition(?:-property)?\s*:\s*all\b/i
   const css = readFileSync(resolve(ROOT, 'web/kuroform.css'), 'utf8')
   assert.match(css, /^@layer kuroform\.tokens,kuroform\.base,kuroform\.components;/m)
@@ -131,7 +131,7 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 74 Asset Catalog colorse
 
   const xcDir = resolve(ROOT, 'Sources/Kuroform/Resources/Kuroform.xcassets')
   const colorsets = readdirSync(xcDir).filter((f) => f.endsWith('.colorset'))
-  assert.equal(colorsets.length, 74)
+  assert.equal(colorsets.length, 80)
 })
 
 test('Runtime helpers, FOUC init script security, and deprecated Shelfwake aliases behave cleanly', () => {

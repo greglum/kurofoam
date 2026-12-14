@@ -43,6 +43,9 @@ export const ROLES = [
   'ai',
   'aiForeground',
   'aiSubtle',
+  'warm',
+  'warmForeground',
+  'warmSubtle',
   'chart1',
   'chart2',
   'chart3',
@@ -60,6 +63,7 @@ const INK_ROLES = [
   'warning',
   'danger',
   'ai',
+  'warm',
 ]
 const CONTROL_ROLES = ['input', 'ring']
 const CHART_ROLES = ['chart1', 'chart2', 'chart3', 'chart4', 'chart5']
@@ -73,6 +77,7 @@ const PAIR_ROLES = [
   ['dangerForeground', 'danger'],
   ['dangerForeground', 'dangerHover'],
   ['aiForeground', 'ai'],
+  ['warmForeground', 'warm'],
 ]
 const SUBTLE_PAIRS = [
   ['primary', 'primarySubtle'],
@@ -81,6 +86,7 @@ const SUBTLE_PAIRS = [
   ['warning', 'warningSubtle'],
   ['danger', 'dangerSubtle'],
   ['ai', 'aiSubtle'],
+  ['warm', 'warmSubtle'],
 ]
 
 const SPACE_KEYS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16']

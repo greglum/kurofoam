@@ -71,7 +71,7 @@ final class KuroformTests: XCTestCase {
                 let grounds = [mode.background, mode.panel, mode.surface, mode.muted, mode.elevated]
                 let inks = [
                     mode.foreground, mode.mutedForeground, mode.primary,
-                    mode.accent, mode.success, mode.warning, mode.danger, mode.ai
+                    mode.accent, mode.success, mode.warning, mode.danger, mode.ai, mode.warm
                 ]
                 for ground in grounds {
                     for ink in inks {
@@ -99,7 +99,8 @@ final class KuroformTests: XCTestCase {
             (mode.warningForeground, mode.warning),
             (mode.dangerForeground, mode.danger),
             (mode.dangerForeground, mode.dangerHover),
-            (mode.aiForeground, mode.ai)
+            (mode.aiForeground, mode.ai),
+            (mode.warmForeground, mode.warm)
         ]
         for (fg, bg) in solidPairs {
             XCTAssertGreaterThanOrEqual(contrast(fg, bg), textMin)
@@ -110,7 +111,8 @@ final class KuroformTests: XCTestCase {
             (mode.success, mode.successSubtle),
             (mode.warning, mode.warningSubtle),
             (mode.danger, mode.dangerSubtle),
-            (mode.ai, mode.aiSubtle)
+            (mode.ai, mode.aiSubtle),
+            (mode.warm, mode.warmSubtle)
         ]
         for (ink, subtleBg) in subtlePairs {
             XCTAssertGreaterThanOrEqual(contrast(mode.foreground, subtleBg), textMin)

@@ -42,6 +42,9 @@ public struct KuroformModeValues: Sendable {
     public let ai: KuroformRGB
     public let aiForeground: KuroformRGB
     public let aiSubtle: KuroformRGB
+    public let warm: KuroformRGB
+    public let warmForeground: KuroformRGB
+    public let warmSubtle: KuroformRGB
     public let chart1: KuroformRGB
     public let chart2: KuroformRGB
     public let chart3: KuroformRGB
@@ -81,6 +84,9 @@ public struct KuroformModeValues: Sendable {
         ai: KuroformRGB,
         aiForeground: KuroformRGB,
         aiSubtle: KuroformRGB,
+        warm: KuroformRGB,
+        warmForeground: KuroformRGB,
+        warmSubtle: KuroformRGB,
         chart1: KuroformRGB,
         chart2: KuroformRGB,
         chart3: KuroformRGB,
@@ -119,6 +125,9 @@ public struct KuroformModeValues: Sendable {
         self.ai = ai
         self.aiForeground = aiForeground
         self.aiSubtle = aiSubtle
+        self.warm = warm
+        self.warmForeground = warmForeground
+        self.warmSubtle = warmSubtle
         self.chart1 = chart1
         self.chart2 = chart2
         self.chart3 = chart3
@@ -180,6 +189,9 @@ public struct KuroformPalette: Sendable {
     public let ai: Color
     public let aiForeground: Color
     public let aiSubtle: Color
+    public let warm: Color
+    public let warmForeground: Color
+    public let warmSubtle: Color
     public let chart1: Color
     public let chart2: Color
     public let chart3: Color
@@ -230,6 +242,9 @@ public struct KuroformPalette: Sendable {
         self.ai = c("ai", \.ai)
         self.aiForeground = c("ai_foreground", \.aiForeground)
         self.aiSubtle = c("ai_subtle", \.aiSubtle)
+        self.warm = c("warm", \.warm)
+        self.warmForeground = c("warm_foreground", \.warmForeground)
+        self.warmSubtle = c("warm_subtle", \.warmSubtle)
         self.chart1 = c("chart1", \.chart1)
         self.chart2 = c("chart2", \.chart2)
         self.chart3 = c("chart3", \.chart3)

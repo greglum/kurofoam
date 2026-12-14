@@ -37,11 +37,14 @@ const DOC_ROLES = [
   ['warningSubtle', 'Tinted surface for caution callouts/badges'],
   ['dangerSubtle', 'Tinted surface for error callouts/badges'],
   ['aiSubtle', 'Tinted surface for AI audit callouts/badges'],
+  ['warm', 'Editorial highlights, story markers, selected content'],
+  ['warmForeground', 'Text and icons on solid warm fills'],
+  ['warmSubtle', 'Sunrise tint for editorial highlights'],
   ['chart1', 'Primary visualization series'],
   ['chart2', 'Secondary visualization series'],
   ['chart3', 'Warning visualization series'],
   ['chart4', 'Agent-attributed visualization series'],
-  ['chart5', 'Warm coastal contrast series'],
+  ['chart5', 'Warm visualization series (mirrors warm)'],
 ]
 
 export function renderColorTable(source) {

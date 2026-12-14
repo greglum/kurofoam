@@ -185,12 +185,12 @@
     "prose": {
       "$type": "fontFamily",
       "$value": [
-        "Inter Variable",
-        "Inter",
-        "-apple-system",
-        "BlinkMacSystemFont",
-        "system-ui",
-        "sans-serif"
+        "Kuroform Text",
+        "Kuroform Text Fallback",
+        "Kuroform Text Fallback Times",
+        "Georgia",
+        "Times New Roman",
+        "serif"
       ]
     },
     "mono": {

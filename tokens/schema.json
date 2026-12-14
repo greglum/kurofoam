@@ -245,6 +245,7 @@
         "warning", "warningForeground", "warningSubtle",
         "danger", "dangerHover", "dangerForeground", "dangerSubtle",
         "ai", "aiForeground", "aiSubtle",
+        "warm", "warmForeground", "warmSubtle",
         "chart1", "chart2", "chart3", "chart4", "chart5"
       ],
       "properties": {
@@ -280,6 +281,9 @@
         "ai": { "$ref": "#/$defs/hexColor" },
         "aiForeground": { "$ref": "#/$defs/hexColor" },
         "aiSubtle": { "$ref": "#/$defs/hexColor" },
+        "warm": { "$ref": "#/$defs/hexColor" },
+        "warmForeground": { "$ref": "#/$defs/hexColor" },
+        "warmSubtle": { "$ref": "#/$defs/hexColor" },
         "chart1": { "$ref": "#/$defs/hexColor" },
         "chart2": { "$ref": "#/$defs/hexColor" },
         "chart3": { "$ref": "#/$defs/hexColor" },

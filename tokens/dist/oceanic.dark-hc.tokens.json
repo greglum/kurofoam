@@ -703,6 +703,72 @@
       }
     }
   },
+  "warm": {
+    "$type": "color",
+    "$description": "Editorial highlights, story markers, and selected states inside content",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9411764705882353,
+        0.6980392156862745,
+        0.5137254901960784
+      ],
+      "hex": "#f0b283"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.8105,
+          "c": 0.0953,
+          "h": 58.07
+        }
+      }
+    }
+  },
+  "warm-foreground": {
+    "$type": "color",
+    "$description": "Text and icons on solid warm fills",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0784313725490196,
+        0.03529411764705882,
+        0.00784313725490196
+      ],
+      "hex": "#140902"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.1534,
+          "c": 0.0273,
+          "h": 62.32
+        }
+      }
+    }
+  },
+  "warm-subtle": {
+    "$type": "color",
+    "$description": "Sunrise-tinted surface for editorial highlights and story markers",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.14901960784313725,
+        0.11372549019607843,
+        0.08627450980392157
+      ],
+      "hex": "#261d16"
+    },
+    "$extensions": {
+      "com.greglum.kuroform": {
+        "oklch": {
+          "l": 0.2392,
+          "c": 0.0191,
+          "h": 59.57
+        }
+      }
+    }
+  },
   "chart1": {
     "$type": "color",
     "$description": "Primary series in coastal visualizations",
@@ -793,22 +859,22 @@
   },
   "chart5": {
     "$type": "color",
-    "$description": "Warm contrast series for categorical charts",
+    "$description": "Warm series for categorical charts (mirrors warm)",
     "$value": {
       "colorSpace": "srgb",
       "components": [
         0.9411764705882353,
-        0.7450980392156863,
-        0.5254901960784314
+        0.6980392156862745,
+        0.5137254901960784
       ],
-      "hex": "#f0be86"
+      "hex": "#f0b283"
     },
     "$extensions": {
       "com.greglum.kuroform": {
         "oklch": {
-          "l": 0.8336,
-          "c": 0.0922,
-          "h": 69.19
+          "l": 0.8105,
+          "c": 0.0953,
+          "h": 58.07
         }
       }
     }

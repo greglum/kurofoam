@@ -3,7 +3,7 @@
 ## 1. Install
 
 ```sh
-pnpm add github:greglum/kuroform#v0.2.0
+pnpm add github:greglum/kuroform#v0.3.0
 ```
 
 ## 2. Plain CSS / React / Tauri Frontend
@@ -32,7 +32,7 @@ const stopWatching = watchKuroformSystem((media) => {
 Additional helpers exposed from `@greglum/kuroform`:
 - `readKuroformTheme(el?)` reads current `surface`, `theme`, `contrast`, and `density` state from DOM attributes (including legacy `[data-shelfwake-theme]` and `.design-theme-*`).
 - `resolveKuroformAppearance(state, media)` returns `'light' | 'dark' | 'lightHighContrast' | 'darkHighContrast'`.
-- `getKuroformPalette(surface, appearance)` returns a frozen 37-role hex map for Canvas/WebGL/PDF rendering.
+- `getKuroformPalette(surface, appearance)` returns a frozen 40-role hex map for Canvas/WebGL/PDF rendering.
 
 ## 3. SSR / FOUC-Free Bootstrap Script
 

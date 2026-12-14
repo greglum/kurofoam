@@ -1,0 +1,73 @@
+{
+  "family": "Kuroform Text",
+  "source": "Source Serif 4 4.004 (Google Fonts build)",
+  "sourceCommit": "b1748ccf964b7a3507317005b54e34c421cd2337",
+  "sourceSha256": {
+    "roman": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "italic": "15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42"
+  },
+  "license": "SIL Open Font License 1.1",
+  "opticalSize": 16,
+  "weights": [
+    400,
+    700
+  ],
+  "layoutFeatures": [
+    "kern",
+    "liga",
+    "calt",
+    "ccmp",
+    "locl",
+    "mark",
+    "mkmk",
+    "case",
+    "tnum",
+    "lnum",
+    "pnum",
+    "onum"
+  ],
+  "files": [
+    {
+      "file": "kuroform-text-latin.woff2",
+      "style": "roman",
+      "unicodeRange": "U+0000-00FF, U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+      "codepointCount": 254,
+      "sizeBytes": 40580,
+      "sha256": "ae25881b0980186c8858dd900fbf1d80904e37947f27670d1f1ebafa7d7aec3a",
+      "unitsPerEm": 1000,
+      "ascender": 1036,
+      "descender": -335,
+      "lineGap": 0,
+      "xHeight": 475,
+      "capHeight": 670
+    },
+    {
+      "file": "kuroform-text-latin-ext.woff2",
+      "style": "roman",
+      "unicodeRange": "U+0102-0111, U+0114-0129, U+012C-014B, U+014E-0169, U+016C-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+      "codepointCount": 303,
+      "sizeBytes": 23904,
+      "sha256": "07c8991b1e0a605c83eeba01ca045191676bf83671e31411281d3e8380bb1ee0",
+      "unitsPerEm": 1000,
+      "ascender": 1036,
+      "descender": -335,
+      "lineGap": 0,
+      "xHeight": 475,
+      "capHeight": 670
+    },
+    {
+      "file": "kuroform-text-italic-latin.woff2",
+      "style": "italic",
+      "unicodeRange": "U+0000-00FF, U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+      "codepointCount": 254,
+      "sizeBytes": 40256,
+      "sha256": "fe09b4e92e1063c50d445d39515d770e57c6d40a7c3ce89a8a7b1ebc66531797",
+      "unitsPerEm": 1000,
+      "ascender": 1036,
+      "descender": -335,
+      "lineGap": 0,
+      "xHeight": 475,
+      "capHeight": 670
+    }
+  ]
+}

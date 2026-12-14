@@ -12,17 +12,17 @@ tokens/source.json + tokens/schema.json
         +--> scripts/emit-dtcg.mjs       --> tokens/dist/{core,*.tokens,kuroform.resolver,manifest}.json
         +--> scripts/emit-web.mjs        --> web/{kuroform,tailwind,shadcn}.css, web/compat/shelfwake.css, web/tokens.{scss,mjs,d.mts}
              (uses emit-web-types.mjs)
-        +--> scripts/emit-swift.mjs      --> Sources/Kuroform/Generated/* + Kuroform.xcassets (74 colorsets)
+        +--> scripts/emit-swift.mjs      --> Sources/Kuroform/Generated/* + Kuroform.xcassets (80 colorsets)
         +--> scripts/emit-rust.mjs       --> crates/kuroform-tokens/src/generated_{palettes,scales}.rs
         +--> scripts/emit-docs.mjs       --> DESIGN.md color-role table
 ```
 
-Running `node scripts/build.mjs --check` fails immediately on any byte-level drift between `tokens/source.json` and any of the 99 generated artifacts. Running `./scripts/verify.sh --strict` exercises schema validation, Node unit/hygiene tests, OpenType binary verification, `npm pack` strict TypeScript consumer checks, headless Chromium CDP probes, Swift tests + SwiftLint, Rust tests + strict Clippy, and `gitleaks`.
+Running `node scripts/build.mjs --check` fails immediately on any byte-level drift between `tokens/source.json` and any of the 105 generated artifacts. Running `./scripts/verify.sh --strict` exercises schema validation, Node unit/hygiene tests, OpenType binary verification, `npm pack` strict TypeScript consumer checks, headless Chromium CDP probes, Swift tests + SwiftLint, Rust tests + strict Clippy, and `gitleaks`.
 
 ## Web CSS Layering and Nesting Model
 
 - **Explicit CSS layers (`@layer`):** [web/kuroform.css](web/kuroform.css) and [web/components.css](web/components.css) declare `@layer kuroform.tokens, kuroform.base, kuroform.components`. Consumers using Tailwind CSS v4 pre-declare `@layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;` before `@import "tailwindcss";` so utility classes override component rules without `!important`.
-- **Native `light-dark()` + space toggles:** One unified rule sets all color roles using CSS `light-dark(light, dark)` combined with `--_k`/`--_o` (surface) and `--_h`/`--_s` (contrast) space toggles, plus `[data-contrast="system"]` and `[data-theme="system"]` subtree resets. This keeps `web/kuroform.css` at 10.7 KiB (`11,004` bytes uncompressed, `2,961` bytes gzipped) while preserving arbitrary nested `[data-surface]`, `[data-theme]`, and `[data-contrast]` overrides.
+- **Native `light-dark()` + space toggles:** One unified rule sets all color roles using CSS `light-dark(light, dark)` combined with `--_k`/`--_o` (surface) and `--_h`/`--_s` (contrast) space toggles, plus `[data-contrast="system"]` and `[data-theme="system"]` subtree resets. This keeps `web/kuroform.css` at 11.0 KiB (`11,226` bytes uncompressed, `3,042` bytes with `gzip -9`) with 40 roles while preserving arbitrary nested `[data-surface]`, `[data-theme]`, and `[data-contrast]` overrides.
 - **Flat workbench surfaces:** `[data-surface="slate"]` suppresses card elevation shadows (`box-shadow: none`) on both standard and elevated cards while stepping elevated card borders from `--border` to `--border-strong`. Card shadows are likewise omitted in Oceanic Dark so Web and SwiftUI share identical surface geometry.
 
 ## Multi-Stack Guarantees

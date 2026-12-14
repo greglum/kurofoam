@@ -32,6 +32,9 @@ export interface KuroformColors {
   ai: string
   aiForeground: string
   aiSubtle: string
+  warm: string
+  warmForeground: string
+  warmSubtle: string
   chart1: string
   chart2: string
   chart3: string

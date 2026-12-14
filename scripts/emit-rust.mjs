@@ -1,16 +1,11 @@
-import { parseHex, toKebab, toSnake } from './lib/color.mjs'
+import { toKebab, toSnake } from './lib/color.mjs'
 import { ROLES, SURFACES } from './lib/validate.mjs'
 
 function rustColorExpr(role, hex) {
-  const [r, g, b] = parseHex(hex)
   const upper = hex.slice(1).toUpperCase()
   const u32 = `0x00${upper.slice(0, 2)}_${upper.slice(2)}`
-  const fmtF32 = (c) => {
-    const fixed = (c / 255).toFixed(6)
-    const [whole, frac] = fixed.split('.')
-    return `${whole}.${frac.slice(0, 3)}_${frac.slice(3)}`
-  }
-  return `ColorToken { name: "${toKebab(role)}", hex_str: "${hex}", hex: ${u32}, rgb: [${r}, ${g}, ${b}], srgb: [${fmtF32(r)}, ${fmtF32(g)}, ${fmtF32(b)}] }`
+  // ColorToken::new derives rgb and srgb from the u32 at compile time.
+  return `ColorToken::new("${toKebab(role)}", "${hex}", ${u32})`
 }
 
 function buildPaletteBlock(varName, palette) {

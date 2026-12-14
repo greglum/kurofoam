@@ -47,6 +47,8 @@
     letter-spacing: var(--kf-tracking-display);
   }
 
+  .kf-prose { font-family: var(--kf-font-prose); }
+
   .kf-card,
   .sw-card {
     background: var(--surface);
@@ -234,12 +236,14 @@
   .kf-badge-warning { background: var(--warning-subtle); color: var(--warning); }
   .kf-badge-danger { background: var(--danger-subtle); color: var(--danger); }
   .kf-badge-ai { background: var(--ai-subtle); color: var(--ai); }
+  .kf-badge-warm { background: var(--warm-subtle); color: var(--warm); }
 
   .kf-badge-solid-primary { background: var(--primary); color: var(--primary-foreground); }
   .kf-badge-solid-success, .sw-badge-success { background: var(--success); color: var(--success-foreground); }
   .kf-badge-solid-warning, .sw-badge-warning { background: var(--warning); color: var(--warning-foreground); }
   .kf-badge-solid-danger, .sw-badge-danger { background: var(--danger); color: var(--danger-foreground); }
   .kf-badge-solid-ai, .sw-badge-ai { background: var(--ai); color: var(--ai-foreground); }
+  .kf-badge-solid-warm { background: var(--warm); color: var(--warm-foreground); }
 
   .kf-callout {
     display: flex;
@@ -257,6 +261,7 @@
   .kf-callout-warning { background: var(--warning-subtle); border-color: var(--warning); }
   .kf-callout-danger { background: var(--danger-subtle); border-color: var(--danger); }
   .kf-callout-ai { background: var(--ai-subtle); border-color: var(--ai); }
+  .kf-callout-warm { background: var(--warm-subtle); border-color: var(--warm); }
 
   .kf-table {
     width: 100%;
