@@ -26,7 +26,7 @@ OUTLINES = f"{PREFIX}-outlines.json"
 SOURCE_ARCHIVE = f"{PREFIX}-source.zip"
 TYPE_DIR = SCRIPT.parent
 COPYRIGHT = "Copyright 2026 Greg Lum"
-VERSION = "0.200"
+VERSION = "0.300"
 STEM = f"{PREFIX}-title"
 PS_NAME = f"{FAMILY.replace(' ', '')}-Regular"
 # Fixed date in the OpenType epoch. A build never reads the wall clock.
@@ -140,6 +140,9 @@ KERNING = """
     pos Y @o -56;
     pos Y @u -35;
     pos @f period -32;
+    pos @r @a -9;
+    pos @r @e -12;
+    pos @r @o -10;
     pos @f quoteright 31;
     pos @r period -31;
     pos @v period -34;

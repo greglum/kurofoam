@@ -1,16 +1,16 @@
 {
   "family": "Shelfwake Title",
   "subfamily": "Regular",
-  "version": "Version 0.200",
+  "version": "Version 0.300",
   "license": "SIL Open Font License 1.1",
   "unitsPerEm": 1000,
-  "glyphCount": 233,
-  "baseOutlineCount": 92,
-  "codepointCount": 232,
-  "ttfSha256": "309641ba0a150315a0049bd62607e2ca663950ad8e12d3f2c618d22769803b79",
-  "woff2Sha256": "887ece57ab3f3a7c24a4ea740faf4c7b9ec191f4403ae60f819ef4c7e48b2a60",
-  "woff2SizeBytes": 10768,
-  "ttfSizeBytes": 30204,
+  "glyphCount": 235,
+  "baseOutlineCount": 94,
+  "codepointCount": 234,
+  "ttfSha256": "344f35a7b6edfc18037f9220239ba94c8cd1ffc1e6b91c73ae4eced81a57da6a",
+  "woff2Sha256": "e4666720c171ecb214110175bb6db02dd545e993a6ae5d469b9945ab4883270e",
+  "woff2SizeBytes": 10784,
+  "ttfSizeBytes": 30320,
   "codepoints": [
     "U+0020",
     "U+0021",
@@ -243,6 +243,8 @@
     "U+2019",
     "U+201C",
     "U+201D",
-    "U+2026"
+    "U+2022",
+    "U+2026",
+    "U+2212"
   ]
 }
