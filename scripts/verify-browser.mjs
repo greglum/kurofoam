@@ -30,6 +30,8 @@ async function verifyStructureAndFont(cdp) {
     const skip = document.querySelector('.kf-skip-link');
     return {
       fontLoaded: [...document.fonts].some(f => f.family.includes('Shelfwake Title') && f.status === 'loaded'),
+      proseLoaded: [...document.fonts].some(f => f.family.includes('Kuroform Text') && f.status === 'loaded'),
+      okinaWidth: (() => { const el = document.getElementById('prose-okina'); return el ? el.getBoundingClientRect().width : 0; })(),
       headings,
       hasLandmarks: Boolean(
         document.querySelector('main')
@@ -41,6 +43,8 @@ async function verifyStructureAndFont(cdp) {
     };
   })()`)
   assert.ok(s.fontLoaded, 'Shelfwake Title webfont must load')
+  assert.ok(s.proseLoaded, 'Kuroform Text prose webfont must load')
+  assert.ok(s.okinaWidth > 2, `Kuroform Text okina must advance (got ${s.okinaWidth}px)`)
   assert.ok(s.hasLandmarks && s.hasSkipLink)
   for (let i = 1; i < s.headings.length; i++) {
     assert.ok(s.headings[i] <= s.headings[i - 1] + 1, `Skipped heading level in ${JSON.stringify(s.headings)}`)

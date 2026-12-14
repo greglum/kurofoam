@@ -42,11 +42,14 @@ const ROLE_DESCRIPTIONS = {
   ai: 'Audit cues strictly reserved for machine-authored mutations',
   aiForeground: 'Text and icons on solid AI audit fills',
   aiSubtle: 'Tinted surface for agent attribution callouts and badges',
+  warm: 'Editorial highlights, story markers, and selected states inside content',
+  warmForeground: 'Text and icons on solid warm fills',
+  warmSubtle: 'Sunrise-tinted surface for editorial highlights and story markers',
   chart1: 'Primary series in coastal visualizations',
   chart2: 'Secondary series in coastal visualizations',
   chart3: 'Caution or threshold series in visualizations',
   chart4: 'Agent-attributed series in visualizations',
-  chart5: 'Warm contrast series for categorical charts',
+  chart5: 'Warm series for categorical charts (mirrors warm)',
 }
 
 function splitCssFamily(value) {

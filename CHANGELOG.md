@@ -4,11 +4,24 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
 ### Added
+- Added a `warm` role family (`warm`, `warmForeground`, `warmSubtle`) to both surfaces in all four appearances, sampled from the sunrise and clay tones in Greg's photographs (Oceanic `#904311` / `#e3a06c`, Slate `#8a3d07` / `#e7a36f`, darker or lighter still in high contrast). It passes the same WCAG 2.2 AA (4.5:1) and AAA (7:1) ink, solid-pair, subtle-pair, and 15% self-tint checks as every other ink. Exported through DTCG, CSS (`--warm`, `--warm-foreground`, `--warm-subtle`), Tailwind (`bg-warm`, `text-warm`, ...), SCSS, TypeScript, 6 new Asset Catalog colorsets (80 total), Swift, and Rust. [DESIGN.md](DESIGN.md) limits warm to editorial highlights, story markers, and selected items inside content.
+- Added `.kf-badge-warm`, `.kf-badge-solid-warm`, `.kf-callout-warm`, `.kf-prose`, and the Swift `KuroformBadgeTone.warm` case.
+- Added **Kuroform Text**, the prose face: a Source Serif 4 4.004 subset (SIL OFL 1.1) pinned at opsz 16 with weights 400 to 700, shipped as Latin (with the Hawaiian okina and kahako vowels), Latin Extended, and italic Latin WOFF2 files, plus metric-adjusted `'Kuroform Text Fallback'` (Georgia, 105.4%) and `'Kuroform Text Fallback Times'` (115.2%) faces in `web/font.css`. Its reproducible build script pins the source commit and SHA-256 ([font/kuroform-text/README.md](font/kuroform-text/README.md)).
+- Added the prose face comparison ([specimen/prose-faces.html](specimen/prose-faces.html)) and [ADR 0004](docs/adr/0004-warm-role-and-prose-face.md), which records why Source Serif 4 beat Literata and Red Hat Text.
+- `scripts/verify-font.py` now checks the Kuroform Text files against their manifest, and the headless Chromium audit checks that the face loads and its okina has a visible advance.
 - Exposed surface-adaptive card and control geometry variables (`--kf-card-radius`, `--kf-tile-radius`, `--kf-card-shadow`, `--kf-card-elevated-shadow`, `--kf-card-elevated-border`, `--kf-subtle-control-border`) in `web/kuroform.css`, Tailwind theme utilities (`rounded-card`, `rounded-tile`, `shadow-card`, `shadow-card-elevated`, `border-card-elevated-border`, `border-subtle-control-border`, `text-kf-accent`, `bg-scrim`) in `web/tailwind.css`, and the shared `.kf-floating` popover/drawer recipe in `web/components.css`.
 - Added three workbench density metrics (`controlHeightPx` `36/32`, `tableHeadHeightPx` `40/32`, `tableCellPadYPx` `12/8`) to `tokens/source.json`, `web/kuroform.css` (`--kf-control-height`, `--kf-table-head-height`, `--kf-table-cell-pad-y`), SCSS, DTCG, Swift `KuroformDensity`, and Rust `DensityMetrics`.
 - Added native `.dark` class selector support in `web/kuroform.css`, `web/shadcn.css`, and `web/compat/shelfwake.css`, plus opt-in `syncDarkClass` in `applyKuroformTheme` and `createKuroformInitScript` while keeping `readKuroformTheme` attribute-faithful. Note: this minor release adds required fields to Rust `DensityMetrics` and TypeScript `KuroformDensitySpec`.
 - Documented Tailwind CSS v4 integration lessons (`:root` defaulting to `oceanic`, `.dark` synchronization and nested light opt-out, `--kf-card-*`, `--kf-tile-radius`, `--kf-subtle-control-border`, `.kf-floating`, `--accent` vs `--kf-accent`, z-index scales, `watchKuroformSystem`, and sandboxed `localStorage`) in [docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md).
+
+### Changed
+- `typography.prose` (`--kf-font-prose`, `$kf-font-prose`, DTCG `font.prose`) now names Kuroform Text instead of `Inter Variable`.
+- `chart5` now mirrors `warm` in every appearance (it was a separate brown).
+- `web/tokens.scss` writes four palette entries per line, and generated CSS writes any `#aabbcc` color as `#abc` and drops the surface switch for roles that match on both surfaces. Resolved values are unchanged.
+- The generator now writes 105 files (was 99). Generated Rust palettes call the new `const fn ColorToken::new(name, hex_str, hex)`, which derives `rgb` and `srgb` at compile time (`srgb` is now the exact channel / 255 rather than a 6-digit literal).
 
 ### Fixed
 - Separated `oceanic` light (`panel: #edeae0`, `muted: #dcebe7`, and calibrated `warning: #7f4900` for comfortable 15% self-tint headroom) and light high-contrast (`panel: #ede9de`, `muted: #d8e6e2`), alongside `slate` light (`panel: #e3e9ec`, `muted: #d6dfe4`) and light high-contrast (`panel: #e5ebee`, `muted: #d7e1e6`), so hover/chip surfaces remain visually distinct while clearing 15% self-tint AA checks.
@@ -17,6 +30,15 @@ All notable changes to this project are documented in this file.
 - Calibrated `slate` light semantic inks (`primary`, `accent`, `success`, `warning`, `danger`) so 10% and 15% tinted badges/chips over `muted` clear WCAG AA (`>= 4.5:1`).
 - Emitted `0 0 #0000` instead of `none` for flat `--kf-card-shadow` and `--kf-card-elevated-shadow` so Tailwind v4 comma-separated `box-shadow` focus rings are preserved alongside flat cards.
 - Guarded `watchKuroformSystem` listener registration for constrained test/WebView environments and added legacy `addListener`/`removeListener` fallback for Safari.
+
+### Migrating from v0.2.0
+
+- **Web:** import `@greglum/kuroform/font.css` to get Kuroform Text; without it, `--kf-font-prose` falls back to Georgia or Times. Set prose with `var(--kf-font-prose)` or `.kf-prose`, and keep labels, buttons, and tables on `var(--kf-font-ui)`. If you used Inter through `--kf-font-prose`, load nothing extra: the new stack replaces it.
+- **TypeScript:** `KuroformDensitySpec` gained `controlHeightPx`, `tableHeadHeightPx`, and `tableCellPadYPx`, and the palette type gained `warm`, `warmForeground`, and `warmSubtle`. Objects typed by hand must add them.
+- **Rust:** `Palette` gained `warm`, `warm_foreground`, and `warm_subtle`, and `DensityMetrics` gained `control_height_px`, `table_head_height_px`, and `table_cell_pad_y_px`. Struct literals must add them; `palette()` lookups need no change.
+- **Swift:** `KuroformModeValues` gained `warm`, `warmForeground`, and `warmSubtle`, and `KuroformBadgeTone` gained `.warm`. Exhaustive `switch` statements over `KuroformBadgeTone` need a `.warm` case. The deprecated `Shelfwake` initializer maps `warm` to `warning`.
+- **Charts:** `chart5` changed color. Re-check any legend that named it brown.
+- **Tailwind and shadcn:** with `.dark` class sync (added in this release), call `applyKuroformTheme(el, { syncDarkClass: true })` to keep `.dark` in step with `[data-theme]`.
 
 ## [0.2.0] - 2026-12-10
 

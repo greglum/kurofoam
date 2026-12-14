@@ -20,7 +20,23 @@ pub struct ColorToken {
     pub srgb: [f32; 3],
 }
 
-/// Complete 37-role semantic palette for one surface appearance mode.
+impl ColorToken {
+    /// Builds a token from its CSS role name, `#rrggbb` string, and `0x00RRGGBB` value at compile time.
+    #[must_use]
+    pub const fn new(name: &'static str, hex_str: &'static str, hex: u32) -> Self {
+        let [_, r, g, b] = hex.to_be_bytes();
+        let rgb = [r, g, b];
+        Self {
+            name,
+            hex_str,
+            hex,
+            rgb,
+            srgb: [rgb[0] as f32 / 255.0, rgb[1] as f32 / 255.0, rgb[2] as f32 / 255.0],
+        }
+    }
+}
+
+/// Complete 40-role semantic palette for one surface appearance mode.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Palette {
     pub background: ColorToken,
@@ -55,6 +71,9 @@ pub struct Palette {
     pub ai: ColorToken,
     pub ai_foreground: ColorToken,
     pub ai_subtle: ColorToken,
+    pub warm: ColorToken,
+    pub warm_foreground: ColorToken,
+    pub warm_subtle: ColorToken,
     pub chart1: ColorToken,
     pub chart2: ColorToken,
     pub chart3: ColorToken,
@@ -209,6 +228,7 @@ mod tests {
                     p.warning,
                     p.danger,
                     p.ai,
+                    p.warm,
                 ];
                 for bg in grounds {
                     for fg in inks {
@@ -230,6 +250,7 @@ mod tests {
                     (p.danger_foreground, p.danger),
                     (p.danger_foreground, p.danger_hover),
                     (p.ai_foreground, p.ai),
+                    (p.warm_foreground, p.warm),
                 ] {
                     assert!(contrast_ratio(fg, bg) >= text_min);
                 }
@@ -240,6 +261,7 @@ mod tests {
                     (p.warning, p.warning_subtle),
                     (p.danger, p.danger_subtle),
                     (p.ai, p.ai_subtle),
+                    (p.warm, p.warm_subtle),
                 ] {
                     assert!(contrast_ratio(p.foreground, subtle) >= text_min);
                     assert!(contrast_ratio(ink, subtle) >= text_min);

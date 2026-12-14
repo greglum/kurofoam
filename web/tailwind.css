@@ -32,6 +32,9 @@
   --color-ai: var(--ai);
   --color-ai-foreground: var(--ai-foreground);
   --color-ai-subtle: var(--ai-subtle);
+  --color-warm: var(--warm);
+  --color-warm-foreground: var(--warm-foreground);
+  --color-warm-subtle: var(--warm-subtle);
   --color-chart-1: var(--chart1);
   --color-chart-2: var(--chart2);
   --color-chart-3: var(--chart3);

@@ -11,6 +11,7 @@ const CHART_PAIR_MAP = [
   ['chart2', 'accent'],
   ['chart3', 'warning'],
   ['chart4', 'ai'],
+  ['chart5', 'warm'],
 ]
 const SHELWAKE_V1_ROLES = [
   'background', 'panel', 'surface', 'muted', 'elevated', 'foreground', 'mutedForeground',
@@ -18,7 +19,7 @@ const SHELWAKE_V1_ROLES = [
   'ring', 'success', 'successForeground', 'warning', 'warningForeground', 'danger',
   'dangerForeground', 'ai', 'aiForeground',
 ]
-const shortHex = (hex) => (hex === '#ffffff' ? '#fff' : hex)
+const shortHex = (hex) => (/^#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3$/i.test(hex) ? `#${hex[1]}${hex[3]}${hex[5]}` : hex)
 
 function getAliasedChartRoles(source) {
   return CHART_PAIR_MAP.filter(([chartRole, targetRole]) =>
@@ -42,6 +43,8 @@ function formatSurfaceContrastVars(source, uniqueRoles) {
         const oHc = pair(o.lightHighContrast[role], o.darkHighContrast[role])
         const sStd = pair(s.light[role], s.dark[role])
         const sHc = pair(s.lightHighContrast[role], s.darkHighContrast[role])
+        // Identical values on both surfaces need no surface toggle.
+        if (oStd === sStd && oHc === sHc) return `--${toKebab(role)}:var(--_h,${oHc}) var(--_s,${oStd});`
         return `--${toKebab(role)}:var(--_k,var(--_h,${oHc}) var(--_s,${oStd})) var(--_o,var(--_h,${sHc}) var(--_s,${sStd}));`
       })
       .join('')
@@ -339,8 +342,8 @@ function buildScss(source) {
     lines.push(`  '${surface}': (`)
     for (const [mode, palette] of Object.entries(source.surfaces[surface])) {
       lines.push(`    '${toKebab(mode)}': (`)
-      for (const role of ROLES) {
-        lines.push(`      '${toKebab(role)}': ${palette[role]},`)
+      for (let i = 0; i < ROLES.length; i += 4) {
+        lines.push(`      ${ROLES.slice(i, i + 4).map((role) => `'${toKebab(role)}': ${palette[role]},`).join(' ')}`)
       }
       lines.push('    ),')
     }

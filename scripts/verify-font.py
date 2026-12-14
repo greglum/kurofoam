@@ -16,6 +16,7 @@ WOFF2_PATH = FONT_DIR / "shelfwake-title.woff2"
 OUTLINES_PATH = FONT_DIR / "shelfwake-outlines.json"
 CHARMAP_PATH = FONT_DIR / "character-map.json"
 SOURCE_ZIP_PATH = FONT_DIR / "shelfwake-source.zip"
+PROSE_DIR = FONT_DIR / "kuroform-text"
 
 REQUIRED_CODEPOINTS = [
     *range(0x0041, 0x005B),           # A-Z
@@ -91,12 +92,12 @@ def parse_name(name_data: bytes) -> dict[int, str]:
     return names
 
 
-def verify_woff2_header(woff2_bytes: bytes) -> None:
+def verify_woff2_header(woff2_bytes: bytes, label: str = "shelfwake-title.woff2") -> None:
     if len(woff2_bytes) < 48:
-        raise ValueError("shelfwake-title.woff2 truncated before 48-byte WOFF2 header")
+        raise ValueError(f"{label} truncated before 48-byte WOFF2 header")
     sig, flavor, length, num_tables, _reserved, total_sfnt = struct.unpack_from(">4sIIHHI", woff2_bytes, 0)
     if sig != b"wOF2":
-        raise ValueError("shelfwake-title.woff2 missing WOFF2 magic header")
+        raise ValueError(f"{label} missing WOFF2 magic header")
     if flavor not in (0x00010000, 0x4F54544F):
         raise ValueError(f"Unsupported WOFF2 SFNT flavor: 0x{flavor:08x}")
     if length != len(woff2_bytes):
@@ -116,6 +117,26 @@ def verify_source_archive() -> None:
             disk_bytes = (FONT_DIR / name).read_bytes()
             if archive.read(name) != disk_bytes:
                 raise ValueError(f"{SOURCE_ZIP_PATH.name}:{name} drifted from font/{name}")
+
+
+def verify_prose_face() -> str:
+    """Check Kuroform Text WOFF2 files against the manifest its build script wrote."""
+    manifest = json.loads((PROSE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("family") != "Kuroform Text":
+        raise ValueError(f"Unexpected prose family: {manifest.get('family')!r}")
+    if "SIL OPEN FONT LICENSE Version 1.1" not in (PROSE_DIR / "OFL.txt").read_text(encoding="utf-8"):
+        raise ValueError("font/kuroform-text/OFL.txt missing SIL OFL 1.1 text")
+    expected = {"kuroform-text-latin.woff2", "kuroform-text-latin-ext.woff2", "kuroform-text-italic-latin.woff2"}
+    if {entry["file"] for entry in manifest["files"]} != expected:
+        raise ValueError(f"Prose manifest lists {[e['file'] for e in manifest['files']]}")
+    for entry in manifest["files"]:
+        data = (PROSE_DIR / entry["file"]).read_bytes()
+        verify_woff2_header(data, entry["file"])
+        if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["sizeBytes"]:
+            raise ValueError(f"{entry['file']} drifted from font/kuroform-text/manifest.json")
+        if "latin-ext" not in entry["file"] and "U+02BB" not in entry["unicodeRange"]:
+            raise ValueError(f"{entry['file']} unicode range lacks the okina")
+    return f"{manifest['family']} ({manifest['source']}, {len(expected)} WOFF2 files verified)"
 
 
 def build_font_report() -> dict:
@@ -188,6 +209,7 @@ def main() -> int:
         print("DRIFT: font/character-map.json differs from inspected binary font tables", file=sys.stderr)
         return 1
 
+    print(f"PASS: {verify_prose_face()}")
     print(
         f"PASS: Shelfwake Title ({report['version']}, {report['codepointCount']} codepoints, "
         f"{report['glyphCount']} glyphs, TTF + WOFF2 verified)"

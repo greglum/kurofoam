@@ -40,7 +40,7 @@ public extension KuroformRadius {
 }
 
 public extension KuroformModeValues {
-    @available(*, deprecated, message: "Use the 37-role KuroformModeValues initializer.")
+    @available(*, deprecated, message: "Use the 40-role KuroformModeValues initializer.")
     init(
         background: KuroformRGB,
         panel: KuroformRGB,
@@ -99,6 +99,9 @@ public extension KuroformModeValues {
             ai: ai,
             aiForeground: aiForeground,
             aiSubtle: muted,
+            warm: warning,
+            warmForeground: warningForeground,
+            warmSubtle: muted,
             chart1: primary,
             chart2: accent,
             chart3: warning,

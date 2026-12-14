@@ -23,6 +23,7 @@ Kuroform is an enterprise portable coastal design system for Web, React, Tailwin
   - **Amber (`warning`):** caution states, late items, capacity overruns (`chart3`).
   - **Red (`danger` / `destructive`):** destructive actions, failures, live recording.
   - **Violet (`ai`):** audit cues for machine-authored mutations (`chart4`).
+  - **Warm (`warm`, sunrise clay):** editorial highlights, story markers (a dated entry, a chapter or photograph marker), and the selected item inside content (the current chapter in a reading list, the chosen stop on a story timeline) (`chart5`). Sampled from the sunrise and clay tones in Greg's photographs. Warm never marks a primary action, a link, keyboard focus, a status, or a caution: teal owns actions, control selection, and focus; blue owns links; amber owns caution. Use at most one warm cue per region, and pair it with a label or shape like every other tint.
   - Never introduce pink, magenta, or neon glows.
 - **Color is never the sole cue:** Pair every semantic tint with a visible label, icon, or distinct geometry.
 - **Motion at specific moments:** Short `ease-calm` / `ease-out` transitions (`100ms` to `260ms`) explain user-triggered state changes and drop to `0ms` under `prefers-reduced-motion: reduce` (or Swift `accessibilityReduceMotion`).
@@ -72,18 +73,21 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `warningSubtle` | `#eae4d9` | `#31392e` | `#eee6db` | `#3a3d33` | Tinted surface for caution callouts/badges |
 | `dangerSubtle` | `#eee0de` | `#323639` | `#f2e1e0` | `#3c3a40` | Tinted surface for error callouts/badges |
 | `aiSubtle` | `#e4e2f1` | `#2a3745` | `#e8e4f4` | `#353c4b` | Tinted surface for AI audit callouts/badges |
+| `warm` | `#904311` | `#e3a06c` | `#8a3d07` | `#e7a36f` | Editorial highlights, story markers, selected content |
+| `warmForeground` | `#ffffff` | `#1f1006` | `#ffffff` | `#1f1006` | Text and icons on solid warm fills |
+| `warmSubtle` | `#f3dfd0` | `#34271e` | `#f3dfd0` | `#34271e` | Sunrise tint for editorial highlights |
 | `chart1` | `#176359` | `#80cebc` | `#005a53` | `#6cd6cc` | Primary visualization series |
 | `chart2` | `#285779` | `#9fc4e0` | `#175183` | `#98cdf5` | Secondary visualization series |
 | `chart3` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Warning visualization series |
 | `chart4` | `#563eb0` | `#c6b5ff` | `#5941b2` | `#cbbaff` | Agent-attributed visualization series |
-| `chart5` | `#6c4b23` | `#dba872` | `#6c4b23` | `#dba872` | Warm coastal contrast series |
+| `chart5` | `#904311` | `#e3a06c` | `#8a3d07` | `#e7a36f` | Warm visualization series (mirrors warm) |
 
 <!-- generated:color-table:end -->
 
 ## Typography, Spacing, and Density
 
-- **Web stacks:** [Shelfwake Title](font/README.md) (SIL OFL 1.1, WOFF2 + TTF) for editorial display headings at 32px+ (paired with metric-adjusted `'Shelfwake Title Fallback'`), system UI (`-apple-system`, `SF Pro Text`) for controls, `Inter Variable` / system sans for prose, and `SF Mono` / `Menlo` for code and tabular numbers.
-- **Apple native stacks:** `SF Pro` text styles (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kuroformDisplayText()`, and `.kuroformMonospacedDigits()`.
+- **Web stacks:** [Shelfwake Title](font/README.md) (SIL OFL 1.1, WOFF2 + TTF) for editorial display headings at 32px+ (paired with metric-adjusted `'Shelfwake Title Fallback'`), system UI (`-apple-system`, `SF Pro Text`) for controls and navigation, [Kuroform Text](font/kuroform-text/README.md) (a Source Serif 4 subset, SIL OFL 1.1, WOFF2) for prose at 14px to 20px with metric-adjusted `'Kuroform Text Fallback'` (Georgia) and `'Kuroform Text Fallback Times'`, and `SF Mono` / `Menlo` for code and tabular numbers. Prose means paragraphs, captions, and long-form descriptions; labels, buttons, and tables stay in system UI. Apply it with `font-family: var(--kf-font-prose)` or `.kf-prose`.
+- **Apple native stacks:** `SF Pro` text styles (Kuroform Text is web only; SwiftUI keeps system text styles) (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kuroformDisplayText()`, and `.kuroformMonospacedDigits()`.
 - **Spacing & Radii:** 4pt base grid (`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64`). Type scale ranges from `xs` (`12px`) through `display` (`44px`).
 - **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding, `36px` control height, `40px` table header height, `12px` table cell vertical padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding, `32px` control height, `32px` table header height, `8px` table cell vertical padding). Keep coarse-pointer touch targets `>= 44px` on mobile viewports in both densities.
 

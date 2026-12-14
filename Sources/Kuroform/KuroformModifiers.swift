@@ -76,6 +76,7 @@ public enum KuroformBadgeTone: Sendable {
     case warning
     case danger
     case ai
+    case warm
 }
 
 private struct KuroformCardModifier: ViewModifier {
@@ -226,6 +227,7 @@ public struct KuroformBadge: View {
         case .warning: return (\.warning, \.warningForeground)
         case .danger: return (\.danger, \.dangerForeground)
         case .ai: return (\.ai, \.aiForeground)
+        case .warm: return (\.warm, \.warmForeground)
         }
     }
 
@@ -241,6 +243,7 @@ public struct KuroformBadge: View {
         case .warning: return (\.warningSubtle, \.warning)
         case .danger: return (\.dangerSubtle, \.danger)
         case .ai: return (\.aiSubtle, \.ai)
+        case .warm: return (\.warmSubtle, \.warm)
         }
     }
 }

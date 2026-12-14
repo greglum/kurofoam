@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kuroform prose face comparison</title>
+    <link rel="stylesheet" href="../web/kuroform.css" />
+    <link rel="stylesheet" href="../web/components.css" />
+    <link rel="stylesheet" href="../web/font.css" />
+    <!-- The two rejected candidates are not bundled. This page loads them from Google Fonts to
+         reproduce the 2026-12-13 comparison; offline, their columns fall back to Georgia. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@16,400..700&family=Red+Hat+Text:wght@400..700&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--kf-font-ui);
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .intro {
+        max-width: 68ch;
+        color: var(--muted-foreground);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 16px;
+      }
+      .face h2 {
+        font-family: var(--kf-font-display);
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 4px 0 12px;
+      }
+      .face .meta {
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      .face p {
+        margin: 0 0 12px;
+        line-height: 1.55;
+      }
+      .s16 { font-size: 16px; }
+      .s17 { font-size: 17px; }
+      .s18 { font-size: 18px; }
+      .story {
+        color: var(--warm);
+      }
+      .verdict {
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 24px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 12px 6px 0;
+        border-bottom: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="kf-display">Prose face comparison</h1>
+      <p class="intro">
+        Three Latin text faces under SIL OFL 1.1, each set at 16, 17, and 18px under a Shelfwake Title heading,
+        beside a system-UI control. Kuroform Text (a pinned subset of Source Serif 4) was chosen. The reasons are
+        recorded in <a href="../docs/adr/0004-warm-role-and-prose-face.md">ADR 0004</a>.
+      </p>
+      <div class="controls" role="group" aria-label="Theme">
+        <button type="button" class="kf-btn" data-theme-set="light">Light</button>
+        <button type="button" class="kf-btn" data-theme-set="dark">Dark</button>
+      </div>
+      <div class="grid" id="faces"></div>
+      <table>
+        <caption class="meta">Measured 2026-12-13 (Latin subset, weights 400 to 700, WOFF2)</caption>
+        <thead>
+          <tr><th scope="col">Face</th><th scope="col">Okina U+02BB advance</th><th scope="col">x-height</th><th scope="col">Latin subset</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Source Serif 4 4.004 (as Kuroform Text)</td><td>212 units</td><td>0.475 em</td><td>40.6 KB</td><td>Chosen</td></tr>
+          <tr><td>Literata 3.103</td><td>0 units (collides)</td><td>0.507 em</td><td>39.7 KB</td><td>Rejected</td></tr>
+          <tr><td>Red Hat Text 1.030</td><td>250 units</td><td>0.488 em</td><td>23.0 KB</td><td>Rejected</td></tr>
+        </tbody>
+      </table>
+    </main>
+    <script type="module">
+      const sample =
+        'Sunrise from Haleakalā above the clouds, then the long drive down to Kahului. Hawaiʻi, ʻōlelo, Kaʻū, Lānaʻi, Oʻahu, Kauaʻi. I build tools people trust: 1,284 recordings, 40 roles, 4.5:1 contrast. 1Il0O rn m.'
+      const faces = [
+        ['Kuroform Text', 'Source Serif 4 4.004 subset, opsz 16', 'Chosen: clear okina, true italic, serif contrast against the geometric display face and SF controls.'],
+        ['Literata', 'Literata 3.103, opsz 16', 'Rejected: the okina has zero advance and sits on the next letter, so Hawaiʻi reads as Hawaïi.'],
+        ['Red Hat Text', 'Red Hat Text 1.030', 'Rejected: a humanist sans so close to the system UI that prose and controls blur, and a corporate brand face.'],
+      ]
+      const grid = document.getElementById('faces')
+      for (const [family, meta, verdict] of faces) {
+        const card = document.createElement('section')
+        card.className = 'kf-card face'
+        card.style.fontFamily = `'${family}', Georgia, serif`
+        const parts = [
+          ['div', 'meta', meta],
+          ['h2', '', 'Island light, engineered'],
+          ['p', 's18', sample],
+          ['p', 's17', sample],
+          ['p', 's16', sample],
+        ]
+        for (const [tag, cls, text] of parts) {
+          const el = document.createElement(tag)
+          if (cls) el.className = cls
+          el.textContent = text
+          card.append(el)
+        }
+        const mixed = document.createElement('p')
+        mixed.className = 's17'
+        const em = document.createElement('em')
+        em.textContent = 'Italic for a quoted line, '
+        const strong = document.createElement('strong')
+        strong.textContent = 'bold for a key term, '
+        const story = document.createElement('span')
+        story.className = 'story'
+        story.textContent = 'and a warm story marker.'
+        mixed.append(em, strong, story)
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'kf-btn kf-btn-primary'
+        button.textContent = 'Primary action'
+        const note = document.createElement('p')
+        note.className = 'verdict meta'
+        note.textContent = verdict
+        card.append(mixed, button, note)
+        grid.append(card)
+      }
+      for (const button of document.querySelectorAll('[data-theme-set]')) {
+        button.addEventListener('click', () => {
+          document.documentElement.setAttribute('data-theme', button.dataset.themeSet)
+        })
+      }
+    </script>
+  </body>
+</html>

@@ -1,8 +1,8 @@
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-hero-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-hero-light.png" />
-  <img alt="Kuroform Design System hero showing Oceanic Editorial and Slate Compact Workbench cards" src="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-hero-light.png" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-hero-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-hero-light.png" />
+  <img alt="Kuroform Design System hero showing Oceanic Editorial and Slate Compact Workbench cards" src="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-hero-light.png" width="100%" />
 </picture>
 
 # Kuroform
@@ -10,17 +10,17 @@
 **One validated design source compiled to Web CSS, Tailwind v4, shadcn/ui, SwiftUI, and `#![no_std]` Rust.**
 
 [![CI](https://github.com/greglum/kuroform/actions/workflows/ci.yml/badge.svg)](https://github.com/greglum/kuroform/actions/workflows/ci.yml)
-![Version v0.2.0](https://img.shields.io/badge/release-v0.2.0-176359?style=flat)
+![Version v0.3.0](https://img.shields.io/badge/release-v0.3.0-176359?style=flat)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime_deps-0-1c5a90?style=flat)
-![Core CSS 9.8 KiB](https://img.shields.io/badge/core_CSS-9.8_KiB_(2.7_gzip)-112923?style=flat)
+![Core CSS 11.0 KiB](https://img.shields.io/badge/core_CSS-11.0_KiB_(3.0_gzip)-112923?style=flat)
 ![WCAG 2.2 AA & AAA](https://img.shields.io/badge/WCAG_2.2-AA_%26_AAA-1c6642?style=flat)
 ![License MIT + OFL 1.1](https://img.shields.io/badge/license-MIT_%2F_OFL_1.1-435e55?style=flat)
 
-[Quick Start](#quick-start) · [Surfaces](#two-surfaces-four-appearances) · [Palette & Type](#typography-and-semantic-palette) · [Architecture](#single-source-architecture) · [Exports](#package-exports) · [Migration](#migrating-from-shelfwake-v01) · [Docs](#documentation)
+[Quick Start](#quick-start) · [Surfaces](#two-surfaces-four-appearances) · [Palette & Type](#typography-and-semantic-palette) · [Architecture](#single-source-architecture) · [Exports](#package-exports) · [Upgrade](#upgrading-from-v020) · [Migration](#migrating-from-shelfwake-v01) · [Docs](#documentation)
 
 </div>
 
-Kuroform compiles [tokens/source.json](tokens/source.json) into **99 deterministic files** across W3C DTCG 2025.10, layered CSS (`@layer` + `light-dark()`), Tailwind CSS v4, shadcn/ui, SCSS, typed TypeScript ESM, Xcode Asset Catalogs, Swift 6 modifiers, and `#![no_std]` Rust. Every palette pair passes automated WCAG 2.2 AA (Light and Dark) and AAA High Contrast checks before an artifact is emitted.
+Kuroform compiles [tokens/source.json](tokens/source.json) into **105 deterministic files** across W3C DTCG 2025.10, layered CSS (`@layer` + `light-dark()`), Tailwind CSS v4, shadcn/ui, SCSS, typed TypeScript ESM, Xcode Asset Catalogs, Swift 6 modifiers, and `#![no_std]` Rust. Every palette pair passes automated WCAG 2.2 AA (Light and Dark) and AAA High Contrast checks before an artifact is emitted.
 
 ---
 
@@ -29,7 +29,7 @@ Kuroform compiles [tokens/source.json](tokens/source.json) into **99 determinist
 Cycle through Oceanic Light, Oceanic Dark, Slate Light Workbench, Slate Dark Workbench, Slate High Contrast AAA, and modal dialog focus states rendered with live Kuroform CSS:
 
 <div align="center">
-  <img alt="Animated tour cycling Kuroform across Oceanic Light, Oceanic Dark, Slate Light Compact, Slate Dark Compact, Slate High Contrast AAA, and modal dialog focus ring" src="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-tour.gif" width="100%" />
+  <img alt="Animated tour cycling Kuroform across Oceanic Light, Oceanic Dark, Slate Light Compact, Slate Dark Compact, Slate High Contrast AAA, and modal dialog focus ring" src="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-tour.gif" width="100%" />
 </div>
 
 Inspect the interactive specimen locally without a build step:
@@ -46,9 +46,9 @@ python3 -m http.server 4173
 Kuroform pairs two distinct surface personalities across identical semantic token names and four resolved appearances (`light`, `dark`, `lightHighContrast`, `darkHighContrast`).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-surfaces-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-surfaces-light.png" />
-  <img alt="Side-by-side comparison of Oceanic Light, Oceanic Dark, Slate Light Workbench, and Slate Dark High Contrast AAA surfaces" src="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-surfaces-light.png" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-surfaces-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-surfaces-light.png" />
+  <img alt="Side-by-side comparison of Oceanic Light, Oceanic Dark, Slate Light Workbench, and Slate Dark High Contrast AAA surfaces" src="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-surfaces-light.png" width="100%" />
 </picture>
 
 | Property | `oceanic` (default) | `slate` |
@@ -57,46 +57,46 @@ Kuroform pairs two distinct surface personalities across identical semantic toke
 | Canvas (`light` / `dark`) | Warm paper `#f7f5ed` / Deep teal `#091518` | Cool slate `#edf1f3` / Graphite slate `#131b20` |
 | Card geometry | `20px` radius (`12pt` on compact controls) | `12px` radius, flat workbench cards |
 | Card elevation | Light-mode shadow (`0` shadow in Dark) | Flat `1px solid var(--border)` (`borderStrong` when elevated) |
-| Min WCAG text contrast | `5.43:1` Light · `6.50:1` Dark · `8.05:1` HC | `5.57:1` Light · `6.21:1` Dark · `8.19:1` HC |
+| Min WCAG text contrast | `5.43:1` Light · `6.20:1` Dark · `7.33:1` HC | `5.37:1` Light · `5.85:1` Dark · `7.24:1` HC |
 | Activation | Default (`data-surface="oceanic"`) | `data-surface="slate"` / `.kuroformSurface(.slate)` / `Surface::Slate` |
 
 ---
 
 ## Typography and Semantic Palette
 
-Kuroform bundles **Shelfwake Title v0.200** ([font/README.md](font/README.md), SIL OFL 1.1) for editorial headings at `32px+`, paired with metric-adjusted `'Shelfwake Title Fallback'`, `SF Pro` / system UI for controls, `Inter Variable` for long-form prose, and tabular monospaced figures (`.kf-num` / `.kuroformMonospacedDigits()`).
+Kuroform bundles **Shelfwake Title v0.200** ([font/README.md](font/README.md), SIL OFL 1.1) for editorial headings at `32px+`, paired with metric-adjusted `'Shelfwake Title Fallback'`; **Kuroform Text** ([font/kuroform-text/README.md](font/kuroform-text/README.md), a Source Serif 4 subset under SIL OFL 1.1) for prose, paired with metric-adjusted Georgia and Times fallbacks; `SF Pro` / system UI for controls; and tabular monospaced figures (`.kf-num` / `.kuroformMonospacedDigits()`). The type and palette image below predates v0.3.0 and does not show Kuroform Text or `warm`; see [specimen/prose-faces.html](specimen/prose-faces.html) for the current prose face.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-type-palette-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-type-palette-light.png" />
-  <img alt="Shelfwake Title typography scale alongside key Oceanic and Slate semantic color swatches" src="https://github.com/greglum/kuroform/releases/download/v0.2.0/kuroform-type-palette-light.png" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-type-palette-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-type-palette-light.png" />
+  <img alt="Shelfwake Title typography scale alongside key Oceanic and Slate semantic color swatches" src="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-type-palette-light.png" width="100%" />
 </picture>
 
 - **One primary action per region:** Teal (`primary`) marks the single primary button or active selection in a toolbar or dialog footer.
-- **Role discipline across 37 tokens:** `accent` (`chart2`) carries secondary emphasis and links, `warning` (`chart3`) flags overruns, `danger` handles destructive actions and live recording, and `ai` (`chart4` violet) is reserved strictly for machine-authored mutations.
-- **Full verified palette:** See the auto-generated 37-role hex matrix in [DESIGN.md](DESIGN.md#color-roles-wcag-aa--aaa-verified).
+- **Role discipline across 40 tokens:** `accent` (`chart2`) carries secondary emphasis and links, `warning` (`chart3`) flags overruns, `danger` handles destructive actions and live recording, `ai` (`chart4` violet) is reserved strictly for machine-authored mutations, and `warm` (`chart5`, sunrise clay) marks editorial highlights, story markers, and selected items inside content, never actions, links, focus, or status.
+- **Full verified palette:** See the auto-generated 40-role hex matrix in [DESIGN.md](DESIGN.md#color-roles-wcag-aa--aaa-verified).
 
 ---
 
 ## Single-Source Architecture
 
-All 99 generated artifacts compile in under 50 ms from [tokens/source.json](tokens/source.json) and pass schema, WCAG 2.2, and drift validation (`node scripts/build.mjs --check`).
+All 105 generated artifacts compile in under 50 ms from [tokens/source.json](tokens/source.json) and pass schema, WCAG 2.2, and drift validation (`node scripts/build.mjs --check`).
 
 ```mermaid
 flowchart LR
   SRC["tokens/source.json<br/>+ tokens/schema.json"] --> VAL["scripts/lib/validate.mjs<br/>Schema + WCAG AA/AAA + APCA"]
   VAL --> DTCG["emit-dtcg.mjs<br/>DTCG 2025.10 + Resolver + manifest"]
-  VAL --> WEB["emit-web.mjs + emit-web-types.mjs<br/>9.8 KiB CSS + Tailwind + shadcn + SCSS + TS"]
-  VAL --> SWIFT["emit-swift.mjs<br/>Swift 6 Palettes + 74 XCColorsets"]
+  VAL --> WEB["emit-web.mjs + emit-web-types.mjs<br/>11.0 KiB CSS + Tailwind + shadcn + SCSS + TS"]
+  VAL --> SWIFT["emit-swift.mjs<br/>Swift 6 Palettes + 80 XCColorsets"]
   VAL --> RUST["emit-rust.mjs<br/>no_std Rust + GPUI hex/sRGB"]
   VAL --> DOCS["emit-docs.mjs<br/>DESIGN.md Color Table"]
 ```
 
 - **Single token source (`tokens/`):** [tokens/source.json](tokens/source.json) and [tokens/schema.json](tokens/schema.json) emit [core.tokens.json](tokens/dist/core.tokens.json), eight surface/appearance files, [kuroform.resolver.json](tokens/dist/kuroform.resolver.json), and [manifest.json](tokens/dist/manifest.json).
-- **Web Core (`web/`):** Layered CSS ([web/kuroform.css](web/kuroform.css) at `10,081` bytes uncompressed / `2,771` bytes gzipped), Tailwind v4 `@theme inline` ([web/tailwind.css](web/tailwind.css)), shadcn/ui variable bridge ([web/shadcn.css](web/shadcn.css)), opt-in primitives ([web/components.css](web/components.css)), SCSS ([web/tokens.scss](web/tokens.scss)), typed runtime ([web/index.mjs](web/index.mjs) + [web/index.d.mts](web/index.d.mts)), `@greglum/design-lint` presets ([web/design-lint.preset.mjs](web/design-lint.preset.mjs)), and Shelfwake v0.1 CSS compat ([web/compat/shelfwake.css](web/compat/shelfwake.css)).
-- **SwiftUI (`Sources/Kuroform/` & `Sources/Shelfwake/`):** 74 Xcode Asset Catalog colorsets (`Kuroform.xcassets`), dynamic palettes (`KuroformPalette`), scales and density metrics (`KuroformMetrics`), SwiftUI modifiers (`.kuroformCard()`, `KuroformButtonStyle`, `KuroformBadge`), and the deprecated `Shelfwake` compatibility target.
+- **Web Core (`web/`):** Layered CSS ([web/kuroform.css](web/kuroform.css) at `11,226` bytes uncompressed / `3,042` bytes with `gzip -9`), Tailwind v4 `@theme inline` ([web/tailwind.css](web/tailwind.css)), shadcn/ui variable bridge ([web/shadcn.css](web/shadcn.css)), opt-in primitives ([web/components.css](web/components.css)), SCSS ([web/tokens.scss](web/tokens.scss)), typed runtime ([web/index.mjs](web/index.mjs) + [web/index.d.mts](web/index.d.mts)), `@greglum/design-lint` presets ([web/design-lint.preset.mjs](web/design-lint.preset.mjs)), and Shelfwake v0.1 CSS compat ([web/compat/shelfwake.css](web/compat/shelfwake.css)).
+- **SwiftUI (`Sources/Kuroform/` & `Sources/Shelfwake/`):** 80 Xcode Asset Catalog colorsets (`Kuroform.xcassets`), dynamic palettes (`KuroformPalette`), scales and density metrics (`KuroformMetrics`), SwiftUI modifiers (`.kuroformCard()`, `KuroformButtonStyle`, `KuroformBadge`), and the deprecated `Shelfwake` compatibility target.
 - **Rust (`crates/kuroform-tokens/`):** `#![no_std]` and `#![forbid(unsafe_code)]` crate (Rust 2024 edition, MSRV `1.85`) offering `O(1)` `const fn palette(Surface, Appearance)` lookups (`hex: u32` ready for `gpui::rgb(...)`, `rgb: [u8; 3]`, `srgb: [f32; 3]`, and `hex_str`).
-- **Display typeface (`font/`):** `Shelfwake Title` v0.200 (SIL OFL 1.1) shipping WOFF2, TTF, editable outlines, reproducible Python build script, and OpenType table check (`scripts/verify-font.py`).
+- **Typefaces (`font/`):** `Shelfwake Title` v0.200 (SIL OFL 1.1) shipping WOFF2, TTF, editable outlines, reproducible Python build script, and OpenType table check (`scripts/verify-font.py`), plus the `Kuroform Text` prose face (`font/kuroform-text/`, Source Serif 4 subset, SIL OFL 1.1) with a pinned, deterministic build script and a SHA-256 manifest.
 
 ---
 
@@ -107,7 +107,7 @@ flowchart LR
 Install directly from the release tag (`Node >= 22.13.0`, zero runtime dependencies):
 
 ```sh
-pnpm add github:greglum/kuroform#v0.2.0
+pnpm add github:greglum/kuroform#v0.3.0
 ```
 
 Import the token layer, optional component primitives, and runtime helper ([docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md)):
@@ -115,7 +115,7 @@ Import the token layer, optional component primitives, and runtime helper ([docs
 ```ts
 import '@greglum/kuroform/css'
 import '@greglum/kuroform/components.css' // optional layered primitives
-import '@greglum/kuroform/font.css'       // optional Shelfwake Title display font
+import '@greglum/kuroform/font.css'       // optional Shelfwake Title and Kuroform Text faces
 import { applyKuroformTheme } from '@greglum/kuroform'
 
 applyKuroformTheme(document.documentElement, {
@@ -165,7 +165,7 @@ Add the Swift package in `Package.swift` ([docs/porting/swiftui.md](docs/porting
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/greglum/kuroform.git", from: "0.2.0")
+    .package(url: "https://github.com/greglum/kuroform.git", from: "0.3.0")
 ]
 ```
 
@@ -198,7 +198,7 @@ Add `kuroform-tokens` to `Cargo.toml` ([docs/porting/rust-gpui-tauri.md](docs/po
 
 ```toml
 [dependencies]
-kuroform-tokens = { git = "https://github.com/greglum/kuroform.git", tag = "v0.2.0" }
+kuroform-tokens = { git = "https://github.com/greglum/kuroform.git", tag = "v0.3.0" }
 ```
 
 ```rust
@@ -223,14 +223,14 @@ Every surface and appearance mode is validated on every build (`tokens/dist/mani
 
 | Surface & Mode | Min Text WCAG | Min Control WCAG | APCA Body on Surface (Lc) | APCA Primary Button (Lc) |
 | --- | --- | --- | --- | --- |
-| `oceanic` Light | `5.43:1` | `3.79:1` | `100.7` | `-88.1` |
-| `oceanic` Dark | `6.50:1` | `4.21:1` | `-97.4` | `67.5` |
-| `oceanic` Light HC | `8.05:1` | `5.04:1` | `105.0` | `-97.3` |
-| `oceanic` Dark HC | `9.40:1` | `6.53:1` | `-103.6` | `82.3` |
-| `slate` Light | `5.57:1` | `4.01:1` | `102.6` | `-88.5` |
-| `slate` Dark | `6.21:1` | `4.23:1` | `-92.7` | `71.2` |
-| `slate` Light HC | `8.19:1` | `5.07:1` | `105.1` | `-97.0` |
-| `slate` Dark HC | `9.01:1` | `6.02:1` | `-101.5` | `84.4` |
+| `oceanic` Light | `5.43:1` | `3.71:1` | `100.7` | `-88.1` |
+| `oceanic` Dark | `6.20:1` | `4.21:1` | `-97.4` | `67.5` |
+| `oceanic` Light HC | `7.33:1` | `5.04:1` | `105` | `-97.3` |
+| `oceanic` Dark HC | `8.32:1` | `6.53:1` | `-103.6` | `82.3` |
+| `slate` Light | `5.37:1` | `3.64:1` | `102.6` | `-92.3` |
+| `slate` Dark | `5.85:1` | `4.23:1` | `-92.7` | `71.2` |
+| `slate` Light HC | `7.24:1` | `5.07:1` | `105.1` | `-97` |
+| `slate` Dark HC | `7.80:1` | `6.02:1` | `-101.5` | `84.4` |
 
 ---
 
@@ -248,7 +248,7 @@ Every surface and appearance mode is validated on every build (`tokens/dist/mani
 | `@greglum/kuroform/tailwind.css` | `web/tailwind.css` | Tailwind CSS v4 `@theme inline` bridge |
 | `@greglum/kuroform/shadcn.css` | `web/shadcn.css` | shadcn/ui CSS variable bridge preserving `--kf-accent` / `--chart2` |
 | `@greglum/kuroform/components.css` | `web/components.css` | Opt-in cards, buttons, badges, fields, callouts, tables, modal dialogs |
-| `@greglum/kuroform/font.css` | `web/font.css` | `@font-face` declarations for `Shelfwake Title` + metric-adjusted fallback |
+| `@greglum/kuroform/font.css` | `web/font.css` | `@font-face` declarations for `Shelfwake Title`, `Kuroform Text`, and their metric-adjusted fallbacks |
 | `@greglum/kuroform/tokens.scss` | `web/tokens.scss` | SCSS scale variables and `$kf-palettes` map |
 | `@greglum/kuroform/compat/shelfwake.css` | `web/compat/shelfwake.css` | Deprecated v0.1 `--sw-*` and `[data-contrast]` CSS bridge |
 | `@greglum/kuroform/shelfwake.css` | `web/compat/shelfwake.css` | Short alias for the Shelfwake v0.1 compat stylesheet |
@@ -260,6 +260,12 @@ Every surface and appearance mode is validated on every build (`tokens/dist/mani
 | `@greglum/kuroform/tokens/slate/*` | `tokens/dist/slate.*.tokens.json` | Slate `light`, `dark`, `light-hc`, `dark-hc` DTCG color tokens |
 
 </details>
+
+---
+
+## Upgrading from v0.2.0
+
+v0.3.0 adds the `warm` role family, replaces Inter with Kuroform Text in `--kf-font-prose`, and points `chart5` at `warm`. Import `@greglum/kuroform/font.css` to load the prose face. Rust `Palette`, Swift `KuroformModeValues` and `KuroformBadgeTone`, and the TypeScript palette and density types gained fields, so hand-built values and exhaustive switches need updates. The full list is in [CHANGELOG.md](CHANGELOG.md#migrating-from-v020).
 
 ---
 
@@ -281,7 +287,7 @@ Run the full multi-stack gate locally (`--strict` fails if Chromium, Swift, Swif
 ./scripts/verify.sh --strict
 ```
 
-Checks enforced on every change: file line limits (`<= 400` target, `<= 500` cap), zero drift across 99 generated files, WCAG 2.2 AA/AAA contrast, 17 Node unit/negative/hygiene tests, OpenType binary/zip verification, `npm pack` + strict TypeScript (`NodeNext` and `Bundler`) consumer smoke tests, headless Chromium CDP cascade/forced-colors/axe checks, `swift test`, `swiftlint lint --strict`, `cargo test`, `cargo clippy --all-targets -- -D warnings`, and `gitleaks`.
+Checks enforced on every change: file line limits (`<= 400` target, `<= 500` cap), zero drift across 105 generated files, WCAG 2.2 AA/AAA contrast, 19 Node unit/negative/hygiene tests, OpenType binary/zip verification, `npm pack` + strict TypeScript (`NodeNext` and `Bundler`) consumer smoke tests, headless Chromium CDP cascade/forced-colors/axe checks, `swift test`, `swiftlint lint --strict`, `cargo test`, `cargo clippy --all-targets -- -D warnings`, and `gitleaks`.
 
 ---
 
@@ -289,18 +295,19 @@ Checks enforced on every change: file line limits (`<= 400` target, `<= 500` cap
 
 | Document | Scope |
 | --- | --- |
-| [DESIGN.md](DESIGN.md) | Visual contract, surface discipline, typography/density specs, and verified 37-role hex table |
+| [DESIGN.md](DESIGN.md) | Visual contract, surface discipline, typography/density specs, and verified 40-role hex table |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Single-source codegen pipeline, CSS `@layer` + space-toggle design, SwiftUI & Rust guarantees |
 | [AGENTS.md](AGENTS.md) | Coding agent guardrails, directory ownership, and mandatory checks |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local development workflow, quality bar, and release media policy |
 | [SECURITY.md](SECURITY.md) | Trust boundaries, init-script sanitization, and vulnerability reporting |
-| [CHANGELOG.md](CHANGELOG.md) | Release history from Shelfwake v0.1.0 through Kuroform v0.2.0 |
+| [CHANGELOG.md](CHANGELOG.md) | Release history from Shelfwake v0.1.0 through Kuroform v0.3.0, with v0.2.0 migration notes |
 | [font/README.md](font/README.md) | `Shelfwake Title` specimen notes, glyph coverage, and reproducible build instructions |
 | [docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md) | Web, React, Tailwind v4, shadcn/ui, SSR bootstrap, and design-lint setup |
 | [docs/porting/swiftui.md](docs/porting/swiftui.md) | SwiftPM, XcodeGen, Dynamic Type, Liquid Glass rules, and `Shelfwake` migration |
 | [docs/porting/rust-gpui-tauri.md](docs/porting/rust-gpui-tauri.md) | `#![no_std]` Cargo setup, `gpui::rgb`, scales, and Tauri WebView parity |
 | [docs/porting/dtcg-and-future-stacks.md](docs/porting/dtcg-and-future-stacks.md) | W3C DTCG 2025.10 Resolver, SCSS `$kf-*` tokens, and custom emitters |
-| ADRs: [0001](docs/adr/0001-kuroform-identity-and-shelfwake-compatibility.md) · [0002](docs/adr/0002-layered-css-and-light-dark-cascade.md) · [0003](docs/adr/0003-zero-dependency-multi-stack-codegen.md) | Brand identity, CSS `@layer` + `light-dark()` cascade, and zero-runtime-dependency codegen decisions |
+| [font/kuroform-text/README.md](font/kuroform-text/README.md) | `Kuroform Text` prose face: source, subset, fallbacks, and rebuild steps |
+| ADRs: [0001](docs/adr/0001-kuroform-identity-and-shelfwake-compatibility.md) · [0002](docs/adr/0002-layered-css-and-light-dark-cascade.md) · [0003](docs/adr/0003-zero-dependency-multi-stack-codegen.md) · [0004](docs/adr/0004-warm-role-and-prose-face.md) | Brand identity, CSS `@layer` + `light-dark()` cascade, zero-runtime-dependency codegen, and the warm role and prose face decisions |
 
 ---
 
@@ -308,3 +315,4 @@ Checks enforced on every change: file line limits (`<= 400` target, `<= 500` cap
 
 - **Code, tokens, stylesheets, and documentation:** [MIT](LICENSE) (Copyright 2026 Greg Lum)
 - **`Shelfwake Title` typeface (`font/`):** [SIL Open Font License 1.1](font/OFL.txt)
+- **`Kuroform Text` typeface (`font/kuroform-text/`, from Source Serif 4):** [SIL Open Font License 1.1](font/kuroform-text/OFL.txt)

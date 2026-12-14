@@ -4,7 +4,7 @@
     "package": "@greglum/kuroform",
     "swiftModule": "Kuroform",
     "rustCrate": "kuroform-tokens",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "prefix": "kf",
     "displayFont": "Shelfwake Title"
   },
@@ -61,7 +61,7 @@
   "typography": {
     "display": "'Shelfwake Title', 'Shelfwake Title Fallback', 'New York', Georgia, serif",
     "ui": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif",
-    "prose": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    "prose": "'Kuroform Text', 'Kuroform Text Fallback', 'Kuroform Text Fallback Times', Georgia, 'Times New Roman', serif",
     "mono": "ui-monospace, 'SF Mono', Menlo, monospace",
     "weights": {
       "regular": 400,
@@ -117,18 +117,8 @@
     "durationFastMs": 120,
     "durationBaseMs": 180,
     "durationSlowMs": 260,
-    "easeCalm": [
-      0.22,
-      1,
-      0.36,
-      1
-    ],
-    "easeOut": [
-      0.16,
-      1,
-      0.3,
-      1
-    ]
+    "easeCalm": [0.22, 1, 0.36, 1],
+    "easeOut": [0.16, 1, 0.3, 1]
   },
   "elevation": {
     "light": {
@@ -192,11 +182,14 @@
         "ai": "#563eb0",
         "aiForeground": "#fcfaff",
         "aiSubtle": "#e4e2f1",
+        "warm": "#904311",
+        "warmForeground": "#ffffff",
+        "warmSubtle": "#f3dfd0",
         "chart1": "#176359",
         "chart2": "#285779",
         "chart3": "#7f4900",
         "chart4": "#563eb0",
-        "chart5": "#6c4b23"
+        "chart5": "#904311"
       },
       "dark": {
         "background": "#091518",
@@ -231,11 +224,14 @@
         "ai": "#c6b5ff",
         "aiForeground": "#130b2e",
         "aiSubtle": "#2a3745",
+        "warm": "#e3a06c",
+        "warmForeground": "#1f1006",
+        "warmSubtle": "#34271e",
         "chart1": "#80cebc",
         "chart2": "#9fc4e0",
         "chart3": "#f2c15a",
         "chart4": "#c6b5ff",
-        "chart5": "#dba872"
+        "chart5": "#e3a06c"
       },
       "lightHighContrast": {
         "background": "#faf8f2",
@@ -270,11 +266,14 @@
         "ai": "#3f2796",
         "aiForeground": "#ffffff",
         "aiSubtle": "#ece9f5",
+        "warm": "#763202",
+        "warmForeground": "#ffffff",
+        "warmSubtle": "#f7e8dd",
         "chart1": "#0d4a42",
         "chart2": "#1a4261",
         "chart3": "#663900",
         "chart4": "#3f2796",
-        "chart5": "#573915"
+        "chart5": "#763202"
       },
       "darkHighContrast": {
         "background": "#040b0d",
@@ -309,11 +308,14 @@
         "ai": "#dad0ff",
         "aiForeground": "#0c0521",
         "aiSubtle": "#212d35",
+        "warm": "#f0b283",
+        "warmForeground": "#140902",
+        "warmSubtle": "#261d16",
         "chart1": "#9ee5d5",
         "chart2": "#b8daf5",
         "chart3": "#ffd578",
         "chart4": "#dad0ff",
-        "chart5": "#f0be86"
+        "chart5": "#f0b283"
       }
     },
     "slate": {
@@ -350,11 +352,14 @@
         "ai": "#5941b2",
         "aiForeground": "#ffffff",
         "aiSubtle": "#e8e4f4",
+        "warm": "#8a3d07",
+        "warmForeground": "#ffffff",
+        "warmSubtle": "#f3dfd0",
         "chart1": "#005a53",
         "chart2": "#175183",
         "chart3": "#784400",
         "chart4": "#5941b2",
-        "chart5": "#6c4b23"
+        "chart5": "#8a3d07"
       },
       "dark": {
         "background": "#131b20",
@@ -389,11 +394,14 @@
         "ai": "#cbbaff",
         "aiForeground": "#130b2e",
         "aiSubtle": "#353c4b",
+        "warm": "#e7a36f",
+        "warmForeground": "#1f1006",
+        "warmSubtle": "#34271e",
         "chart1": "#6cd6cc",
         "chart2": "#98cdf5",
         "chart3": "#f5c451",
         "chart4": "#cbbaff",
-        "chart5": "#dba872"
+        "chart5": "#e7a36f"
       },
       "lightHighContrast": {
         "background": "#f2f5f7",
@@ -428,11 +436,14 @@
         "ai": "#422999",
         "aiForeground": "#ffffff",
         "aiSubtle": "#eceaf5",
+        "warm": "#743101",
+        "warmForeground": "#ffffff",
+        "warmSubtle": "#f7e8dd",
         "chart1": "#004b46",
         "chart2": "#114370",
         "chart3": "#663800",
         "chart4": "#422999",
-        "chart5": "#573915"
+        "chart5": "#743101"
       },
       "darkHighContrast": {
         "background": "#0b1115",
@@ -467,11 +478,14 @@
         "ai": "#dfd4ff",
         "aiForeground": "#0d0621",
         "aiSubtle": "#29313b",
+        "warm": "#f3b586",
+        "warmForeground": "#140902",
+        "warmSubtle": "#261d16",
         "chart1": "#96eae2",
         "chart2": "#b5dfff",
         "chart3": "#ffd573",
         "chart4": "#dfd4ff",
-        "chart5": "#f0be86"
+        "chart5": "#f3b586"
       }
     }
   }
