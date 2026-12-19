@@ -1,4 +1,4 @@
-//! Zero-dependency, `#![no_std]` design tokens for the Kuroform design system.
+//! Zero-dependency, `#![no_std]` design tokens for the Kurofoam design system.
 #![no_std]
 #![forbid(unsafe_code)]
 
@@ -90,7 +90,7 @@ pub struct SurfaceSet {
     pub dark_high_contrast: Palette,
 }
 
-/// Curated Kuroform surface identity.
+/// Curated Kurofoam surface identity.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Surface {
     Oceanic,

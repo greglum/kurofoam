@@ -2,15 +2,15 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools==4.60.1", "brotli==1.1.0"]
 # ///
-"""Build Kuroform Sans, the UI and display face, from pinned Instrument Sans sources.
+"""Build Kurofoam Sans, the UI and display face, from pinned Instrument Sans sources.
 
 Downloads the Google Fonts build of Instrument Sans at a fixed commit, checks each
 file's SHA-256, pins the width axis at 100, keeps weights 400 to 700, renames the
 family, validates Hawaiian kahako coverage and tabular figure behavior, and writes
-kuroform-sans-latin.woff2, OFL.txt, and manifest.json next to this script.
+kurofoam-sans-latin.woff2, OFL.txt, and manifest.json next to this script.
 
 Run from the repository root:
-    uv run --script font/kuroform-sans/build-kuroform-sans.py
+    uv run --script font/kurofoam-sans/build-kurofoam-sans.py
 """
 
 from __future__ import annotations
@@ -34,8 +34,8 @@ FONT_SHA256 = "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1"
 OFL_NAME = "OFL.txt"
 OFL_SHA256 = "9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966"
 
-FAMILY = "Kuroform Sans"
-POSTSCRIPT = "KuroformSans"
+FAMILY = "Kurofoam Sans"
+POSTSCRIPT = "KurofoamSans"
 WIDTH = 100
 WEIGHTS = (400, 700)
 LATIN = (
@@ -83,10 +83,10 @@ def rename(font: TTFont) -> None:
 
 def verify_tnum(font: TTFont) -> None:
     if "GSUB" not in font:
-        sys.exit("Kuroform Sans missing GSUB table for tnum verification")
+        sys.exit("Kurofoam Sans missing GSUB table for tnum verification")
     gsub = font["GSUB"].table
     if not gsub.FeatureList:
-        sys.exit("Kuroform Sans GSUB has no FeatureList")
+        sys.exit("Kurofoam Sans GSUB has no FeatureList")
     mapping: dict[str, str] = {}
     for rec in gsub.FeatureList.FeatureRecord:
         if rec.FeatureTag != "tnum":
@@ -160,7 +160,7 @@ def main() -> None:
     (HERE / "OFL.txt").write_bytes(ofl_bytes)
 
     font_bytes = fetch(FONT_NAME, FONT_SHA256)
-    entry = build(font_bytes, HERE / "kuroform-sans-latin.woff2")
+    entry = build(font_bytes, HERE / "kurofoam-sans-latin.woff2")
     manifest = {
         "family": FAMILY,
         "source": "Instrument Sans (Google Fonts build)",

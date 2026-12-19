@@ -1,7 +1,7 @@
 {
-  "name": "@greglum/kuroform",
-  "version": "0.4.0",
-  "description": "Kuroform enterprise portable coastal design system for Web, React, Tailwind v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI.",
+  "name": "@greglum/kurofoam",
+  "version": "0.5.0",
+  "description": "Kurofoam enterprise portable coastal design system for Web, React, Tailwind v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI.",
   "type": "module",
   "license": "MIT",
   "sideEffects": [
@@ -11,13 +11,13 @@
   "engines": {
     "node": ">=22.13.0"
   },
-  "homepage": "https://github.com/greglum/kuroform#readme",
+  "homepage": "https://github.com/greglum/kurofoam#readme",
   "bugs": {
-    "url": "https://github.com/greglum/kuroform/issues"
+    "url": "https://github.com/greglum/kurofoam/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/greglum/kuroform.git"
+    "url": "git+https://github.com/greglum/kurofoam.git"
   },
   "exports": {
     ".": {
@@ -30,8 +30,8 @@
       "import": "./web/tokens.mjs",
       "default": "./web/tokens.mjs"
     },
-    "./css": "./web/kuroform.css",
-    "./kuroform.css": "./web/kuroform.css",
+    "./css": "./web/kurofoam.css",
+    "./kurofoam.css": "./web/kurofoam.css",
     "./tailwind.css": "./web/tailwind.css",
     "./shadcn.css": "./web/shadcn.css",
     "./components.css": "./web/components.css",
@@ -45,7 +45,7 @@
       "default": "./web/design-lint.preset.mjs"
     },
     "./tokens/core": "./tokens/dist/core.tokens.json",
-    "./tokens/resolver": "./tokens/dist/kuroform.resolver.json",
+    "./tokens/resolver": "./tokens/dist/kurofoam.resolver.json",
     "./tokens/manifest": "./tokens/dist/manifest.json",
     "./tokens/oceanic/light": "./tokens/dist/oceanic.light.tokens.json",
     "./tokens/oceanic/dark": "./tokens/dist/oceanic.dark.tokens.json",
@@ -63,14 +63,14 @@
     "README.md",
     "font/OFL.txt",
     "font/README.md",
-    "font/kuroform-sans/OFL.txt",
-    "font/kuroform-sans/README.md",
-    "font/kuroform-sans/kuroform-sans-latin.woff2",
-    "font/kuroform-text/OFL.txt",
-    "font/kuroform-text/README.md",
-    "font/kuroform-text/kuroform-text-latin.woff2",
-    "font/kuroform-text/kuroform-text-latin-ext.woff2",
-    "font/kuroform-text/kuroform-text-italic-latin.woff2",
+    "font/kurofoam-sans/OFL.txt",
+    "font/kurofoam-sans/README.md",
+    "font/kurofoam-sans/kurofoam-sans-latin.woff2",
+    "font/kurofoam-text/OFL.txt",
+    "font/kurofoam-text/README.md",
+    "font/kurofoam-text/kurofoam-text-latin.woff2",
+    "font/kurofoam-text/kurofoam-text-latin-ext.woff2",
+    "font/kurofoam-text/kurofoam-text-italic-latin.woff2",
     "font/shelfwake-title.woff2",
     "tokens/schema.json",
     "tokens/source.json",

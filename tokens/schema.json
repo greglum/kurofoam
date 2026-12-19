@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://greglum.com/schemas/kuroform/tokens.source.schema.json",
-  "title": "Kuroform Token Source",
+  "$id": "https://greglum.com/schemas/kurofoam/tokens.source.schema.json",
+  "title": "Kurofoam Token Source",
   "type": "object",
   "additionalProperties": false,
   "required": [

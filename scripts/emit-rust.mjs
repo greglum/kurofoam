@@ -147,7 +147,7 @@ function buildRustScales(source) {
 
 export function buildRustOutputs(source) {
   const files = new Map()
-  files.set('crates/kuroform-tokens/src/generated_palettes.rs', buildRustPalettes(source))
-  files.set('crates/kuroform-tokens/src/generated_scales.rs', buildRustScales(source))
+  files.set('crates/kurofoam-tokens/src/generated_palettes.rs', buildRustPalettes(source))
+  files.set('crates/kurofoam-tokens/src/generated_scales.rs', buildRustScales(source))
   return files
 }

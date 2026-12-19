@@ -1,5 +1,5 @@
 {
-  "$description": "Kuroform core scale, typography, motion, density, and layout tokens (W3C DTCG 2025.10)",
+  "$description": "Kurofoam core scale, typography, motion, density, and layout tokens (W3C DTCG 2025.10)",
   "space": {
     "0": {
       "$type": "dimension",
@@ -164,7 +164,7 @@
     "display": {
       "$type": "fontFamily",
       "$value": [
-        "Kuroform Sans",
+        "Kurofoam Sans",
         "KS Fallback",
         "KS Arial",
         "-apple-system",
@@ -174,7 +174,7 @@
     "ui": {
       "$type": "fontFamily",
       "$value": [
-        "Kuroform Sans",
+        "Kurofoam Sans",
         "KS Fallback",
         "KS Arial",
         "-apple-system",
@@ -186,9 +186,9 @@
     "prose": {
       "$type": "fontFamily",
       "$value": [
-        "Kuroform Text",
-        "Kuroform Text Fallback",
-        "Kuroform Text Fallback Times",
+        "Kurofoam Text",
+        "Kurofoam Text Fallback",
+        "Kurofoam Text Fallback Times",
         "Georgia",
         "Times New Roman",
         "serif"

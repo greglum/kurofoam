@@ -1,14 +1,14 @@
 import SwiftUI
 import XCTest
-@testable import Kuroform
+@testable import Kurofoam
 @testable import Shelfwake
 
-final class KuroformCompatTests: XCTestCase {
+final class KurofoamCompatTests: XCTestCase {
     @MainActor
     @available(*, deprecated)
     func testShelfwakeCompatAliasesRemainCompatible() {
-        XCTAssertEqual(Color.shelfwakeSlate.lightValues.primary.green, Color.kuroformSlate.lightValues.primary.green)
-        XCTAssertEqual(Color.shelfwake.lightValues.primary.red, Color.kuroform.lightValues.primary.red)
+        XCTAssertEqual(Color.shelfwakeSlate.lightValues.primary.green, Color.kurofoamSlate.lightValues.primary.green)
+        XCTAssertEqual(Color.shelfwake.lightValues.primary.red, Color.kurofoam.lightValues.primary.red)
         XCTAssertEqual(ShelfwakeRadius.xs, 4)
         XCTAssertEqual(ShelfwakeRadius.sm, 6)
         XCTAssertEqual(ShelfwakeRadius.md, 8)

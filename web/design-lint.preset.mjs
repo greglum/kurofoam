@@ -2,7 +2,7 @@
  * Recommended usage and rendered audit presets for @greglum/design-lint.
  * Pass the preset to createDesignLint or collectRenderedUsage.
  */
-export function kuroformDesignLintPreset({
+export function kurofoamDesignLintPreset({
   button,
   buttons,
   dialogFooter,
@@ -43,7 +43,7 @@ export function kuroformDesignLintPreset({
   return config
 }
 
-export function kuroformRenderedAuditPreset({
+export function kurofoamRenderedAuditPreset({
   buttonSelector = '.kf-btn, .sw-btn',
   regionSelector = 'dialog footer, .kf-dialog-footer',
   primarySelector = '.kf-btn-primary, .sw-btn-primary',
@@ -73,5 +73,5 @@ export function kuroformRenderedAuditPreset({
   }
 }
 
-/** @deprecated Use kuroformDesignLintPreset. */
-export const shelfwakeDesignLintPreset = kuroformDesignLintPreset
+/** @deprecated Use kurofoamDesignLintPreset. */
+export const shelfwakeDesignLintPreset = kurofoamDesignLintPreset

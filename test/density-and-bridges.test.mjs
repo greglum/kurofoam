@@ -32,7 +32,7 @@ test('workbench density metrics, radii, subtle border, and bridge exports stay i
     assert.match(dts, new RegExp(`^\\s+${field}:\\s*number$`, 'm'))
   }
 
-  const css = readFileSync(resolve(ROOT, 'web/kuroform.css'), 'utf8')
+  const css = readFileSync(resolve(ROOT, 'web/kurofoam.css'), 'utf8')
   for (const tokenName of [
     '--kf-control-height:',
     '--kf-table-head-height:',
@@ -40,10 +40,10 @@ test('workbench density metrics, radii, subtle border, and bridge exports stay i
     '--kf-tile-radius:',
     '--kf-subtle-control-border:',
   ]) {
-    assert.ok(css.includes(tokenName), `web/kuroform.css missing ${tokenName}`)
+    assert.ok(css.includes(tokenName), `web/kurofoam.css missing ${tokenName}`)
   }
   assert.ok(!css.includes('box-shadow:none') && !css.includes('--kf-card-shadow:none'), 'flat shadows must use 0 0 #0000')
-  assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kuroform.css exceeds 11264 bytes`)
+  assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kurofoam.css exceeds 11264 bytes`)
 
   const comp = readFileSync(resolve(ROOT, 'web/components.css'), 'utf8')
   assert.match(comp, /\.kf-badge-accent\s*\{[^}]*var\(--kf-accent,\s*var\(--accent\)\)/)

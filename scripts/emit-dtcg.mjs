@@ -155,7 +155,7 @@ function buildCoreTokens(source) {
   }
 
   return {
-    $description: 'Kuroform core scale, typography, motion, density, and layout tokens (W3C DTCG 2025.10)',
+    $description: 'Kurofoam core scale, typography, motion, density, and layout tokens (W3C DTCG 2025.10)',
     space,
     radius,
     border,
@@ -174,9 +174,9 @@ function buildCoreTokens(source) {
 
 function buildResolver() {
   return {
-    name: 'Kuroform Design Tokens Resolver',
+    name: 'Kurofoam Design Tokens Resolver',
     version: '2025.10',
-    description: 'Resolves Kuroform surface, color scheme, and contrast combinations into concrete DTCG tokens.',
+    description: 'Resolves Kurofoam surface, color scheme, and contrast combinations into concrete DTCG tokens.',
     sets: {
       core: {
         sources: [{ $ref: './core.tokens.json' }],
@@ -242,7 +242,7 @@ function buildManifest(source) {
 export function buildDtcgOutputs(source) {
   const files = new Map()
   files.set('tokens/dist/core.tokens.json', JSON.stringify(buildCoreTokens(source), null, 2) + '\n')
-  files.set('tokens/dist/kuroform.resolver.json', JSON.stringify(buildResolver(), null, 2) + '\n')
+  files.set('tokens/dist/kurofoam.resolver.json', JSON.stringify(buildResolver(), null, 2) + '\n')
   files.set('tokens/dist/manifest.json', JSON.stringify(buildManifest(source), null, 2) + '\n')
 
   for (const surfaceName of SURFACES) {
@@ -260,7 +260,7 @@ export function buildDtcgOutputs(source) {
             hex,
           },
           $extensions: {
-            'com.greglum.kuroform': {
+            'com.greglum.kurofoam': {
               oklch: hexToOklch(hex),
             },
           },

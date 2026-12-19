@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 const ROOT = resolve(import.meta.dirname, '..')
 const localTsc = resolve(ROOT, 'node_modules/.bin/tsc')
 const tscBin = existsSync(localTsc) ? localTsc : 'tsc'
-const scratch = mkdtempSync(resolve(tmpdir(), 'kuroform-pack-smoke-'))
+const scratch = mkdtempSync(resolve(tmpdir(), 'kurofoam-pack-smoke-'))
 
 try {
   // 1. Create tarball via npm pack into isolated scratch dir
@@ -23,9 +23,9 @@ try {
   const tgzBytes = readFileSync(tgzPath).byteLength
   assert.ok(tgzBytes <= 204800, `Tarball size ${tgzBytes} bytes exceeds 200 KB budget`)
 
-  // 2. Unpack into consumer node_modules/@greglum/kuroform
+  // 2. Unpack into consumer node_modules/@greglum/kurofoam
   const consumerDir = resolve(scratch, 'consumer')
-  const pkgInstallDir = resolve(consumerDir, 'node_modules/@greglum/kuroform')
+  const pkgInstallDir = resolve(consumerDir, 'node_modules/@greglum/kurofoam')
   mkdirSync(pkgInstallDir, { recursive: true })
   execFileSync('tar', ['-xzf', tgzPath, '-C', pkgInstallDir, '--strip-components=1'])
 
@@ -38,15 +38,15 @@ try {
   writeFileSync(
     resolve(consumerDir, 'smoke.mjs'),
     `import assert from 'node:assert/strict';
-import { applyKuroformTheme, createKuroformInitScript, getKuroformPalette, tokens } from '@greglum/kuroform';
-import { kuroformDesignLintPreset, kuroformRenderedAuditPreset } from '@greglum/kuroform/design-lint';
+import { applyKurofoamTheme, createKurofoamInitScript, getKurofoamPalette, tokens } from '@greglum/kurofoam';
+import { kurofoamDesignLintPreset, kurofoamRenderedAuditPreset } from '@greglum/kurofoam/design-lint';
 
-assert.equal(tokens.meta.name, 'Kuroform');
-assert.equal(getKuroformPalette('slate', 'dark').primary, '#6cd6cc');
-assert.ok(createKuroformInitScript().includes('kuroform-theme'));
-assert.equal(kuroformDesignLintPreset({ button: '@/ui/btn#Btn' }).labels['@/ui/btn#Btn'].max, 35);
-assert.equal(kuroformRenderedAuditPreset().checkHeadingOrder, true);
-assert.equal(typeof applyKuroformTheme, 'function');
+assert.equal(tokens.meta.name, 'Kurofoam');
+assert.equal(getKurofoamPalette('slate', 'dark').primary, '#6cd6cc');
+assert.ok(createKurofoamInitScript().includes('kurofoam-theme'));
+assert.equal(kurofoamDesignLintPreset({ button: '@/ui/btn#Btn' }).labels['@/ui/btn#Btn'].max, 35);
+assert.equal(kurofoamRenderedAuditPreset().checkHeadingOrder, true);
+assert.equal(typeof applyKurofoamTheme, 'function');
 console.log('ESM_PACK_SMOKE_PASS');
 `,
   )
@@ -66,7 +66,7 @@ console.log('ESM_PACK_SMOKE_PASS');
     if (typeof target === 'string' && relEndsWithJson(target)) {
       execFileSync(
         'node',
-        ['-e', `import { createRequire } from 'node:module'; createRequire(import.meta.url)(${JSON.stringify(`@greglum/kuroform${subpath.slice(1)}`)});`],
+        ['-e', `import { createRequire } from 'node:module'; createRequire(import.meta.url)(${JSON.stringify(`@greglum/kurofoam${subpath.slice(1)}`)});`],
         { cwd: consumerDir, stdio: 'pipe' },
       )
     }
@@ -79,31 +79,31 @@ console.log('ESM_PACK_SMOKE_PASS');
   writeFileSync(
     resolve(consumerDir, 'smoke.ts'),
     `import {
-  applyKuroformTheme,
-  createKuroformInitScript,
-  getKuroformPalette,
-  resolveKuroformAppearance,
+  applyKurofoamTheme,
+  createKurofoamInitScript,
+  getKurofoamPalette,
+  resolveKurofoamAppearance,
   tokens,
-  type KuroformThemeState,
-} from '@greglum/kuroform';
+  type KurofoamThemeState,
+} from '@greglum/kurofoam';
 import {
-  kuroformDesignLintPreset,
-  kuroformRenderedAuditPreset,
-} from '@greglum/kuroform/design-lint';
+  kurofoamDesignLintPreset,
+  kurofoamRenderedAuditPreset,
+} from '@greglum/kurofoam/design-lint';
 
-const state: KuroformThemeState = {
+const state: KurofoamThemeState = {
   surface: 'slate',
   theme: 'dark',
   contrast: 'more',
   density: 'compact',
 };
-applyKuroformTheme(null, state);
-const app = resolveKuroformAppearance(state, { prefersDark: true, prefersHighContrast: false });
-const palette = getKuroformPalette(state.surface, app);
+applyKurofoamTheme(null, state);
+const app = resolveKurofoamAppearance(state, { prefersDark: true, prefersHighContrast: false });
+const palette = getKurofoamPalette(state.surface, app);
 const primary: string = palette.primary;
-const init: string = createKuroformInitScript({ defaultSurface: state.surface });
-const preset = kuroformDesignLintPreset({ button: '@/ui/button#Button' });
-const rendered = kuroformRenderedAuditPreset();
+const init: string = createKurofoamInitScript({ defaultSurface: state.surface });
+const preset = kurofoamDesignLintPreset({ button: '@/ui/button#Button' });
+const rendered = kurofoamRenderedAuditPreset();
 void primary; void init; void preset; void rendered; void tokens.meta.version;
 `,
   )
@@ -129,7 +129,7 @@ void primary; void init; void preset; void rendered; void tokens.meta.version;
 
   writeFileSync(
     resolve(consumerDir, 'invalid.ts'),
-    `import { getKuroformPalette } from '@greglum/kuroform';\ngetKuroformPalette('neon' as const, 'light');\n`,
+    `import { getKurofoamPalette } from '@greglum/kurofoam';\ngetKurofoamPalette('neon' as const, 'light');\n`,
   )
   assert.throws(
     () =>

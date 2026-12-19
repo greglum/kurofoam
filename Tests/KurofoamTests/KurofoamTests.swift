@@ -1,29 +1,29 @@
 import SwiftUI
 import XCTest
-@testable import Kuroform
+@testable import Kurofoam
 @testable import Shelfwake
 
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
 import AppKit
 #endif
 
-final class KuroformTests: XCTestCase {
+final class KurofoamTests: XCTestCase {
     private func linearize(_ channel: Double) -> Double {
         channel <= 0.04045 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4)
     }
 
-    private func luminance(_ rgb: KuroformRGB) -> Double {
+    private func luminance(_ rgb: KurofoamRGB) -> Double {
         0.2126 * linearize(rgb.red) + 0.7152 * linearize(rgb.green) + 0.0722 * linearize(rgb.blue)
     }
 
-    private func contrast(_ lhs: KuroformRGB, _ rhs: KuroformRGB) -> Double {
+    private func contrast(_ lhs: KurofoamRGB, _ rhs: KurofoamRGB) -> Double {
         let lumA = luminance(lhs)
         let lumB = luminance(rhs)
         return (max(lumA, lumB) + 0.05) / (min(lumA, lumB) + 0.05)
     }
 
     func testOceanicMatchesCanonicalPrimaryColors() {
-        let light = KuroformPalette.oceanic.lightValues
+        let light = KurofoamPalette.oceanic.lightValues
         XCTAssertEqual(Int((light.background.red * 255).rounded()), 0xF7)
         XCTAssertEqual(Int((light.background.green * 255).rounded()), 0xF5)
         XCTAssertEqual(Int((light.background.blue * 255).rounded()), 0xED)
@@ -31,7 +31,7 @@ final class KuroformTests: XCTestCase {
         XCTAssertEqual(Int((light.primary.green * 255).rounded()), 0x63)
         XCTAssertEqual(Int((light.primary.blue * 255).rounded()), 0x59)
 
-        let dark = KuroformPalette.oceanic.darkValues
+        let dark = KurofoamPalette.oceanic.darkValues
         XCTAssertEqual(Int((dark.background.red * 255).rounded()), 0x09)
         XCTAssertEqual(Int((dark.background.green * 255).rounded()), 0x15)
         XCTAssertEqual(Int((dark.background.blue * 255).rounded()), 0x18)
@@ -41,15 +41,15 @@ final class KuroformTests: XCTestCase {
     }
 
     private struct ContrastCheck {
-        let mode: KuroformModeValues
+        let mode: KurofoamModeValues
         let textMin: Double
         let controlMin: Double
         let isHighContrast: Bool
     }
 
     func testAllSurfaceModesAndAllRolesMeetWcagContrast() {
-        for surface in KuroformSurface.allCases {
-            let palette = KuroformPalette.palette(for: surface)
+        for surface in KurofoamSurface.allCases {
+            let palette = KurofoamPalette.palette(for: surface)
             let checks = [
                 ContrastCheck(mode: palette.lightValues, textMin: 4.5, controlMin: 3.0, isHighContrast: false),
                 ContrastCheck(mode: palette.darkValues, textMin: 4.5, controlMin: 3.0, isHighContrast: false),
@@ -89,8 +89,8 @@ final class KuroformTests: XCTestCase {
         }
     }
 
-    private func assertSemanticPairsAndSubtle(mode: KuroformModeValues, textMin: Double, controlMin: Double) {
-        let solidPairs: [(KuroformRGB, KuroformRGB)] = [
+    private func assertSemanticPairsAndSubtle(mode: KurofoamModeValues, textMin: Double, controlMin: Double) {
+        let solidPairs: [(KurofoamRGB, KurofoamRGB)] = [
             (mode.primaryForeground, mode.primary),
             (mode.primaryForeground, mode.primaryHover),
             (mode.accentForeground, mode.accent),
@@ -105,7 +105,7 @@ final class KuroformTests: XCTestCase {
         for (fg, bg) in solidPairs {
             XCTAssertGreaterThanOrEqual(contrast(fg, bg), textMin)
         }
-        let subtlePairs: [(KuroformRGB, KuroformRGB)] = [
+        let subtlePairs: [(KurofoamRGB, KurofoamRGB)] = [
             (mode.primary, mode.primarySubtle),
             (mode.accent, mode.accentSubtle),
             (mode.success, mode.successSubtle),
@@ -126,40 +126,40 @@ final class KuroformTests: XCTestCase {
     }
 
     func testMetricsDensityAndCardContract() {
-        XCTAssertEqual(KuroformDensity.comfortable.cardPadding, 16)
-        XCTAssertEqual(KuroformDensity.compact.cardPadding, 12)
-        XCTAssertEqual(KuroformDensity.comfortable.bodyFontSize, 14)
-        XCTAssertEqual(KuroformDensity.compact.bodyFontSize, 13)
-        XCTAssertEqual(KuroformDensity.comfortable.controlHeight, 36)
-        XCTAssertEqual(KuroformDensity.compact.controlHeight, 32)
-        XCTAssertEqual(KuroformDensity.comfortable.tableHeadHeight, 40)
-        XCTAssertEqual(KuroformDensity.compact.tableHeadHeight, 32)
-        XCTAssertEqual(KuroformDensity.comfortable.tableCellVerticalPadding, 12)
-        XCTAssertEqual(KuroformDensity.compact.tableCellVerticalPadding, 8)
-        XCTAssertEqual(KuroformSpacing.md, 16)
-        XCTAssertEqual(KuroformSpacing.space10, 40)
-        XCTAssertEqual(KuroformBorder.hairline, 1)
-        XCTAssertEqual(KuroformCardStyle.cornerRadius(for: .oceanic), KuroformRadius.card)
-        XCTAssertEqual(KuroformCardStyle.cornerRadius(for: .slate), KuroformRadius.workbenchCard)
-        XCTAssertTrue(KuroformCardStyle.showsShadow(surface: .oceanic, colorScheme: .light))
-        XCTAssertFalse(KuroformCardStyle.showsShadow(surface: .oceanic, colorScheme: .dark))
-        XCTAssertFalse(KuroformCardStyle.showsShadow(surface: .slate, colorScheme: .light))
-        XCTAssertFalse(KuroformCardStyle.showsShadow(surface: .slate, colorScheme: .dark))
-        XCTAssertFalse(KuroformCardStyle.usesStrongBorder(surface: .oceanic, contrast: .standard, elevated: true))
-        XCTAssertTrue(KuroformCardStyle.usesStrongBorder(surface: .slate, contrast: .standard, elevated: true))
-        XCTAssertFalse(KuroformCardStyle.usesStrongBorder(surface: .slate, contrast: .standard, elevated: false))
-        XCTAssertTrue(KuroformCardStyle.usesStrongBorder(surface: .oceanic, contrast: .increased, elevated: false))
+        XCTAssertEqual(KurofoamDensity.comfortable.cardPadding, 16)
+        XCTAssertEqual(KurofoamDensity.compact.cardPadding, 12)
+        XCTAssertEqual(KurofoamDensity.comfortable.bodyFontSize, 14)
+        XCTAssertEqual(KurofoamDensity.compact.bodyFontSize, 13)
+        XCTAssertEqual(KurofoamDensity.comfortable.controlHeight, 36)
+        XCTAssertEqual(KurofoamDensity.compact.controlHeight, 32)
+        XCTAssertEqual(KurofoamDensity.comfortable.tableHeadHeight, 40)
+        XCTAssertEqual(KurofoamDensity.compact.tableHeadHeight, 32)
+        XCTAssertEqual(KurofoamDensity.comfortable.tableCellVerticalPadding, 12)
+        XCTAssertEqual(KurofoamDensity.compact.tableCellVerticalPadding, 8)
+        XCTAssertEqual(KurofoamSpacing.md, 16)
+        XCTAssertEqual(KurofoamSpacing.space10, 40)
+        XCTAssertEqual(KurofoamBorder.hairline, 1)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .oceanic), KurofoamRadius.card)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .slate), KurofoamRadius.workbenchCard)
+        XCTAssertTrue(KurofoamCardStyle.showsShadow(surface: .oceanic, colorScheme: .light))
+        XCTAssertFalse(KurofoamCardStyle.showsShadow(surface: .oceanic, colorScheme: .dark))
+        XCTAssertFalse(KurofoamCardStyle.showsShadow(surface: .slate, colorScheme: .light))
+        XCTAssertFalse(KurofoamCardStyle.showsShadow(surface: .slate, colorScheme: .dark))
+        XCTAssertFalse(KurofoamCardStyle.usesStrongBorder(surface: .oceanic, contrast: .standard, elevated: true))
+        XCTAssertTrue(KurofoamCardStyle.usesStrongBorder(surface: .slate, contrast: .standard, elevated: true))
+        XCTAssertFalse(KurofoamCardStyle.usesStrongBorder(surface: .slate, contrast: .standard, elevated: false))
+        XCTAssertTrue(KurofoamCardStyle.usesStrongBorder(surface: .oceanic, contrast: .increased, elevated: false))
     }
 
     func testMotionHelpersHonorReduceMotion() {
-        XCTAssertNotNil(KuroformMotion.calm(reduceMotion: false))
-        XCTAssertNil(KuroformMotion.calm(reduceMotion: true))
-        XCTAssertNotNil(KuroformMotion.completionSpring(reduceMotion: false))
-        XCTAssertNil(KuroformMotion.completionSpring(reduceMotion: true))
+        XCTAssertNotNil(KurofoamMotion.calm(reduceMotion: false))
+        XCTAssertNil(KurofoamMotion.calm(reduceMotion: true))
+        XCTAssertNotNil(KurofoamMotion.completionSpring(reduceMotion: false))
+        XCTAssertNil(KurofoamMotion.completionSpring(reduceMotion: true))
     }
 
     func testFourModeLookupsAndShelfwakeCompatAliases() {
-        let palette = KuroformPalette.oceanic
+        let palette = KurofoamPalette.oceanic
         let light = palette.values(dark: false, highContrast: false)
         let dark = palette.values(dark: true, highContrast: false)
         let lightHC = palette.values(dark: false, highContrast: true)
@@ -169,8 +169,8 @@ final class KuroformTests: XCTestCase {
         XCTAssertEqual(lightHC.primary.red, palette.lightHighContrastValues.primary.red, accuracy: 0.0001)
         XCTAssertEqual(darkHC.primary.red, palette.darkHighContrastValues.primary.red, accuracy: 0.0001)
 
-        let modes = KuroformModeSet(light: light, dark: dark, lightHighContrast: lightHC, darkHighContrast: darkHC)
-        let resolvedHC = KuroformPalette.resolveRGB(
+        let modes = KurofoamModeSet(light: light, dark: dark, lightHighContrast: lightHC, darkHighContrast: darkHC)
+        let resolvedHC = KurofoamPalette.resolveRGB(
             modes: modes,
             keyPath: \.primary,
             isDark: true,
@@ -186,14 +186,14 @@ final class KuroformTests: XCTestCase {
     }
 
     func testCustomPaletteUsesModesWithoutAssetCollision() {
-        let slate = KuroformPalette.slate
-        let modes = KuroformModeSet(
+        let slate = KurofoamPalette.slate
+        let modes = KurofoamModeSet(
             light: slate.lightValues,
             dark: slate.darkValues,
             lightHighContrast: slate.lightHighContrastValues,
             darkHighContrast: slate.darkHighContrastValues
         )
-        let custom = KuroformPalette(modes: modes)
+        let custom = KurofoamPalette(modes: modes)
         let darkEnv = {
             var env = EnvironmentValues()
             env.colorScheme = .dark
@@ -208,19 +208,19 @@ final class KuroformTests: XCTestCase {
 }
 
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
-final class KuroformMacAppKitTests: XCTestCase {
+final class KurofoamMacAppKitTests: XCTestCase {
     private func assertColorsetAvailable(_ name: String) {
-        if NSColor(named: NSColor.Name(name), bundle: KuroformPalette.resourceBundle) != nil {
+        if NSColor(named: NSColor.Name(name), bundle: KurofoamPalette.resourceBundle) != nil {
             return
         }
         // CLI swift test builds without actool may bundle raw .xcassets rather than Assets.car.
-        let xcassets = KuroformPalette.resourceBundle.url(forResource: "Kuroform", withExtension: "xcassets")
+        let xcassets = KurofoamPalette.resourceBundle.url(forResource: "Kurofoam", withExtension: "xcassets")
         let contents = xcassets?
             .appendingPathComponent("\(name).colorset")
             .appendingPathComponent("Contents.json")
         XCTAssertTrue(
             contents.map { FileManager.default.fileExists(atPath: $0.path) } ?? false,
-            "Missing colorset resource \(name) in Kuroform bundle"
+            "Missing colorset resource \(name) in Kurofoam bundle"
         )
     }
 
@@ -228,10 +228,10 @@ final class KuroformMacAppKitTests: XCTestCase {
         assertColorsetAvailable("kf_primary")
         assertColorsetAvailable("kf_slate_primary")
 
-        let oceanic = KuroformPalette.oceanic
-        let slate = KuroformPalette.slate
-        let customFallback = KuroformPalette(
-            modes: KuroformModeSet(
+        let oceanic = KurofoamPalette.oceanic
+        let slate = KurofoamPalette.slate
+        let customFallback = KurofoamPalette(
+            modes: KurofoamModeSet(
                 light: slate.lightValues,
                 dark: slate.darkValues,
                 lightHighContrast: slate.lightHighContrastValues,
@@ -270,7 +270,7 @@ final class KuroformMacAppKitTests: XCTestCase {
     private func assertAppKitColor(
         _ color: Color,
         appearanceName: NSAppearance.Name,
-        expected: KuroformRGB
+        expected: KurofoamRGB
     ) throws {
         let appearance = try XCTUnwrap(NSAppearance(named: appearanceName))
         var out: NSColor?

@@ -14,4 +14,4 @@ Maintain a zero-runtime-dependency, single-source code generator in `scripts/` u
 
 ## Consequences
 
-Every package (`@greglum/kuroform`, Swift `Kuroform`, Rust `kuroform-tokens`) installs with zero third-party runtime dependencies, reproducible byte-identical outputs, and sub-50ms codegen validation.
+Every package (`@greglum/kurofoam`, Swift `Kurofoam`, Rust `kurofoam-tokens`) installs with zero third-party runtime dependencies, reproducible byte-identical outputs, and sub-50ms codegen validation.

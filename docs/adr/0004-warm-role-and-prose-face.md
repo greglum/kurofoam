@@ -1,15 +1,15 @@
-# ADR 0004: Warm role family and Kuroform Text prose face
+# ADR 0004: Warm role family and Kurofoam Text prose face
 
-- **Status:** Accepted (2026-12-13, Kuroform v0.3.0)
+- **Status:** Accepted (2026-12-13, Kurofoam v0.3.0)
 - **Decision owner:** Greg Lum
 
 ## Context
 
-A design review of a Kuroform consumer site said it read as an "AI default": a near-black teal ground with one mint accent, Inter for all body text, and rounded panels everywhere. Greg approved two changes for the design system itself, so every consuming app inherits them: a warm second color beside teal, and a prose face to replace Inter.
+A design review of a Kurofoam consumer site said it read as an "AI default": a near-black teal ground with one mint accent, Inter for all body text, and rounded panels everywhere. Greg approved two changes for the design system itself, so every consuming app inherits them: a warm second color beside teal, and a prose face to replace Inter.
 
 ## Decision 1: a `warm` role family
 
-Kuroform adds `warm`, `warmForeground`, and `warmSubtle` to both surfaces in all four appearances, and `chart5` now mirrors `warm` the way `chart1` to `chart4` mirror `primary`, `accent`, `warning`, and `ai`.
+Kurofoam adds `warm`, `warmForeground`, and `warmSubtle` to both surfaces in all four appearances, and `chart5` now mirrors `warm` the way `chart1` to `chart4` mirror `primary`, `accent`, `warning`, and `ai`.
 
 The hues come from Greg's photographs. Sampling the most saturated warm pixels in OKLCH gave sunrise at hue 63 (the sun over a sea of clouds), sunset clay at hue 41, and red canyon walls at hue 32. Light appearances use hue 48, between the clay samples and amber `warning` (hue 64), and away from red `danger` (hue 27). Dark appearances use hue 58, a sunrise apricot that sits between pink `danger` (hue 23) and yellow `warning` (hue 84). The subtle tint keeps the hue at low chroma, so it reads as a sunrise blush rather than the grey-green `warningSubtle`.
 
@@ -24,7 +24,7 @@ The hues come from Greg's photographs. Sampling the most saturated warm pixels i
 
 Role discipline lives in [DESIGN.md](../../DESIGN.md): warm marks editorial highlights, story markers, and selected items inside content. It never marks a primary action, a link, focus, a status, or a caution.
 
-## Decision 2: Kuroform Text, a Source Serif 4 subset, for prose
+## Decision 2: Kurofoam Text, a Source Serif 4 subset, for prose
 
 The prose face had to be SIL OFL 1.1 (so it can be bundled), variable in weight, sharp at 16 to 18px, and able to set the site's Hawaiian copy: the okina `U+02BB` and the ten vowels with a kahako. Common AI-site defaults (Inter, Geist, Manrope, DM Sans, Plus Jakarta Sans, Space Grotesk) and display or novelty faces were out.
 
@@ -43,10 +43,10 @@ Source Serif 4 won because:
 - It ships a true italic, so emphasis is not a slanted roman.
 - At opsz 16 and weights 400 to 700 its Latin file is 40.6 KB, smaller than the 42.8 KB Inter file it replaces on the reference site.
 
-Upstream Adobe releases reserve the name "Source", so the subset is renamed Kuroform Text. The optical-size axis is pinned at 16 because a live axis changes glyph widths with size, which would need one fallback per size band. Italic Latin Extended is left out to keep the npm package under its 200 KB budget.
+Upstream Adobe releases reserve the name "Source", so the subset is renamed Kurofoam Text. The optical-size axis is pinned at 16 because a live axis changes glyph widths with size, which would need one fallback per size band. Italic Latin Extended is left out to keep the npm package under its 200 KB budget.
 
 ## Consequences
 
-- `Palette` (Rust), `KuroformModeValues` and `KuroformBadgeTone` (Swift), and the TypeScript token types gain fields or cases. Code that builds these by hand, or switches over `KuroformBadgeTone` exhaustively, must add `warm`. See the v0.3.0 migration notes in [CHANGELOG.md](../../CHANGELOG.md).
+- `Palette` (Rust), `KurofoamModeValues` and `KurofoamBadgeTone` (Swift), and the TypeScript token types gain fields or cases. Code that builds these by hand, or switches over `KurofoamBadgeTone` exhaustively, must add `warm`. See the v0.3.0 migration notes in [CHANGELOG.md](../../CHANGELOG.md).
 - `chart5` changes color in every appearance (it now equals `warm`).
-- `typography.prose` names Kuroform Text. Consumers that do not import `font.css` fall back to Georgia or Times, not to a sans.
+- `typography.prose` names Kurofoam Text. Consumers that do not import `font.css` fall back to Georgia or Times, not to a sans.

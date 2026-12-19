@@ -1,7 +1,7 @@
-/* Opt-in Kuroform UI primitives. Compose on top of web/kuroform.css. */
-@layer kuroform.tokens, kuroform.base, kuroform.components;
+/* Opt-in Kurofoam UI primitives. Compose on top of web/kurofoam.css. */
+@layer kurofoam.tokens, kurofoam.base, kurofoam.components;
 
-@layer kuroform.base {
+@layer kurofoam.base {
   .kf-sr-only {
     position: absolute;
     width: 1px;
@@ -34,7 +34,7 @@
   }
 }
 
-@layer kuroform.components {
+@layer kurofoam.components {
   .kf-num,
   .sw-num {
     font-variant-numeric: tabular-nums;

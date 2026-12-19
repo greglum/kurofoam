@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kuroform prose face comparison</title>
-    <link rel="stylesheet" href="../web/kuroform.css" />
+    <title>Kurofoam prose face comparison</title>
+    <link rel="stylesheet" href="../web/kurofoam.css" />
     <link rel="stylesheet" href="../web/components.css" />
     <link rel="stylesheet" href="../web/font.css" />
     <!-- The two rejected candidates are not bundled. This page loads them from Google Fonts to
@@ -88,7 +88,7 @@
       <h1 class="kf-display">Prose face comparison</h1>
       <p class="intro">
         Three Latin text faces under SIL OFL 1.1, each set at 16, 17, and 18px under a Shelfwake Title heading,
-        beside a system-UI control. Kuroform Text (a pinned subset of Source Serif 4) was chosen. The reasons are
+        beside a system-UI control. Kurofoam Text (a pinned subset of Source Serif 4) was chosen. The reasons are
         recorded in <a href="../docs/adr/0004-warm-role-and-prose-face.md">ADR 0004</a>.
       </p>
       <div class="controls" role="group" aria-label="Theme">
@@ -102,7 +102,7 @@
           <tr><th scope="col">Face</th><th scope="col">Okina U+02BB advance</th><th scope="col">x-height</th><th scope="col">Latin subset</th><th scope="col">Result</th></tr>
         </thead>
         <tbody>
-          <tr><td>Source Serif 4 4.004 (as Kuroform Text)</td><td>212 units</td><td>0.475 em</td><td>40.6 KB</td><td>Chosen</td></tr>
+          <tr><td>Source Serif 4 4.004 (as Kurofoam Text)</td><td>212 units</td><td>0.475 em</td><td>40.6 KB</td><td>Chosen</td></tr>
           <tr><td>Literata 3.103</td><td>0 units (collides)</td><td>0.507 em</td><td>39.7 KB</td><td>Rejected</td></tr>
           <tr><td>Red Hat Text 1.030</td><td>250 units</td><td>0.488 em</td><td>23.0 KB</td><td>Rejected</td></tr>
         </tbody>
@@ -112,7 +112,7 @@
       const sample =
         'Sunrise from Haleakalā above the clouds, then the long drive down to Kahului. Hawaiʻi, ʻōlelo, Kaʻū, Lānaʻi, Oʻahu, Kauaʻi. I build tools people trust: 1,284 recordings, 40 roles, 4.5:1 contrast. 1Il0O rn m.'
       const faces = [
-        ['Kuroform Text', 'Source Serif 4 4.004 subset, opsz 16', 'Chosen: clear okina, true italic, serif contrast against the geometric display face and SF controls.'],
+        ['Kurofoam Text', 'Source Serif 4 4.004 subset, opsz 16', 'Chosen: clear okina, true italic, serif contrast against the geometric display face and SF controls.'],
         ['Literata', 'Literata 3.103, opsz 16', 'Rejected: the okina has zero advance and sits on the next letter, so Hawaiʻi reads as Hawaïi.'],
         ['Red Hat Text', 'Red Hat Text 1.030', 'Rejected: a humanist sans so close to the system UI that prose and controls blur, and a corporate brand face.'],
       ]

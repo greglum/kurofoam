@@ -27,8 +27,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: bash scripts/verify.sh --skip-tools
       - run: node scripts/verify-pack.mjs
-      - run: cargo test --manifest-path crates/kuroform-tokens/Cargo.toml
-      - run: cargo clippy --manifest-path crates/kuroform-tokens/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path crates/kurofoam-tokens/Cargo.toml
+      - run: cargo clippy --manifest-path crates/kurofoam-tokens/Cargo.toml --all-targets -- -D warnings
 
   swift:
     runs-on: macos-15

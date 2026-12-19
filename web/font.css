@@ -1,9 +1,9 @@
-/* Kuroform Sans: the UI and default display face, a subset of Instrument Sans (SIL OFL 1.1)
+/* Kurofoam Sans: the UI and default display face, a subset of Instrument Sans (SIL OFL 1.1)
    pinned at wdth 100, weights 400 to 700. Keeps narrow punctuation under tnum and an unslashed
-   zero. For prose containing the Hawaiian okina (U+02BB), use Kuroform Text. */
+   zero. For prose containing the Hawaiian okina (U+02BB), use Kurofoam Text. */
 @font-face {
-  font-family: 'Kuroform Sans';
-  src: url('../font/kuroform-sans/kuroform-sans-latin.woff2') format('woff2');
+  font-family: 'Kurofoam Sans';
+  src: url('../font/kurofoam-sans/kurofoam-sans-latin.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -12,9 +12,9 @@
     U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
 }
 
-/* Metric-adjusted local fallbacks measured in Chromium against Kuroform Sans at 14px weight 400
+/* Metric-adjusted local fallbacks measured in Chromium against Kurofoam Sans at 14px weight 400
    (2026-12-19): Helvetica Neue needs 99.88% and Arial (or Liberation Sans) 100.76%. Ascent and
-   descent are Kuroform Sans's (0.970 and 0.250 em) divided by each size-adjust. */
+   descent are Kurofoam Sans's (0.970 and 0.250 em) divided by each size-adjust. */
 @font-face {
   font-family: 'KS Fallback';
   src: local('Helvetica Neue');
@@ -51,13 +51,13 @@
   size-adjust: 102%;
 }
 
-/* Kuroform Text: the prose face, a subset of Source Serif 4 (SIL OFL 1.1) pinned at opsz 16,
+/* Kurofoam Text: the prose face, a subset of Source Serif 4 (SIL OFL 1.1) pinned at opsz 16,
    weights 400 to 700. The latin files carry Latin-1 plus the Hawaiian okina and vowels with a
    kahako; latin-ext loads only when a page uses one of its letters (italic falls back to a
    slanted roman there). */
 @font-face {
-  font-family: 'Kuroform Text';
-  src: url('../font/kuroform-text/kuroform-text-latin.woff2') format('woff2');
+  font-family: 'Kurofoam Text';
+  src: url('../font/kurofoam-text/kurofoam-text-latin.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -67,8 +67,8 @@
 }
 
 @font-face {
-  font-family: 'Kuroform Text';
-  src: url('../font/kuroform-text/kuroform-text-latin-ext.woff2') format('woff2');
+  font-family: 'Kurofoam Text';
+  src: url('../font/kurofoam-text/kurofoam-text-latin-ext.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -77,8 +77,8 @@
 }
 
 @font-face {
-  font-family: 'Kuroform Text';
-  src: url('../font/kuroform-text/kuroform-text-italic-latin.woff2') format('woff2');
+  font-family: 'Kurofoam Text';
+  src: url('../font/kurofoam-text/kurofoam-text-italic-latin.woff2') format('woff2');
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
@@ -87,11 +87,11 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-adjusted local fallbacks, measured in Chromium against Kuroform Text at 17px weight 400
+/* Metric-adjusted local fallbacks, measured in Chromium against Kurofoam Text at 17px weight 400
    (2026-12-13): Georgia needs 105.4% and Times New Roman (or its metric twins) 115.2%. Ascent and
-   descent are Kuroform Text's (1.036 and 0.335 em) divided by each size-adjust. */
+   descent are Kurofoam Text's (1.036 and 0.335 em) divided by each size-adjust. */
 @font-face {
-  font-family: 'Kuroform Text Fallback';
+  font-family: 'Kurofoam Text Fallback';
   src: local('Georgia');
   size-adjust: 105.4%;
   ascent-override: 98.29%;
@@ -100,7 +100,7 @@
 }
 
 @font-face {
-  font-family: 'Kuroform Text Fallback Times';
+  font-family: 'Kurofoam Text Fallback Times';
   src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
   size-adjust: 115.2%;
   ascent-override: 89.93%;

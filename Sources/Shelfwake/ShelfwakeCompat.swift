@@ -1,31 +1,31 @@
 import SwiftUI
-@_exported import Kuroform
+@_exported import Kurofoam
 
-@available(*, deprecated, renamed: "KuroformSurface")
-public typealias ShelfwakeSurface = KuroformSurface
+@available(*, deprecated, renamed: "KurofoamSurface")
+public typealias ShelfwakeSurface = KurofoamSurface
 
-@available(*, deprecated, renamed: "KuroformPalette")
-public typealias ShelfwakePalette = KuroformPalette
+@available(*, deprecated, renamed: "KurofoamPalette")
+public typealias ShelfwakePalette = KurofoamPalette
 
-@available(*, deprecated, renamed: "KuroformModeValues")
-public typealias ShelfwakeModeValues = KuroformModeValues
+@available(*, deprecated, renamed: "KurofoamModeValues")
+public typealias ShelfwakeModeValues = KurofoamModeValues
 
-@available(*, deprecated, renamed: "KuroformModeSet")
-public typealias ShelfwakeModeSet = KuroformModeSet
+@available(*, deprecated, renamed: "KurofoamModeSet")
+public typealias ShelfwakeModeSet = KurofoamModeSet
 
-@available(*, deprecated, renamed: "KuroformRGB")
-public typealias ShelfwakeRGB = KuroformRGB
+@available(*, deprecated, renamed: "KurofoamRGB")
+public typealias ShelfwakeRGB = KurofoamRGB
 
-@available(*, deprecated, renamed: "KuroformSpacing")
-public typealias ShelfwakeSpacing = KuroformSpacing
+@available(*, deprecated, renamed: "KurofoamSpacing")
+public typealias ShelfwakeSpacing = KurofoamSpacing
 
-@available(*, deprecated, renamed: "KuroformRadius")
-public typealias ShelfwakeRadius = KuroformRadius
+@available(*, deprecated, renamed: "KurofoamRadius")
+public typealias ShelfwakeRadius = KurofoamRadius
 
-@available(*, deprecated, renamed: "KuroformMotion")
-public typealias ShelfwakeMotion = KuroformMotion
+@available(*, deprecated, renamed: "KurofoamMotion")
+public typealias ShelfwakeMotion = KurofoamMotion
 
-public extension KuroformRadius {
+public extension KurofoamRadius {
     @available(*, deprecated, renamed: "controlXs")
     static var xs: CGFloat { controlXs }
 
@@ -39,32 +39,32 @@ public extension KuroformRadius {
     static var lg: CGFloat { workbenchCard }
 }
 
-public extension KuroformModeValues {
-    @available(*, deprecated, message: "Use the 40-role KuroformModeValues initializer.")
+public extension KurofoamModeValues {
+    @available(*, deprecated, message: "Use the 40-role KurofoamModeValues initializer.")
     init(
-        background: KuroformRGB,
-        panel: KuroformRGB,
-        surface: KuroformRGB,
-        muted: KuroformRGB,
-        elevated: KuroformRGB,
-        foreground: KuroformRGB,
-        mutedForeground: KuroformRGB,
-        border: KuroformRGB,
-        input: KuroformRGB,
-        primary: KuroformRGB,
-        primaryHover: KuroformRGB,
-        primaryForeground: KuroformRGB,
-        accent: KuroformRGB,
-        accentForeground: KuroformRGB,
-        ring: KuroformRGB,
-        success: KuroformRGB,
-        successForeground: KuroformRGB,
-        warning: KuroformRGB,
-        warningForeground: KuroformRGB,
-        danger: KuroformRGB,
-        dangerForeground: KuroformRGB,
-        ai: KuroformRGB,
-        aiForeground: KuroformRGB
+        background: KurofoamRGB,
+        panel: KurofoamRGB,
+        surface: KurofoamRGB,
+        muted: KurofoamRGB,
+        elevated: KurofoamRGB,
+        foreground: KurofoamRGB,
+        mutedForeground: KurofoamRGB,
+        border: KurofoamRGB,
+        input: KurofoamRGB,
+        primary: KurofoamRGB,
+        primaryHover: KurofoamRGB,
+        primaryForeground: KurofoamRGB,
+        accent: KurofoamRGB,
+        accentForeground: KurofoamRGB,
+        ring: KurofoamRGB,
+        success: KurofoamRGB,
+        successForeground: KurofoamRGB,
+        warning: KurofoamRGB,
+        warningForeground: KurofoamRGB,
+        danger: KurofoamRGB,
+        dangerForeground: KurofoamRGB,
+        ai: KurofoamRGB,
+        aiForeground: KurofoamRGB
     ) {
         self.init(
             background: background,
@@ -111,18 +111,18 @@ public extension KuroformModeValues {
     }
 }
 
-public extension KuroformPalette {
-    @available(*, deprecated, message: "Use init(surfacePrefix:modes:) with KuroformModeSet.")
+public extension KurofoamPalette {
+    @available(*, deprecated, message: "Use init(surfacePrefix:modes:) with KurofoamModeSet.")
     init(
         surfacePrefix: String? = nil,
-        light: KuroformModeValues,
-        dark: KuroformModeValues,
-        lightHighContrast: KuroformModeValues,
-        darkHighContrast: KuroformModeValues
+        light: KurofoamModeValues,
+        dark: KurofoamModeValues,
+        lightHighContrast: KurofoamModeValues,
+        darkHighContrast: KurofoamModeValues
     ) {
         self.init(
             surfacePrefix: surfacePrefix,
-            modes: KuroformModeSet(
+            modes: KurofoamModeSet(
                 light: light,
                 dark: dark,
                 lightHighContrast: lightHighContrast,
@@ -134,13 +134,13 @@ public extension KuroformPalette {
     @available(*, deprecated, message: "Use resolveRGB(modes:keyPath:isDark:isHighContrast:).")
     // swiftlint:disable:next function_parameter_count
     static func resolveRGB(
-        light: KuroformRGB,
-        dark: KuroformRGB,
-        lightHC: KuroformRGB,
-        darkHC: KuroformRGB,
+        light: KurofoamRGB,
+        dark: KurofoamRGB,
+        lightHC: KurofoamRGB,
+        darkHC: KurofoamRGB,
         isDark: Bool,
         isHighContrast: Bool
-    ) -> KuroformRGB {
+    ) -> KurofoamRGB {
         switch (isDark, isHighContrast) {
         case (true, true): darkHC
         case (false, true): lightHC
@@ -151,44 +151,44 @@ public extension KuroformPalette {
 }
 
 public extension EnvironmentValues {
-    @available(*, deprecated, renamed: "kuroformSurface")
-    var shelfwakeSurface: KuroformSurface {
-        get { kuroformSurface }
-        set { kuroformSurface = newValue }
+    @available(*, deprecated, renamed: "kurofoamSurface")
+    var shelfwakeSurface: KurofoamSurface {
+        get { kurofoamSurface }
+        set { kurofoamSurface = newValue }
     }
 }
 
 public extension Color {
-    @available(*, deprecated, renamed: "kuroform")
-    static var shelfwake: KuroformPalette { .oceanic }
+    @available(*, deprecated, renamed: "kurofoam")
+    static var shelfwake: KurofoamPalette { .oceanic }
 
-    @available(*, deprecated, renamed: "kuroformSlate")
-    static var shelfwakeSlate: KuroformPalette { .slate }
+    @available(*, deprecated, renamed: "kurofoamSlate")
+    static var shelfwakeSlate: KurofoamPalette { .slate }
 }
 
 public extension View {
-    @available(*, deprecated, renamed: "kuroformSurface(_:)")
-    func shelfwakeSurface(_ surface: KuroformSurface) -> some View {
-        kuroformSurface(surface)
+    @available(*, deprecated, renamed: "kurofoamSurface(_:)")
+    func shelfwakeSurface(_ surface: KurofoamSurface) -> some View {
+        kurofoamSurface(surface)
     }
 
-    @available(*, deprecated, renamed: "kuroformCard(elevated:cornerRadius:)")
+    @available(*, deprecated, renamed: "kurofoamCard(elevated:cornerRadius:)")
     func shelfwakeCard(elevated: Bool = false, cornerRadius: CGFloat? = nil) -> some View {
-        kuroformCard(elevated: elevated, cornerRadius: cornerRadius)
+        kurofoamCard(elevated: elevated, cornerRadius: cornerRadius)
     }
 
-    @available(*, deprecated, renamed: "kuroformMonospacedDigits()")
+    @available(*, deprecated, renamed: "kurofoamMonospacedDigits()")
     func shelfwakeMonospacedDigits() -> some View {
-        kuroformMonospacedDigits()
+        kurofoamMonospacedDigits()
     }
 
-    @available(*, deprecated, renamed: "kuroformDisplayText()")
+    @available(*, deprecated, renamed: "kurofoamDisplayText()")
     func shelfwakeDisplayText() -> some View {
-        kuroformDisplayText()
+        kurofoamDisplayText()
     }
 
-    @available(*, deprecated, renamed: "kuroformTint()")
+    @available(*, deprecated, renamed: "kurofoamTint()")
     func shelfwakeTint() -> some View {
-        kuroformTint()
+        kurofoamTint()
     }
 }

@@ -10,20 +10,20 @@ import {
   DENSITIES,
   SURFACES,
   THEMES,
-  applyKuroformTheme,
+  applyKurofoamTheme,
   applyShelfwakeTheme,
-  createKuroformInitScript,
-  getKuroformPalette,
-  readKuroformTheme,
+  createKurofoamInitScript,
+  getKurofoamPalette,
+  readKurofoamTheme,
   readShelfwakeTheme,
-  resolveKuroformAppearance,
+  resolveKurofoamAppearance,
   tokens,
-  watchKuroformSystem,
+  watchKurofoamSystem,
 } from '../web/index.mjs'
 import { contrastRatio, parseHex } from '../scripts/lib/color.mjs'
 import {
-  kuroformDesignLintPreset,
-  kuroformRenderedAuditPreset,
+  kurofoamDesignLintPreset,
+  kurofoamRenderedAuditPreset,
   shelfwakeDesignLintPreset,
 } from '../web/design-lint.preset.mjs'
 
@@ -50,7 +50,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   assert.equal(core.shadow.dark.lg.$value[0].inset, true)
   assert.equal(core.scrim.dark.$type, 'color')
 
-  const resolver = JSON.parse(readFileSync(resolve(ROOT, 'tokens/dist/kuroform.resolver.json'), 'utf8'))
+  const resolver = JSON.parse(readFileSync(resolve(ROOT, 'tokens/dist/kurofoam.resolver.json'), 'utf8'))
   assert.equal(resolver.version, '2025.10')
   assert.equal(Object.hasOwn(resolver.modifiers, 'surface'), false)
   assert.ok(resolver.modifiers.appearance.contexts['slate-light'])
@@ -61,7 +61,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   assert.equal(oceanicLight.background.$type, 'color')
   assert.equal(oceanicLight.background.$value.hex, '#f7f5ed')
   assert.equal(oceanicLight['primary-subtle'].$type, 'color')
-  assert.ok(oceanicLight.primary.$extensions['com.greglum.kuroform'].oklch)
+  assert.ok(oceanicLight.primary.$extensions['com.greglum.kurofoam'].oklch)
 
   const manifest = JSON.parse(readFileSync(resolve(ROOT, 'tokens/dist/manifest.json'), 'utf8'))
   assert.equal(manifest.roles.length, 40)
@@ -87,8 +87,8 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
 
 test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorsets exist', () => {
   const transitionRe = /transition(?:-property)?\s*:\s*all\b/i
-  const css = readFileSync(resolve(ROOT, 'web/kuroform.css'), 'utf8')
-  assert.match(css, /^@layer kuroform\.tokens,kuroform\.base,kuroform\.components;/m)
+  const css = readFileSync(resolve(ROOT, 'web/kurofoam.css'), 'utf8')
+  assert.match(css, /^@layer kurofoam\.tokens,kurofoam\.base,kurofoam\.components;/m)
   assert.match(css, /light-dark\(/)
   assert.match(css, /\[data-surface="slate"\]/)
   assert.match(css, /\.dark\b/)
@@ -99,10 +99,10 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorse
   assert.match(css, /prefers-reduced-motion:\s*reduce/)
   assert.ok(!css.includes('!important'))
   assert.ok(!transitionRe.test(css))
-  assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kuroform.css must be <= 11264 bytes`)
+  assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kurofoam.css must be <= 11264 bytes`)
 
   const comp = readFileSync(resolve(ROOT, 'web/components.css'), 'utf8')
-  assert.match(comp, /@layer kuroform\.components/)
+  assert.match(comp, /@layer kurofoam\.components/)
   assert.ok(!comp.includes('!important'))
   assert.ok(!transitionRe.test(comp))
   assert.ok(Buffer.byteLength(comp, 'utf8') <= 12288, `web/components.css must be <= 12288 bytes`)
@@ -129,7 +129,7 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorse
   assert.ok(existsSync(resolve(ROOT, 'font/shelfwake-title.ttf')))
   assert.ok(existsSync(resolve(ROOT, 'font/character-map.json')))
 
-  const xcDir = resolve(ROOT, 'Sources/Kuroform/Resources/Kuroform.xcassets')
+  const xcDir = resolve(ROOT, 'Sources/Kurofoam/Resources/Kurofoam.xcassets')
   const colorsets = readdirSync(xcDir).filter((f) => f.endsWith('.colorset'))
   assert.equal(colorsets.length, 80)
 })
@@ -148,8 +148,8 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
     getAttribute: (k) => attrs.get(k) ?? null,
   }
 
-  applyKuroformTheme(mockEl, { surface: 'slate', theme: 'dark', contrast: 'more', density: 'compact' })
-  assert.deepEqual(readKuroformTheme(mockEl), {
+  applyKurofoamTheme(mockEl, { surface: 'slate', theme: 'dark', contrast: 'more', density: 'compact' })
+  assert.deepEqual(readKurofoamTheme(mockEl), {
     surface: 'slate',
     theme: 'dark',
     contrast: 'more',
@@ -165,19 +165,19 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   })
   assert.equal(attrs.get('data-surface'), 'oceanic')
 
-  applyKuroformTheme(mockEl, { surface: null, theme: '', contrast: null, density: '' })
+  applyKurofoamTheme(mockEl, { surface: null, theme: '', contrast: null, density: '' })
   assert.equal(attrs.size, 0)
-  assert.throws(() => applyKuroformTheme(mockEl, { surface: 'neon' }), RangeError)
-  assert.throws(() => applyKuroformTheme(mockEl, { contrast: 'ultra' }), RangeError)
+  assert.throws(() => applyKurofoamTheme(mockEl, { surface: 'neon' }), RangeError)
+  assert.throws(() => applyKurofoamTheme(mockEl, { contrast: 'ultra' }), RangeError)
 
-  assert.equal(resolveKuroformAppearance({ theme: 'system', contrast: 'system' }, { prefersDark: true, prefersHighContrast: true }), 'darkHighContrast')
-  assert.equal(resolveKuroformAppearance({ theme: 'light', contrast: 'normal' }, { prefersDark: true, prefersHighContrast: true }), 'light')
-  const frozenPalette = getKuroformPalette('slate', 'dark')
+  assert.equal(resolveKurofoamAppearance({ theme: 'system', contrast: 'system' }, { prefersDark: true, prefersHighContrast: true }), 'darkHighContrast')
+  assert.equal(resolveKurofoamAppearance({ theme: 'light', contrast: 'normal' }, { prefersDark: true, prefersHighContrast: true }), 'light')
+  const frozenPalette = getKurofoamPalette('slate', 'dark')
   assert.equal(frozenPalette.primary, '#6cd6cc')
   assert.equal(Object.isFrozen(frozenPalette), true)
-  assert.throws(() => getKuroformPalette('neon', 'light'), RangeError)
+  assert.throws(() => getKurofoamPalette('neon', 'light'), RangeError)
 
-  // watchKuroformSystem safely cleans up listeners
+  // watchKurofoamSystem safely cleans up listeners
   let changeCalls = 0
   const listeners = []
   const mockWin = {
@@ -190,18 +190,18 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
       },
     }),
   }
-  const stop = watchKuroformSystem(() => changeCalls++, mockWin)
+  const stop = watchKurofoamSystem(() => changeCalls++, mockWin)
   assert.equal(listeners.length, 3)
   for (const fn of [...listeners]) fn()
   assert.equal(changeCalls, 3)
   stop()
   assert.equal(listeners.length, 0)
 
-  // createKuroformInitScript validates inputs and sets attributes safely in sandbox
-  assert.throws(() => createKuroformInitScript({ storageKey: 'bad";alert(1)//' }), RangeError)
-  assert.throws(() => createKuroformInitScript({ storageKey: { toString: () => 'ok' } }), RangeError)
-  assert.throws(() => createKuroformInitScript({ defaultSurface: 'neon' }), RangeError)
-  const script = createKuroformInitScript({ defaultSurface: 'slate', defaultDensity: 'compact' })
+  // createKurofoamInitScript validates inputs and sets attributes safely in sandbox
+  assert.throws(() => createKurofoamInitScript({ storageKey: 'bad";alert(1)//' }), RangeError)
+  assert.throws(() => createKurofoamInitScript({ storageKey: { toString: () => 'ok' } }), RangeError)
+  assert.throws(() => createKurofoamInitScript({ defaultSurface: 'neon' }), RangeError)
+  const script = createKurofoamInitScript({ defaultSurface: 'slate', defaultDensity: 'compact' })
   const sandboxAttrs = new Map()
   const runInit = (getter) => {
     sandboxAttrs.clear()
@@ -234,7 +234,7 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   runInit(() => '{broken json')
   assert.equal(sandboxAttrs.get('data-density'), 'compact')
 
-  // syncDarkClass synchronizes .dark class cleanly on applyKuroformTheme, readKuroformTheme, and init script
+  // syncDarkClass synchronizes .dark class cleanly on applyKurofoamTheme, readKurofoamTheme, and init script
   const classes = new Set()
   const darkMockEl = {
     ...mockEl,
@@ -245,37 +245,37 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
       contains: (k) => classes.has(k),
     },
   }
-  applyKuroformTheme(darkMockEl, { surface: 'slate', theme: 'dark', syncDarkClass: true })
+  applyKurofoamTheme(darkMockEl, { surface: 'slate', theme: 'dark', syncDarkClass: true })
   assert.equal(classes.has('dark'), true)
-  assert.equal(readKuroformTheme(darkMockEl).theme, 'dark')
+  assert.equal(readKurofoamTheme(darkMockEl).theme, 'dark')
 
   // Partial updates without `theme` preserve dark class from the element's current attributes
-  applyKuroformTheme(darkMockEl, { density: 'compact', syncDarkClass: true })
+  applyKurofoamTheme(darkMockEl, { density: 'compact', syncDarkClass: true })
   assert.equal(classes.has('dark'), true)
-  assert.equal(readKuroformTheme(darkMockEl).theme, 'dark')
+  assert.equal(readKurofoamTheme(darkMockEl).theme, 'dark')
 
-  applyKuroformTheme(darkMockEl, { surface: 'slate', theme: 'light', syncDarkClass: true })
+  applyKurofoamTheme(darkMockEl, { surface: 'slate', theme: 'light', syncDarkClass: true })
   assert.equal(classes.has('dark'), false)
 
-  // System dark mode sets .dark without losing `theme === 'system'` on readKuroformTheme, and clears when OS flips light
+  // System dark mode sets .dark without losing `theme === 'system'` on readKurofoamTheme, and clears when OS flips light
   const prevWindow = globalThis.window
   let systemDark = true
   globalThis.window = { matchMedia: () => ({ matches: systemDark }) }
   try {
-    applyKuroformTheme(darkMockEl, { theme: 'system', syncDarkClass: true })
+    applyKurofoamTheme(darkMockEl, { theme: 'system', syncDarkClass: true })
     assert.equal(classes.has('dark'), true)
-    assert.equal(readKuroformTheme(darkMockEl).theme, 'system')
+    assert.equal(readKurofoamTheme(darkMockEl).theme, 'system')
 
     systemDark = false
-    applyKuroformTheme(darkMockEl, { syncDarkClass: true })
+    applyKurofoamTheme(darkMockEl, { syncDarkClass: true })
     assert.equal(classes.has('dark'), false)
-    assert.equal(readKuroformTheme(darkMockEl).theme, 'system')
+    assert.equal(readKurofoamTheme(darkMockEl).theme, 'system')
   } finally {
     if (prevWindow === undefined) delete globalThis.window
     else globalThis.window = prevWindow
   }
 
-  // watchKuroformSystem also supports legacy Safari addListener / removeListener
+  // watchKurofoamSystem also supports legacy Safari addListener / removeListener
   const legacyListeners = []
   const legacyWin = {
     matchMedia: () => ({
@@ -287,13 +287,13 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
       },
     }),
   }
-  const stopLegacy = watchKuroformSystem(() => {}, legacyWin)
+  const stopLegacy = watchKurofoamSystem(() => {}, legacyWin)
   assert.equal(legacyListeners.length, 3)
   stopLegacy()
   assert.equal(legacyListeners.length, 0)
 
-  assert.throws(() => createKuroformInitScript({ syncDarkClass: 'yes' }), RangeError)
-  const syncInit = createKuroformInitScript({ defaultTheme: 'dark', syncDarkClass: true })
+  assert.throws(() => createKurofoamInitScript({ syncDarkClass: 'yes' }), RangeError)
+  const syncInit = createKurofoamInitScript({ defaultTheme: 'dark', syncDarkClass: true })
   const syncClasses = new Set()
   sandboxAttrs.clear()
   vm.runInNewContext(syncInit, {
@@ -310,7 +310,7 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
 })
 
 test('design-lint source and rendered presets emit clean contracts without undefined keys', () => {
-  const preset = kuroformDesignLintPreset({
+  const preset = kurofoamDesignLintPreset({
     button: '@/ui/button#Button',
     dialogFooter: '@/ui/dialog#DialogFooter',
     cards: ['@/ui/card#Card'],
@@ -320,9 +320,9 @@ test('design-lint source and rendered presets emit clean contracts without undef
   assert.equal(preset.regions['@/ui/dialog#DialogFooter'].max, 1)
   assert.ok(preset.cardClasses.includes('kf-card'))
   assert.equal(Object.hasOwn(preset, 'utilityWaiverProp'), false)
-  assert.equal(shelfwakeDesignLintPreset, kuroformDesignLintPreset)
+  assert.equal(shelfwakeDesignLintPreset, kurofoamDesignLintPreset)
 
-  const rendered = kuroformRenderedAuditPreset()
+  const rendered = kurofoamRenderedAuditPreset()
   assert.equal(rendered.checkHeadingOrder, true)
   assert.equal(rendered.maxPillsPerCard.max, 3)
   assert.equal(rendered.regions[0].max, 1)
@@ -330,7 +330,7 @@ test('design-lint source and rendered presets emit clean contracts without undef
 
 test('package.json has zero runtime deps and all exports exist on disk', () => {
   const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'))
-  assert.equal(pkg.name, '@greglum/kuroform')
+  assert.equal(pkg.name, '@greglum/kurofoam')
   assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0)
   for (const [subpath, target] of Object.entries(pkg.exports)) {
     const paths = typeof target === 'string' ? [target] : Object.values(target)

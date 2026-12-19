@@ -1,87 +1,87 @@
 export { tokens } from './tokens.mjs'
 export type {
-  KuroformColors,
-  KuroformDensitySpec,
-  KuroformSurfaceModes,
-  KuroformTokens,
-  KuroformTypeScaleSpec,
+  KurofoamColors,
+  KurofoamDensitySpec,
+  KurofoamSurfaceModes,
+  KurofoamTokens,
+  KurofoamTypeScaleSpec,
 } from './tokens.mjs'
 
-export type KuroformSurface = 'oceanic' | 'slate'
-export type KuroformTheme = 'light' | 'dark' | 'system'
-export type KuroformContrast = 'normal' | 'more' | 'system'
-export type KuroformDensity = 'comfortable' | 'compact'
-export type KuroformAppearance = 'light' | 'dark' | 'lightHighContrast' | 'darkHighContrast'
+export type KurofoamSurface = 'oceanic' | 'slate'
+export type KurofoamTheme = 'light' | 'dark' | 'system'
+export type KurofoamContrast = 'normal' | 'more' | 'system'
+export type KurofoamDensity = 'comfortable' | 'compact'
+export type KurofoamAppearance = 'light' | 'dark' | 'lightHighContrast' | 'darkHighContrast'
 
-export interface KuroformThemeOptions {
-  surface?: KuroformSurface | null | ''
-  theme?: KuroformTheme | null | ''
-  contrast?: KuroformContrast | null | ''
-  density?: KuroformDensity | null | ''
+export interface KurofoamThemeOptions {
+  surface?: KurofoamSurface | null | ''
+  theme?: KurofoamTheme | null | ''
+  contrast?: KurofoamContrast | null | ''
+  density?: KurofoamDensity | null | ''
   syncDarkClass?: boolean
 }
 
-export interface KuroformThemeState {
-  surface: KuroformSurface
-  theme: KuroformTheme
-  contrast: KuroformContrast
-  density: KuroformDensity
+export interface KurofoamThemeState {
+  surface: KurofoamSurface
+  theme: KurofoamTheme
+  contrast: KurofoamContrast
+  density: KurofoamDensity
 }
 
-export interface KuroformSystemMedia {
+export interface KurofoamSystemMedia {
   prefersDark?: boolean
   prefersHighContrast?: boolean
   prefersReducedMotion?: boolean
 }
 
-export interface KuroformInitScriptOptions {
+export interface KurofoamInitScriptOptions {
   storageKey?: string
-  defaultSurface?: KuroformSurface
-  defaultTheme?: KuroformTheme
-  defaultContrast?: KuroformContrast
-  defaultDensity?: KuroformDensity
+  defaultSurface?: KurofoamSurface
+  defaultTheme?: KurofoamTheme
+  defaultContrast?: KurofoamContrast
+  defaultDensity?: KurofoamDensity
   syncDarkClass?: boolean
 }
 
-export declare const SURFACES: readonly KuroformSurface[]
-export declare const THEMES: readonly KuroformTheme[]
-export declare const CONTRASTS: readonly KuroformContrast[]
-export declare const DENSITIES: readonly KuroformDensity[]
-export declare const APPEARANCES: readonly KuroformAppearance[]
+export declare const SURFACES: readonly KurofoamSurface[]
+export declare const THEMES: readonly KurofoamTheme[]
+export declare const CONTRASTS: readonly KurofoamContrast[]
+export declare const DENSITIES: readonly KurofoamDensity[]
+export declare const APPEARANCES: readonly KurofoamAppearance[]
 
-export declare function applyKuroformTheme(
+export declare function applyKurofoamTheme(
   target?: Element | null,
-  options?: KuroformThemeOptions,
+  options?: KurofoamThemeOptions,
 ): void
 
-export declare function readKuroformTheme(target?: Element | null): KuroformThemeState
+export declare function readKurofoamTheme(target?: Element | null): KurofoamThemeState
 
-export declare function resolveKuroformAppearance(
-  state?: Partial<KuroformThemeState>,
-  media?: KuroformSystemMedia,
-): KuroformAppearance
+export declare function resolveKurofoamAppearance(
+  state?: Partial<KurofoamThemeState>,
+  media?: KurofoamSystemMedia,
+): KurofoamAppearance
 
-export declare function getKuroformPalette(
-  surface?: KuroformSurface,
-  appearance?: KuroformAppearance,
-): Readonly<import('./tokens.mjs').KuroformColors>
+export declare function getKurofoamPalette(
+  surface?: KurofoamSurface,
+  appearance?: KurofoamAppearance,
+): Readonly<import('./tokens.mjs').KurofoamColors>
 
-export declare function watchKuroformSystem(
-  onChange: (media: Required<KuroformSystemMedia>) => void,
+export declare function watchKurofoamSystem(
+  onChange: (media: Required<KurofoamSystemMedia>) => void,
   win?: Pick<Window, 'matchMedia'> | null,
 ): () => void
 
-export declare function createKuroformInitScript(
-  options?: KuroformInitScriptOptions,
+export declare function createKurofoamInitScript(
+  options?: KurofoamInitScriptOptions,
 ): string
 
-/** @deprecated Use KuroformSurface. */
-export type ShelfwakeSurface = KuroformSurface
-/** @deprecated Use KuroformTheme. */
-export type ShelfwakeTheme = KuroformTheme
-/** @deprecated Use KuroformDensity. */
-export type ShelfwakeDensity = KuroformDensity
-/** @deprecated Use applyKuroformTheme. */
-export declare const applyShelfwakeTheme: typeof applyKuroformTheme
-/** @deprecated Use readKuroformTheme. */
-export declare const readShelfwakeTheme: typeof readKuroformTheme
+/** @deprecated Use KurofoamSurface. */
+export type ShelfwakeSurface = KurofoamSurface
+/** @deprecated Use KurofoamTheme. */
+export type ShelfwakeTheme = KurofoamTheme
+/** @deprecated Use KurofoamDensity. */
+export type ShelfwakeDensity = KurofoamDensity
+/** @deprecated Use applyKurofoamTheme. */
+export declare const applyShelfwakeTheme: typeof applyKurofoamTheme
+/** @deprecated Use readKurofoamTheme. */
+export declare const readShelfwakeTheme: typeof readKurofoamTheme

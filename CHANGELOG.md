@@ -4,11 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
+### Changed
+- Renamed the design system from **Kuroform** to **Kurofoam** across all packages, targets, fonts, CSS layers, attributes, and docs (`@greglum/kurofoam`, Swift module `Kurofoam`, Rust crate `kurofoam-tokens`, `Kurofoam Sans`, `Kurofoam Text`, `web/kurofoam.css`, `@layer kurofoam.*`, `[data-kurofoam-theme]`, `tokens/dist/kurofoam.resolver.json`, and repository `greglum/kurofoam`). CSS `--kf-*` and `.kf-*` prefixes remain unchanged.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added
-- Added **Kuroform Sans** (`font/kuroform-sans/kuroform-sans-latin.woff2`, SIL OFL 1.1): a deterministic subset of Instrument Sans (Google Fonts commit `8308743`, pinned SHA-256) at `wdth 100` with variable weights `400` to `700`, verified Hawaiian kahako coverage, narrow `tnum` punctuation (`,`, `.`, `:`), and plain unslashed `zero.tf`. Includes Chromium-measured `'KS Fallback'` (`Helvetica Neue`, `99.88%`) and `'KS Arial'` (`100.76%`).
-- Added [ADR 0005](docs/adr/0005-kuroform-sans-and-display-typography.md) recording the move to Instrument Sans and rejected candidates (Schibsted Grotesk, Mona Sans, and AI-default sans faces).
+- Added **Kuroform Sans** (renamed to **Kurofoam Sans** in v0.5.0; SIL OFL 1.1): a deterministic subset of Instrument Sans (Google Fonts commit `8308743`, pinned SHA-256) at `wdth 100` with variable weights `400` to `700`, verified Hawaiian kahako coverage, narrow `tnum` punctuation (`,`, `.`, `:`), and plain unslashed `zero.tf`. Includes Chromium-measured `'KS Fallback'` (`Helvetica Neue`, `99.88%`) and `'KS Arial'` (`100.76%`).
+- Added [ADR 0005](docs/adr/0005-kurofoam-sans-and-display-typography.md) recording the move to Instrument Sans and rejected candidates (Schibsted Grotesk, Mona Sans, and AI-default sans faces).
 - `scripts/verify-font.py` now checks `font/kuroform-sans/` against its manifest and OFL 1.1 text, and `scripts/verify-browser.mjs` asserts `Kuroform Sans` loads and tabular punctuation stays within `0.5px` of proportional width.
 
 ### Changed
@@ -28,7 +33,7 @@ All notable changes to this project are documented in this file.
 - Added a `warm` role family (`warm`, `warmForeground`, `warmSubtle`) to both surfaces in all four appearances, sampled from the sunrise and clay tones in Greg's photographs (Oceanic `#904311` / `#e3a06c`, Slate `#8a3d07` / `#e7a36f`, darker or lighter still in high contrast). It passes the same WCAG 2.2 AA (4.5:1) and AAA (7:1) ink, solid-pair, subtle-pair, and 15% self-tint checks as every other ink. Exported through DTCG, CSS (`--warm`, `--warm-foreground`, `--warm-subtle`), Tailwind (`bg-warm`, `text-warm`, ...), SCSS, TypeScript, 6 new Asset Catalog colorsets (80 total), Swift, and Rust. [DESIGN.md](DESIGN.md) limits warm to editorial highlights, story markers, and selected items inside content.
 - Updated **Shelfwake Title** to v0.300: opened lowercase c and e, a clearer G, tighter spacing after r (ra, re, ro), and new bullet (`U+2022`) and minus (`U+2212`) glyphs (234 codepoints, 235 glyphs). The outlines and kerning come from greglum.com, where this cut first shipped; Kuroform's own build and `scripts/verify-font.py` produce and check the binaries.
 - Added `.kf-badge-warm`, `.kf-badge-solid-warm`, `.kf-callout-warm`, `.kf-prose`, and the Swift `KuroformBadgeTone.warm` case.
-- Added **Kuroform Text**, the prose face: a Source Serif 4 4.004 subset (SIL OFL 1.1) pinned at opsz 16 with weights 400 to 700, shipped as Latin (with the Hawaiian okina and kahako vowels), Latin Extended, and italic Latin WOFF2 files, plus metric-adjusted `'Kuroform Text Fallback'` (Georgia, 105.4%) and `'Kuroform Text Fallback Times'` (115.2%) faces in `web/font.css`. Its reproducible build script pins the source commit and SHA-256 ([font/kuroform-text/README.md](font/kuroform-text/README.md)).
+- Added **Kuroform Text**, the prose face: a Source Serif 4 4.004 subset (SIL OFL 1.1) pinned at opsz 16 with weights 400 to 700, shipped as Latin (with the Hawaiian okina and kahako vowels), Latin Extended, and italic Latin WOFF2 files, plus metric-adjusted `'Kuroform Text Fallback'` (Georgia, 105.4%) and `'Kuroform Text Fallback Times'` (115.2%) faces in `web/font.css`. Its reproducible build script pins the source commit and SHA-256 ([font/kurofoam-text/README.md](font/kurofoam-text/README.md)).
 - Added the prose face comparison ([specimen/prose-faces.html](specimen/prose-faces.html)) and [ADR 0004](docs/adr/0004-warm-role-and-prose-face.md), which records why Source Serif 4 beat Literata and Red Hat Text.
 - `scripts/verify-font.py` now checks the Kuroform Text files against their manifest, and the headless Chromium audit checks that the face loads and its okina has a visible advance.
 - Exposed surface-adaptive card and control geometry variables (`--kf-card-radius`, `--kf-tile-radius`, `--kf-card-shadow`, `--kf-card-elevated-shadow`, `--kf-card-elevated-border`, `--kf-subtle-control-border`) in `web/kuroform.css`, Tailwind theme utilities (`rounded-card`, `rounded-tile`, `shadow-card`, `shadow-card-elevated`, `border-card-elevated-border`, `border-subtle-control-border`, `text-kf-accent`, `bg-scrim`) in `web/tailwind.css`, and the shared `.kf-floating` popover/drawer recipe in `web/components.css`.

@@ -29,12 +29,12 @@ async function verifyStructureAndFont(cdp) {
     const probe = document.getElementById('btn-layer-probe');
     const skip = document.querySelector('.kf-skip-link');
     return {
-      sansLoaded: [...document.fonts].some(f => f.family.includes('Kuroform Sans') && f.status === 'loaded'),
-      proseLoaded: [...document.fonts].some(f => f.family.includes('Kuroform Text') && f.status === 'loaded'),
+      sansLoaded: [...document.fonts].some(f => f.family.includes('Kurofoam Sans') && f.status === 'loaded'),
+      proseLoaded: [...document.fonts].some(f => f.family.includes('Kurofoam Text') && f.status === 'loaded'),
       okinaWidth: (() => { const el = document.getElementById('prose-okina'); return el ? el.getBoundingClientRect().width : 0; })(),
       tnumPunctDelta: (() => {
         const probe = document.createElement('span');
-        probe.style.cssText = "position:absolute;visibility:hidden;font-family:'Kuroform Sans';font-size:14px;white-space:nowrap;";
+        probe.style.cssText = "position:absolute;visibility:hidden;font-family:'Kurofoam Sans';font-size:14px;white-space:nowrap;";
         document.body.append(probe);
         const measure = (tnum, ch) => {
           probe.style.fontVariantNumeric = tnum ? 'tabular-nums' : 'normal';
@@ -58,10 +58,10 @@ async function verifyStructureAndFont(cdp) {
       layerOverrideBg: getComputedStyle(probe).backgroundColor,
     };
   })()`)
-  assert.ok(s.sansLoaded, 'Kuroform Sans webfont must load')
-  assert.ok(s.proseLoaded, 'Kuroform Text prose webfont must load')
-  assert.ok(s.okinaWidth > 2, `Kuroform Text okina must advance (got ${s.okinaWidth}px)`)
-  assert.ok(s.tnumPunctDelta <= 0.5, `Kuroform Sans tnum punctuation must match proportional width (delta ${s.tnumPunctDelta}px)`)
+  assert.ok(s.sansLoaded, 'Kurofoam Sans webfont must load')
+  assert.ok(s.proseLoaded, 'Kurofoam Text prose webfont must load')
+  assert.ok(s.okinaWidth > 2, `Kurofoam Text okina must advance (got ${s.okinaWidth}px)`)
+  assert.ok(s.tnumPunctDelta <= 0.5, `Kurofoam Sans tnum punctuation must match proportional width (delta ${s.tnumPunctDelta}px)`)
   assert.ok(s.hasLandmarks && s.hasSkipLink)
   for (let i = 1; i < s.headings.length; i++) {
     assert.ok(s.headings[i] <= s.headings[i - 1] + 1, `Skipped heading level in ${JSON.stringify(s.headings)}`)
@@ -69,7 +69,7 @@ async function verifyStructureAndFont(cdp) {
   assertHexClose(
     rgbToHex(s.layerOverrideBg),
     TOKENS.surfaces.oceanic.light.accent,
-    'Unlayered utility must override @layer kuroform.components',
+    'Unlayered utility must override @layer kurofoam.components',
   )
 }
 
@@ -208,7 +208,7 @@ async function verifyMediaKeyboardAndReflow(cdp) {
 async function runChecks() {
   const chrome = findChromeBinary()
   assert.ok(chrome, 'Headless Chromium binary not found ($CHROME_PATH)')
-  const userDataDir = mkdtempSync(resolve(tmpdir(), 'kuroform-chrome-'))
+  const userDataDir = mkdtempSync(resolve(tmpdir(), 'kurofoam-chrome-'))
   const { server, baseUrl } = await startStaticServer(ROOT)
   let ws
   let child

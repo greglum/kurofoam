@@ -1,27 +1,27 @@
 import SwiftUI
 
-private struct KuroformSurfaceKey: EnvironmentKey {
-    static let defaultValue: KuroformSurface = .oceanic
+private struct KurofoamSurfaceKey: EnvironmentKey {
+    static let defaultValue: KurofoamSurface = .oceanic
 }
 
-private struct KuroformDensityKey: EnvironmentKey {
-    static let defaultValue: KuroformDensity = .comfortable
+private struct KurofoamDensityKey: EnvironmentKey {
+    static let defaultValue: KurofoamDensity = .comfortable
 }
 
 public extension EnvironmentValues {
-    var kuroformSurface: KuroformSurface {
-        get { self[KuroformSurfaceKey.self] }
-        set { self[KuroformSurfaceKey.self] = newValue }
+    var kurofoamSurface: KurofoamSurface {
+        get { self[KurofoamSurfaceKey.self] }
+        set { self[KurofoamSurfaceKey.self] = newValue }
     }
 
-    var kuroformDensity: KuroformDensity {
-        get { self[KuroformDensityKey.self] }
-        set { self[KuroformDensityKey.self] = newValue }
+    var kurofoamDensity: KurofoamDensity {
+        get { self[KurofoamDensityKey.self] }
+        set { self[KurofoamDensityKey.self] = newValue }
     }
 }
 
-public extension KuroformPalette {
-    static func palette(for surface: KuroformSurface) -> KuroformPalette {
+public extension KurofoamPalette {
+    static func palette(for surface: KurofoamSurface) -> KurofoamPalette {
         switch surface {
         case .oceanic: .oceanic
         case .slate: .slate
@@ -30,30 +30,30 @@ public extension KuroformPalette {
 }
 
 public extension Color {
-    static var kuroform: KuroformPalette { .oceanic }
-    static var kuroformSlate: KuroformPalette { .slate }
+    static var kurofoam: KurofoamPalette { .oceanic }
+    static var kurofoamSlate: KurofoamPalette { .slate }
 }
 
-/// Pure, testable card layout and surface contract rules shared by Kuroform views.
-public enum KuroformCardStyle {
-    public static func cornerRadius(for surface: KuroformSurface, override: CGFloat? = nil) -> CGFloat {
+/// Pure, testable card layout and surface contract rules shared by Kurofoam views.
+public enum KurofoamCardStyle {
+    public static func cornerRadius(for surface: KurofoamSurface, override: CGFloat? = nil) -> CGFloat {
         if let override { return override }
         switch surface {
-        case .oceanic: return KuroformRadius.card
-        case .slate: return KuroformRadius.workbenchCard
+        case .oceanic: return KurofoamRadius.card
+        case .slate: return KurofoamRadius.workbenchCard
         }
     }
 
-    public static func showsShadow(surface: KuroformSurface, colorScheme: ColorScheme) -> Bool {
+    public static func showsShadow(surface: KurofoamSurface, colorScheme: ColorScheme) -> Bool {
         surface == .oceanic && colorScheme == .light
     }
 
-    public static func padding(for density: KuroformDensity) -> CGFloat {
+    public static func padding(for density: KurofoamDensity) -> CGFloat {
         density.cardPadding
     }
 
     public static func usesStrongBorder(
-        surface: KuroformSurface,
+        surface: KurofoamSurface,
         contrast: ColorSchemeContrast,
         elevated: Bool
     ) -> Bool {
@@ -61,14 +61,14 @@ public enum KuroformCardStyle {
     }
 }
 
-public enum KuroformButtonRole: Sendable {
+public enum KurofoamButtonRole: Sendable {
     case primary
     case secondary
     case quiet
     case danger
 }
 
-public enum KuroformBadgeTone: Sendable {
+public enum KurofoamBadgeTone: Sendable {
     case neutral
     case primary
     case accent
@@ -79,31 +79,31 @@ public enum KuroformBadgeTone: Sendable {
     case warm
 }
 
-private struct KuroformCardModifier: ViewModifier {
-    @Environment(\.kuroformSurface) private var surface
-    @Environment(\.kuroformDensity) private var density
+private struct KurofoamCardModifier: ViewModifier {
+    @Environment(\.kurofoamSurface) private var surface
+    @Environment(\.kurofoamDensity) private var density
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     let elevated: Bool
     let cornerRadius: CGFloat?
 
     func body(content: Content) -> some View {
-        let palette = KuroformPalette.palette(for: surface)
-        let radius = KuroformCardStyle.cornerRadius(for: surface, override: cornerRadius)
+        let palette = KurofoamPalette.palette(for: surface)
+        let radius = KurofoamCardStyle.cornerRadius(for: surface, override: cornerRadius)
         let fill = palette.color(elevated ? \.elevated : \.surface, colorScheme: colorScheme, contrast: contrast)
-        let strokeKey: KeyPath<KuroformModeValues, KuroformRGB> = KuroformCardStyle.usesStrongBorder(
+        let strokeKey: KeyPath<KurofoamModeValues, KurofoamRGB> = KurofoamCardStyle.usesStrongBorder(
             surface: surface,
             contrast: contrast,
             elevated: elevated
         ) ? \.borderStrong : \.border
         let strokeColor = palette.color(strokeKey, colorScheme: colorScheme, contrast: contrast)
-        let hasShadow = KuroformCardStyle.showsShadow(surface: surface, colorScheme: colorScheme)
+        let hasShadow = KurofoamCardStyle.showsShadow(surface: surface, colorScheme: colorScheme)
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
 
         content
-            .padding(KuroformCardStyle.padding(for: density))
+            .padding(KurofoamCardStyle.padding(for: density))
             .background(fill, in: shape)
-            .overlay(shape.strokeBorder(strokeColor, lineWidth: KuroformBorder.hairline))
+            .overlay(shape.strokeBorder(strokeColor, lineWidth: KurofoamBorder.hairline))
             .shadow(
                 color: hasShadow ? Color.black.opacity(elevated ? 0.08 : 0.04) : .clear,
                 radius: hasShadow ? (elevated ? 12 : 8) : 0,
@@ -112,33 +112,33 @@ private struct KuroformCardModifier: ViewModifier {
     }
 }
 
-private struct KuroformTintModifier: ViewModifier {
-    @Environment(\.kuroformSurface) private var surface
+private struct KurofoamTintModifier: ViewModifier {
+    @Environment(\.kurofoamSurface) private var surface
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
 
     func body(content: Content) -> some View {
-        let palette = KuroformPalette.palette(for: surface)
+        let palette = KurofoamPalette.palette(for: surface)
         content.tint(palette.color(\.primary, colorScheme: colorScheme, contrast: contrast))
     }
 }
 
-public struct KuroformButtonStyle: ButtonStyle {
-    @Environment(\.kuroformSurface) private var surface
-    @Environment(\.kuroformDensity) private var density
+public struct KurofoamButtonStyle: ButtonStyle {
+    @Environment(\.kurofoamSurface) private var surface
+    @Environment(\.kurofoamDensity) private var density
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.isEnabled) private var isEnabled
-    public let role: KuroformButtonRole
+    public let role: KurofoamButtonRole
 
-    public init(role: KuroformButtonRole = .secondary) {
+    public init(role: KurofoamButtonRole = .secondary) {
         self.role = role
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        let palette = KuroformPalette.palette(for: surface)
+        let palette = KurofoamPalette.palette(for: surface)
         let colors = resolvedColors(palette: palette, isPressed: configuration.isPressed)
-        let shape = RoundedRectangle(cornerRadius: KuroformRadius.control, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: KurofoamRadius.control, style: .continuous)
 
         return configuration.label
             .font(.body.weight(.medium))
@@ -146,15 +146,15 @@ public struct KuroformButtonStyle: ButtonStyle {
             .padding(.horizontal, density.controlHorizontalPadding)
             .foregroundStyle(colors.foreground)
             .background(colors.background, in: shape)
-            .overlay(shape.strokeBorder(colors.border, lineWidth: KuroformBorder.hairline))
+            .overlay(shape.strokeBorder(colors.border, lineWidth: KurofoamBorder.hairline))
             .opacity(isEnabled ? 1 : 0.55)
     }
 
     private func resolvedColors(
-        palette: KuroformPalette,
+        palette: KurofoamPalette,
         isPressed: Bool
     ) -> (background: Color, foreground: Color, border: Color) {
-        let resolve = { (path: KeyPath<KuroformModeValues, KuroformRGB>) in
+        let resolve = { (path: KeyPath<KurofoamModeValues, KurofoamRGB>) in
             palette.color(path, colorScheme: colorScheme, contrast: contrast)
         }
         switch role {
@@ -174,22 +174,22 @@ public struct KuroformButtonStyle: ButtonStyle {
     }
 }
 
-public struct KuroformBadge: View {
-    @Environment(\.kuroformSurface) private var surface
+public struct KurofoamBadge: View {
+    @Environment(\.kurofoamSurface) private var surface
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     private let text: String
-    private let tone: KuroformBadgeTone
+    private let tone: KurofoamBadgeTone
     private let solid: Bool
 
-    public init(_ text: String, tone: KuroformBadgeTone = .neutral, solid: Bool = false) {
+    public init(_ text: String, tone: KurofoamBadgeTone = .neutral, solid: Bool = false) {
         self.text = text
         self.tone = tone
         self.solid = solid
     }
 
     public var body: some View {
-        let palette = KuroformPalette.palette(for: surface)
+        let palette = KurofoamPalette.palette(for: surface)
         let pair = badgePair(palette: palette)
         Text(text)
             .font(.caption.weight(.medium))
@@ -199,7 +199,7 @@ public struct KuroformBadge: View {
             .background(pair.background, in: Capsule())
     }
 
-    private func badgePair(palette: KuroformPalette) -> (background: Color, foreground: Color) {
+    private func badgePair(palette: KurofoamPalette) -> (background: Color, foreground: Color) {
         let keys = badgeKeyPaths()
         return (
             palette.color(keys.bg, colorScheme: colorScheme, contrast: contrast),
@@ -208,16 +208,16 @@ public struct KuroformBadge: View {
     }
 
     private func badgeKeyPaths() -> (
-        bg: KeyPath<KuroformModeValues, KuroformRGB>,
-        fg: KeyPath<KuroformModeValues, KuroformRGB>
+        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
+        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
     ) {
         if tone == .neutral { return (\.muted, \.foreground) }
         return solid ? solidBadgePaths() : subtleBadgePaths()
     }
 
     private func solidBadgePaths() -> (
-        bg: KeyPath<KuroformModeValues, KuroformRGB>,
-        fg: KeyPath<KuroformModeValues, KuroformRGB>
+        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
+        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
     ) {
         switch tone {
         case .neutral: return (\.muted, \.foreground)
@@ -232,8 +232,8 @@ public struct KuroformBadge: View {
     }
 
     private func subtleBadgePaths() -> (
-        bg: KeyPath<KuroformModeValues, KuroformRGB>,
-        fg: KeyPath<KuroformModeValues, KuroformRGB>
+        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
+        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
     ) {
         switch tone {
         case .neutral: return (\.muted, \.foreground)
@@ -249,27 +249,27 @@ public struct KuroformBadge: View {
 }
 
 public extension View {
-    func kuroformSurface(_ surface: KuroformSurface) -> some View {
-        environment(\.kuroformSurface, surface)
+    func kurofoamSurface(_ surface: KurofoamSurface) -> some View {
+        environment(\.kurofoamSurface, surface)
     }
 
-    func kuroformDensity(_ density: KuroformDensity) -> some View {
-        environment(\.kuroformDensity, density)
+    func kurofoamDensity(_ density: KurofoamDensity) -> some View {
+        environment(\.kurofoamDensity, density)
     }
 
-    func kuroformCard(elevated: Bool = false, cornerRadius: CGFloat? = nil) -> some View {
-        modifier(KuroformCardModifier(elevated: elevated, cornerRadius: cornerRadius))
+    func kurofoamCard(elevated: Bool = false, cornerRadius: CGFloat? = nil) -> some View {
+        modifier(KurofoamCardModifier(elevated: elevated, cornerRadius: cornerRadius))
     }
 
-    func kuroformMonospacedDigits() -> some View {
+    func kurofoamMonospacedDigits() -> some View {
         monospacedDigit()
     }
 
-    func kuroformDisplayText() -> some View {
+    func kurofoamDisplayText() -> some View {
         fontDesign(.rounded)
     }
 
-    func kuroformTint() -> some View {
-        modifier(KuroformTintModifier())
+    func kurofoamTint() -> some View {
+        modifier(KurofoamTintModifier())
     }
 }

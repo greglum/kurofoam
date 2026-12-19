@@ -2,14 +2,14 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools==4.60.1", "brotli==1.1.0"]
 # ///
-"""Build Kuroform Text, the prose face, from pinned Source Serif 4 sources.
+"""Build Kurofoam Text, the prose face, from pinned Source Serif 4 sources.
 
 Downloads the Google Fonts build of Source Serif 4 at a fixed commit, checks each
 file's SHA-256, pins the optical-size axis, keeps weights 400 to 700, renames the
 family, and writes subset WOFF2 files plus manifest.json next to this script.
 
 Run from the repository root:
-    uv run --script font/kuroform-text/build-kuroform-text.py
+    uv run --script font/kurofoam-text/build-kurofoam-text.py
 """
 
 from __future__ import annotations
@@ -38,8 +38,8 @@ SOURCES = {
         "15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42",
     ),
 }
-FAMILY = "Kuroform Text"
-POSTSCRIPT = "KuroformText"
+FAMILY = "Kurofoam Text"
+POSTSCRIPT = "KurofoamText"
 OPSZ = 16
 WEIGHTS = (400, 700)
 # Latin-1, the Hawaiian okina and vowels with a kahako, and common punctuation.
@@ -135,7 +135,7 @@ def main() -> None:
     files = []
     for style, (name, digest) in SOURCES.items():
         data = fetch(name, digest)
-        prefix = "kuroform-text-italic" if style == "italic" else "kuroform-text"
+        prefix = "kurofoam-text-italic" if style == "italic" else "kurofoam-text"
         files.append(build(style, data, LATIN, HERE / f"{prefix}-latin.woff2"))
         # Italic Latin Extended is left out to keep the npm package under its 200 KB budget;
         # browsers slant the roman latin-ext glyphs for those rare letters.

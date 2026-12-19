@@ -1,7 +1,7 @@
 {
-  "name": "Kuroform Design Tokens Resolver",
+  "name": "Kurofoam Design Tokens Resolver",
   "version": "2025.10",
-  "description": "Resolves Kuroform surface, color scheme, and contrast combinations into concrete DTCG tokens.",
+  "description": "Resolves Kurofoam surface, color scheme, and contrast combinations into concrete DTCG tokens.",
   "sets": {
     "core": {
       "sources": [

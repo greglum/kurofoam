@@ -33,7 +33,7 @@ while IFS= read -r file; do
       HARD_OVER=1
     fi
   fi
-done < <(find scripts web Sources Tests test crates/kuroform-tokens/src font specimen tokens -maxdepth 3 -type f \( -name '*.mjs' -o -name '*.mts' -o -name '*.ts' -o -name '*.css' -o -name '*.scss' -o -name '*.swift' -o -name '*.rs' -o -name '*.py' -o -name '*.html' -o -name 'source.json' -o -name 'schema.json' \) | sort)
+done < <(find scripts web Sources Tests test crates/kurofoam-tokens/src font specimen tokens -maxdepth 3 -type f \( -name '*.mjs' -o -name '*.mts' -o -name '*.ts' -o -name '*.css' -o -name '*.scss' -o -name '*.swift' -o -name '*.rs' -o -name '*.py' -o -name '*.html' -o -name 'source.json' -o -name 'schema.json' \) | sort)
 if [ "$HARD_OVER" -ne 0 ]; then
   exit 1
 fi
@@ -89,8 +89,8 @@ fi
 
 if command -v cargo >/dev/null 2>&1; then
   echo "==> Running Rust no_std crate tests and strict Clippy"
-  cargo test --manifest-path crates/kuroform-tokens/Cargo.toml
-  cargo clippy --manifest-path crates/kuroform-tokens/Cargo.toml --all-targets -- -D warnings
+  cargo test --manifest-path crates/kurofoam-tokens/Cargo.toml
+  cargo clippy --manifest-path crates/kurofoam-tokens/Cargo.toml --all-targets -- -D warnings
 elif [ "$STRICT" -eq 1 ]; then
   echo "FAIL: cargo toolchain missing under --strict" >&2
   exit 1
@@ -116,4 +116,4 @@ else
   echo "SKIP: gitleaks not available on this host"
 fi
 
-echo "==> All Kuroform checks passed"
+echo "==> All Kurofoam checks passed"

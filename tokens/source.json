@@ -1,12 +1,12 @@
 {
   "meta": {
-    "name": "Kuroform",
-    "package": "@greglum/kuroform",
-    "swiftModule": "Kuroform",
-    "rustCrate": "kuroform-tokens",
-    "version": "0.4.0",
+    "name": "Kurofoam",
+    "package": "@greglum/kurofoam",
+    "swiftModule": "Kurofoam",
+    "rustCrate": "kurofoam-tokens",
+    "version": "0.5.0",
     "prefix": "kf",
-    "displayFont": "Kuroform Sans"
+    "displayFont": "Kurofoam Sans"
   },
   "space": {
     "0": 0,
@@ -59,9 +59,9 @@
     }
   },
   "typography": {
-    "display": "'Kuroform Sans', 'KS Fallback', 'KS Arial', -apple-system, sans-serif",
-    "ui": "'Kuroform Sans', 'KS Fallback', 'KS Arial', -apple-system, 'SF Pro Text', system-ui, sans-serif",
-    "prose": "'Kuroform Text', 'Kuroform Text Fallback', 'Kuroform Text Fallback Times', Georgia, 'Times New Roman', serif",
+    "display": "'Kurofoam Sans', 'KS Fallback', 'KS Arial', -apple-system, sans-serif",
+    "ui": "'Kurofoam Sans', 'KS Fallback', 'KS Arial', -apple-system, 'SF Pro Text', system-ui, sans-serif",
+    "prose": "'Kurofoam Text', 'Kurofoam Text Fallback', 'Kurofoam Text Fallback Times', Georgia, 'Times New Roman', serif",
     "mono": "ui-monospace, 'SF Mono', Menlo, monospace",
     "weights": {
       "regular": 400,

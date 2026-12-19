@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-stdlib OpenType TTF & WOFF2 verifier and character-map generator for Kuroform fonts."""
+"""Pure-stdlib OpenType TTF & WOFF2 verifier and character-map generator for Kurofoam fonts."""
 
 import argparse
 import hashlib
@@ -16,8 +16,8 @@ WOFF2_PATH = FONT_DIR / "shelfwake-title.woff2"
 OUTLINES_PATH = FONT_DIR / "shelfwake-outlines.json"
 CHARMAP_PATH = FONT_DIR / "character-map.json"
 SOURCE_ZIP_PATH = FONT_DIR / "shelfwake-source.zip"
-PROSE_DIR = FONT_DIR / "kuroform-text"
-SANS_DIR = FONT_DIR / "kuroform-sans"
+PROSE_DIR = FONT_DIR / "kurofoam-text"
+SANS_DIR = FONT_DIR / "kurofoam-sans"
 
 REQUIRED_CODEPOINTS = [
     *range(0x0041, 0x005B),           # A-Z
@@ -121,38 +121,38 @@ def verify_source_archive() -> None:
 
 
 def verify_sans_face() -> str:
-    """Check Kuroform Sans WOFF2 file against the manifest its build script wrote."""
+    """Check Kurofoam Sans WOFF2 file against the manifest its build script wrote."""
     manifest = json.loads((SANS_DIR / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("family") != "Kuroform Sans":
+    if manifest.get("family") != "Kurofoam Sans":
         raise ValueError(f"Unexpected sans family: {manifest.get('family')!r}")
     if "SIL OPEN FONT LICENSE Version 1.1" not in (SANS_DIR / "OFL.txt").read_text(encoding="utf-8"):
-        raise ValueError("font/kuroform-sans/OFL.txt missing SIL OFL 1.1 text")
-    expected = {"kuroform-sans-latin.woff2"}
+        raise ValueError("font/kurofoam-sans/OFL.txt missing SIL OFL 1.1 text")
+    expected = {"kurofoam-sans-latin.woff2"}
     if {entry["file"] for entry in manifest["files"]} != expected:
         raise ValueError(f"Sans manifest lists {[e['file'] for e in manifest['files']]}")
     for entry in manifest["files"]:
         data = (SANS_DIR / entry["file"]).read_bytes()
         verify_woff2_header(data, entry["file"])
         if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["sizeBytes"]:
-            raise ValueError(f"{entry['file']} drifted from font/kuroform-sans/manifest.json")
+            raise ValueError(f"{entry['file']} drifted from font/kurofoam-sans/manifest.json")
     return f"{manifest['family']} ({manifest['source']}, {len(expected)} WOFF2 file verified)"
 
 
 def verify_prose_face() -> str:
-    """Check Kuroform Text WOFF2 files against the manifest its build script wrote."""
+    """Check Kurofoam Text WOFF2 files against the manifest its build script wrote."""
     manifest = json.loads((PROSE_DIR / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("family") != "Kuroform Text":
+    if manifest.get("family") != "Kurofoam Text":
         raise ValueError(f"Unexpected prose family: {manifest.get('family')!r}")
     if "SIL OPEN FONT LICENSE Version 1.1" not in (PROSE_DIR / "OFL.txt").read_text(encoding="utf-8"):
-        raise ValueError("font/kuroform-text/OFL.txt missing SIL OFL 1.1 text")
-    expected = {"kuroform-text-latin.woff2", "kuroform-text-latin-ext.woff2", "kuroform-text-italic-latin.woff2"}
+        raise ValueError("font/kurofoam-text/OFL.txt missing SIL OFL 1.1 text")
+    expected = {"kurofoam-text-latin.woff2", "kurofoam-text-latin-ext.woff2", "kurofoam-text-italic-latin.woff2"}
     if {entry["file"] for entry in manifest["files"]} != expected:
         raise ValueError(f"Prose manifest lists {[e['file'] for e in manifest['files']]}")
     for entry in manifest["files"]:
         data = (PROSE_DIR / entry["file"]).read_bytes()
         verify_woff2_header(data, entry["file"])
         if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["sizeBytes"]:
-            raise ValueError(f"{entry['file']} drifted from font/kuroform-text/manifest.json")
+            raise ValueError(f"{entry['file']} drifted from font/kurofoam-text/manifest.json")
         if "latin-ext" not in entry["file"] and "U+02BB" not in entry["unicodeRange"]:
             raise ValueError(f"{entry['file']} unicode range lacks the okina")
     return f"{manifest['family']} ({manifest['source']}, {len(expected)} WOFF2 files verified)"

@@ -90,8 +90,8 @@ export async function verifyNestedCascade(cdp, baseUrl, { tokens, rgbToHex, asse
 
   const twBg = await cdp.evalExpr(`(async () => {
     const frame = document.createElement('iframe');
-    frame.srcdoc = '<!doctype html><style>@layer theme, base, kuroform.tokens, kuroform.base, kuroform.components, components, utilities;</style>'
-      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/kuroform.css`)} + '">'
+    frame.srcdoc = '<!doctype html><style>@layer theme, base, kurofoam.tokens, kurofoam.base, kurofoam.components, components, utilities;</style>'
+      + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/kurofoam.css`)} + '">'
       + '<link rel="stylesheet" href="' + ${JSON.stringify(`${baseUrl}/web/components.css`)} + '">'
       + '<style>@layer utilities { .tw-probe { background-color: rgb(12, 34, 56); } }</style>'
       + '<button class="kf-btn kf-btn-primary tw-probe" id="p">Probe</button>';
@@ -101,12 +101,12 @@ export async function verifyNestedCascade(cdp, baseUrl, { tokens, rgbToHex, asse
     frame.remove();
     return bg;
   })()`)
-  assert.equal(twBg, 'rgb(12, 34, 56)', 'Pre-declared @layer utilities must override @layer kuroform.components')
+  assert.equal(twBg, 'rgb(12, 34, 56)', 'Pre-declared @layer utilities must override @layer kurofoam.components')
 
   const edgeProbes = await cdp.evalExpr(`(async () => {
     const f = document.createElement('iframe');
     const link = (p) => '<link rel="stylesheet" href="' + ${JSON.stringify(baseUrl)} + p + '">';
-    f.srcdoc = '<!doctype html>' + link('/web/kuroform.css') + link('/web/shadcn.css') + link('/web/components.css')
+    f.srcdoc = '<!doctype html>' + link('/web/kurofoam.css') + link('/web/shadcn.css') + link('/web/components.css')
       + '<div id="sprobe" style="background:var(--accent);color:var(--kf-accent);border-color:var(--chart2)"></div>'
       + '<span id="sBadge" class="kf-badge kf-badge-accent">Accent</span>'
       + '<div id="sCallout" class="kf-callout kf-callout-info">Info</div>'

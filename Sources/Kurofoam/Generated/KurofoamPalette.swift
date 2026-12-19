@@ -7,91 +7,91 @@ import AppKit
 import UIKit
 #endif
 
-public typealias KuroformRGB = (red: Double, green: Double, blue: Double)
+public typealias KurofoamRGB = (red: Double, green: Double, blue: Double)
 
-public struct KuroformModeValues: Sendable {
-    public let background: KuroformRGB
-    public let panel: KuroformRGB
-    public let surface: KuroformRGB
-    public let muted: KuroformRGB
-    public let elevated: KuroformRGB
-    public let foreground: KuroformRGB
-    public let mutedForeground: KuroformRGB
-    public let border: KuroformRGB
-    public let borderStrong: KuroformRGB
-    public let input: KuroformRGB
-    public let primary: KuroformRGB
-    public let primaryHover: KuroformRGB
-    public let primaryForeground: KuroformRGB
-    public let primarySubtle: KuroformRGB
-    public let accent: KuroformRGB
-    public let accentHover: KuroformRGB
-    public let accentForeground: KuroformRGB
-    public let accentSubtle: KuroformRGB
-    public let ring: KuroformRGB
-    public let success: KuroformRGB
-    public let successForeground: KuroformRGB
-    public let successSubtle: KuroformRGB
-    public let warning: KuroformRGB
-    public let warningForeground: KuroformRGB
-    public let warningSubtle: KuroformRGB
-    public let danger: KuroformRGB
-    public let dangerHover: KuroformRGB
-    public let dangerForeground: KuroformRGB
-    public let dangerSubtle: KuroformRGB
-    public let ai: KuroformRGB
-    public let aiForeground: KuroformRGB
-    public let aiSubtle: KuroformRGB
-    public let warm: KuroformRGB
-    public let warmForeground: KuroformRGB
-    public let warmSubtle: KuroformRGB
-    public let chart1: KuroformRGB
-    public let chart2: KuroformRGB
-    public let chart3: KuroformRGB
-    public let chart4: KuroformRGB
-    public let chart5: KuroformRGB
+public struct KurofoamModeValues: Sendable {
+    public let background: KurofoamRGB
+    public let panel: KurofoamRGB
+    public let surface: KurofoamRGB
+    public let muted: KurofoamRGB
+    public let elevated: KurofoamRGB
+    public let foreground: KurofoamRGB
+    public let mutedForeground: KurofoamRGB
+    public let border: KurofoamRGB
+    public let borderStrong: KurofoamRGB
+    public let input: KurofoamRGB
+    public let primary: KurofoamRGB
+    public let primaryHover: KurofoamRGB
+    public let primaryForeground: KurofoamRGB
+    public let primarySubtle: KurofoamRGB
+    public let accent: KurofoamRGB
+    public let accentHover: KurofoamRGB
+    public let accentForeground: KurofoamRGB
+    public let accentSubtle: KurofoamRGB
+    public let ring: KurofoamRGB
+    public let success: KurofoamRGB
+    public let successForeground: KurofoamRGB
+    public let successSubtle: KurofoamRGB
+    public let warning: KurofoamRGB
+    public let warningForeground: KurofoamRGB
+    public let warningSubtle: KurofoamRGB
+    public let danger: KurofoamRGB
+    public let dangerHover: KurofoamRGB
+    public let dangerForeground: KurofoamRGB
+    public let dangerSubtle: KurofoamRGB
+    public let ai: KurofoamRGB
+    public let aiForeground: KurofoamRGB
+    public let aiSubtle: KurofoamRGB
+    public let warm: KurofoamRGB
+    public let warmForeground: KurofoamRGB
+    public let warmSubtle: KurofoamRGB
+    public let chart1: KurofoamRGB
+    public let chart2: KurofoamRGB
+    public let chart3: KurofoamRGB
+    public let chart4: KurofoamRGB
+    public let chart5: KurofoamRGB
 
     public init(
-        background: KuroformRGB,
-        panel: KuroformRGB,
-        surface: KuroformRGB,
-        muted: KuroformRGB,
-        elevated: KuroformRGB,
-        foreground: KuroformRGB,
-        mutedForeground: KuroformRGB,
-        border: KuroformRGB,
-        borderStrong: KuroformRGB,
-        input: KuroformRGB,
-        primary: KuroformRGB,
-        primaryHover: KuroformRGB,
-        primaryForeground: KuroformRGB,
-        primarySubtle: KuroformRGB,
-        accent: KuroformRGB,
-        accentHover: KuroformRGB,
-        accentForeground: KuroformRGB,
-        accentSubtle: KuroformRGB,
-        ring: KuroformRGB,
-        success: KuroformRGB,
-        successForeground: KuroformRGB,
-        successSubtle: KuroformRGB,
-        warning: KuroformRGB,
-        warningForeground: KuroformRGB,
-        warningSubtle: KuroformRGB,
-        danger: KuroformRGB,
-        dangerHover: KuroformRGB,
-        dangerForeground: KuroformRGB,
-        dangerSubtle: KuroformRGB,
-        ai: KuroformRGB,
-        aiForeground: KuroformRGB,
-        aiSubtle: KuroformRGB,
-        warm: KuroformRGB,
-        warmForeground: KuroformRGB,
-        warmSubtle: KuroformRGB,
-        chart1: KuroformRGB,
-        chart2: KuroformRGB,
-        chart3: KuroformRGB,
-        chart4: KuroformRGB,
-        chart5: KuroformRGB
+        background: KurofoamRGB,
+        panel: KurofoamRGB,
+        surface: KurofoamRGB,
+        muted: KurofoamRGB,
+        elevated: KurofoamRGB,
+        foreground: KurofoamRGB,
+        mutedForeground: KurofoamRGB,
+        border: KurofoamRGB,
+        borderStrong: KurofoamRGB,
+        input: KurofoamRGB,
+        primary: KurofoamRGB,
+        primaryHover: KurofoamRGB,
+        primaryForeground: KurofoamRGB,
+        primarySubtle: KurofoamRGB,
+        accent: KurofoamRGB,
+        accentHover: KurofoamRGB,
+        accentForeground: KurofoamRGB,
+        accentSubtle: KurofoamRGB,
+        ring: KurofoamRGB,
+        success: KurofoamRGB,
+        successForeground: KurofoamRGB,
+        successSubtle: KurofoamRGB,
+        warning: KurofoamRGB,
+        warningForeground: KurofoamRGB,
+        warningSubtle: KurofoamRGB,
+        danger: KurofoamRGB,
+        dangerHover: KurofoamRGB,
+        dangerForeground: KurofoamRGB,
+        dangerSubtle: KurofoamRGB,
+        ai: KurofoamRGB,
+        aiForeground: KurofoamRGB,
+        aiSubtle: KurofoamRGB,
+        warm: KurofoamRGB,
+        warmForeground: KurofoamRGB,
+        warmSubtle: KurofoamRGB,
+        chart1: KurofoamRGB,
+        chart2: KurofoamRGB,
+        chart3: KurofoamRGB,
+        chart4: KurofoamRGB,
+        chart5: KurofoamRGB
     ) {
         self.background = background
         self.panel = panel
@@ -136,17 +136,17 @@ public struct KuroformModeValues: Sendable {
     }
 }
 
-public struct KuroformModeSet: Sendable {
-    public let light: KuroformModeValues
-    public let dark: KuroformModeValues
-    public let lightHighContrast: KuroformModeValues
-    public let darkHighContrast: KuroformModeValues
+public struct KurofoamModeSet: Sendable {
+    public let light: KurofoamModeValues
+    public let dark: KurofoamModeValues
+    public let lightHighContrast: KurofoamModeValues
+    public let darkHighContrast: KurofoamModeValues
 
     public init(
-        light: KuroformModeValues,
-        dark: KuroformModeValues,
-        lightHighContrast: KuroformModeValues,
-        darkHighContrast: KuroformModeValues
+        light: KurofoamModeValues,
+        dark: KurofoamModeValues,
+        lightHighContrast: KurofoamModeValues,
+        darkHighContrast: KurofoamModeValues
     ) {
         self.light = light
         self.dark = dark
@@ -155,7 +155,7 @@ public struct KuroformModeSet: Sendable {
     }
 }
 
-public struct KuroformPalette: Sendable {
+public struct KurofoamPalette: Sendable {
     internal static var resourceBundle: Bundle { .module }
     public let background: Color
     public let panel: Color
@@ -197,17 +197,17 @@ public struct KuroformPalette: Sendable {
     public let chart3: Color
     public let chart4: Color
     public let chart5: Color
-    public let lightValues: KuroformModeValues
-    public let darkValues: KuroformModeValues
-    public let lightHighContrastValues: KuroformModeValues
-    public let darkHighContrastValues: KuroformModeValues
+    public let lightValues: KurofoamModeValues
+    public let darkValues: KurofoamModeValues
+    public let lightHighContrastValues: KurofoamModeValues
+    public let darkHighContrastValues: KurofoamModeValues
 
-    public init(surfacePrefix: String? = nil, modes: KuroformModeSet) {
+    public init(surfacePrefix: String? = nil, modes: KurofoamModeSet) {
         self.lightValues = modes.light
         self.darkValues = modes.dark
         self.lightHighContrastValues = modes.lightHighContrast
         self.darkHighContrastValues = modes.darkHighContrast
-        let c: (String, KeyPath<KuroformModeValues, KuroformRGB>) -> Color = {
+        let c: (String, KeyPath<KurofoamModeValues, KurofoamRGB>) -> Color = {
             Self.makeColor($0, prefix: surfacePrefix, modes: modes, keyPath: $1)
         }
         self.background = c("background", \.background)
@@ -253,11 +253,11 @@ public struct KuroformPalette: Sendable {
     }
 
     public static func resolveRGB(
-        modes: KuroformModeSet,
-        keyPath: KeyPath<KuroformModeValues, KuroformRGB>,
+        modes: KurofoamModeSet,
+        keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>,
         isDark: Bool,
         isHighContrast: Bool
-    ) -> KuroformRGB {
+    ) -> KurofoamRGB {
         switch (isDark, isHighContrast) {
         case (true, true): modes.darkHighContrast[keyPath: keyPath]
         case (false, true): modes.lightHighContrast[keyPath: keyPath]
@@ -266,7 +266,7 @@ public struct KuroformPalette: Sendable {
         }
     }
 
-    public func values(dark: Bool, highContrast: Bool) -> KuroformModeValues {
+    public func values(dark: Bool, highContrast: Bool) -> KurofoamModeValues {
         switch (dark, highContrast) {
         case (true, true): darkHighContrastValues
         case (false, true): lightHighContrastValues
@@ -276,7 +276,7 @@ public struct KuroformPalette: Sendable {
     }
 
     public func color(
-        _ keyPath: KeyPath<KuroformModeValues, KuroformRGB>,
+        _ keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>,
         colorScheme: ColorScheme,
         contrast: ColorSchemeContrast
     ) -> Color {
@@ -290,8 +290,8 @@ public struct KuroformPalette: Sendable {
     private static func makeColor(
         _ roleSlug: String,
         prefix: String?,
-        modes: KuroformModeSet,
-        keyPath: KeyPath<KuroformModeValues, KuroformRGB>
+        modes: KurofoamModeSet,
+        keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>
     ) -> Color {
         let assetName = prefix.map { "\($0)_\(roleSlug)" }
         #if canImport(AppKit) && !targetEnvironment(macCatalyst)

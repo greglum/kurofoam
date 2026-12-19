@@ -29,7 +29,7 @@ updates:
     cooldown:
       default-days: 7
   - package-ecosystem: cargo
-    directory: /crates/kuroform-tokens
+    directory: /crates/kurofoam-tokens
     schedule:
       interval: weekly
     groups:

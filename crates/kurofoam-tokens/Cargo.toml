@@ -1,0 +1,15 @@
+[package]
+name = "kurofoam-tokens"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Zero-dependency no_std design tokens for the Kurofoam design system (GPUI, Tauri, native Rust)."
+repository = "https://github.com/greglum/kurofoam"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

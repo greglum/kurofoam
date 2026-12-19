@@ -38,29 +38,29 @@ function buildPaletteCoreSwift() {
     'import UIKit',
     '#endif',
     '',
-    'public typealias KuroformRGB = (red: Double, green: Double, blue: Double)',
+    'public typealias KurofoamRGB = (red: Double, green: Double, blue: Double)',
     '',
-    'public struct KuroformModeValues: Sendable {',
-    ...ROLES.map((r) => `    public let ${r}: KuroformRGB`),
+    'public struct KurofoamModeValues: Sendable {',
+    ...ROLES.map((r) => `    public let ${r}: KurofoamRGB`),
     '',
     '    public init(',
-    ...ROLES.map((r, i) => `        ${r}: KuroformRGB${i < ROLES.length - 1 ? ',' : ''}`),
+    ...ROLES.map((r, i) => `        ${r}: KurofoamRGB${i < ROLES.length - 1 ? ',' : ''}`),
     '    ) {',
     ...ROLES.map((r) => `        self.${r} = ${r}`),
     '    }',
     '}',
     '',
-    'public struct KuroformModeSet: Sendable {',
-    '    public let light: KuroformModeValues',
-    '    public let dark: KuroformModeValues',
-    '    public let lightHighContrast: KuroformModeValues',
-    '    public let darkHighContrast: KuroformModeValues',
+    'public struct KurofoamModeSet: Sendable {',
+    '    public let light: KurofoamModeValues',
+    '    public let dark: KurofoamModeValues',
+    '    public let lightHighContrast: KurofoamModeValues',
+    '    public let darkHighContrast: KurofoamModeValues',
     '',
     '    public init(',
-    '        light: KuroformModeValues,',
-    '        dark: KuroformModeValues,',
-    '        lightHighContrast: KuroformModeValues,',
-    '        darkHighContrast: KuroformModeValues',
+    '        light: KurofoamModeValues,',
+    '        dark: KurofoamModeValues,',
+    '        lightHighContrast: KurofoamModeValues,',
+    '        darkHighContrast: KurofoamModeValues',
     '    ) {',
     '        self.light = light',
     '        self.dark = dark',
@@ -69,31 +69,31 @@ function buildPaletteCoreSwift() {
     '    }',
     '}',
     '',
-    'public struct KuroformPalette: Sendable {',
+    'public struct KurofoamPalette: Sendable {',
     '    internal static var resourceBundle: Bundle { .module }',
     ...ROLES.map((r) => `    public let ${r}: Color`),
-    '    public let lightValues: KuroformModeValues',
-    '    public let darkValues: KuroformModeValues',
-    '    public let lightHighContrastValues: KuroformModeValues',
-    '    public let darkHighContrastValues: KuroformModeValues',
+    '    public let lightValues: KurofoamModeValues',
+    '    public let darkValues: KurofoamModeValues',
+    '    public let lightHighContrastValues: KurofoamModeValues',
+    '    public let darkHighContrastValues: KurofoamModeValues',
     '',
-    '    public init(surfacePrefix: String? = nil, modes: KuroformModeSet) {',
+    '    public init(surfacePrefix: String? = nil, modes: KurofoamModeSet) {',
     '        self.lightValues = modes.light',
     '        self.darkValues = modes.dark',
     '        self.lightHighContrastValues = modes.lightHighContrast',
     '        self.darkHighContrastValues = modes.darkHighContrast',
-    '        let c: (String, KeyPath<KuroformModeValues, KuroformRGB>) -> Color = {',
+    '        let c: (String, KeyPath<KurofoamModeValues, KurofoamRGB>) -> Color = {',
     '            Self.makeColor($0, prefix: surfacePrefix, modes: modes, keyPath: $1)',
     '        }',
     ...ROLES.map((r) => `        self.${r} = c("${toSnake(r)}", \\.${r})`),
     '    }',
     '',
     '    public static func resolveRGB(',
-    '        modes: KuroformModeSet,',
-    '        keyPath: KeyPath<KuroformModeValues, KuroformRGB>,',
+    '        modes: KurofoamModeSet,',
+    '        keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>,',
     '        isDark: Bool,',
     '        isHighContrast: Bool',
-    '    ) -> KuroformRGB {',
+    '    ) -> KurofoamRGB {',
     '        switch (isDark, isHighContrast) {',
     '        case (true, true): modes.darkHighContrast[keyPath: keyPath]',
     '        case (false, true): modes.lightHighContrast[keyPath: keyPath]',
@@ -102,7 +102,7 @@ function buildPaletteCoreSwift() {
     '        }',
     '    }',
     '',
-    '    public func values(dark: Bool, highContrast: Bool) -> KuroformModeValues {',
+    '    public func values(dark: Bool, highContrast: Bool) -> KurofoamModeValues {',
     '        switch (dark, highContrast) {',
     '        case (true, true): darkHighContrastValues',
     '        case (false, true): lightHighContrastValues',
@@ -112,7 +112,7 @@ function buildPaletteCoreSwift() {
     '    }',
     '',
     '    public func color(',
-    '        _ keyPath: KeyPath<KuroformModeValues, KuroformRGB>,',
+    '        _ keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>,',
     '        colorScheme: ColorScheme,',
     '        contrast: ColorSchemeContrast',
     '    ) -> Color {',
@@ -126,8 +126,8 @@ function buildPaletteCoreSwift() {
     '    private static func makeColor(',
     '        _ roleSlug: String,',
     '        prefix: String?,',
-    '        modes: KuroformModeSet,',
-    '        keyPath: KeyPath<KuroformModeValues, KuroformRGB>',
+    '        modes: KurofoamModeSet,',
+    '        keyPath: KeyPath<KurofoamModeValues, KurofoamRGB>',
     '    ) -> Color {',
     '        let assetName = prefix.map { "\\($0)_\\(roleSlug)" }',
     '        #if canImport(AppKit) && !targetEnvironment(macCatalyst)',
@@ -183,7 +183,7 @@ function buildPaletteCoreSwift() {
 }
 
 function buildModeValuesSwift(modeMap) {
-  const lines = ['KuroformModeValues(']
+  const lines = ['KurofoamModeValues(']
   ROLES.forEach((role, idx) => {
     const comma = idx < ROLES.length - 1 ? ',' : ''
     lines.push(`            ${role}: ${hexToRgbTuple(modeMap[role]).tuple}${comma}`)
@@ -197,14 +197,14 @@ function buildPaletteDataSwift(source) {
     '// Generated by scripts/build.mjs from tokens/source.json. Do not hand-edit.',
     'import SwiftUI',
     '',
-    'public extension KuroformPalette {',
+    'public extension KurofoamPalette {',
   ]
   for (const surfaceName of SURFACES) {
     const modes = source.surfaces[surfaceName]
     const surfacePrefix = surfaceName === 'oceanic' ? 'kf' : `kf_${surfaceName}`
-    lines.push(`    static let ${surfaceName} = KuroformPalette(`)
+    lines.push(`    static let ${surfaceName} = KurofoamPalette(`)
     lines.push(`        surfacePrefix: "${surfacePrefix}",`)
-    lines.push('        modes: KuroformModeSet(')
+    lines.push('        modes: KurofoamModeSet(')
     const entries = [
       ['light', modes.light],
       ['dark', modes.dark],
@@ -240,12 +240,12 @@ function buildMetricsSwift(source) {
     '// Generated by scripts/build.mjs from tokens/source.json. Do not hand-edit.',
     'import SwiftUI',
     '',
-    'public enum KuroformSurface: String, CaseIterable, Sendable {',
+    'public enum KurofoamSurface: String, CaseIterable, Sendable {',
     '    case oceanic',
     '    case slate',
     '}',
     '',
-    'public enum KuroformDensity: String, CaseIterable, Sendable {',
+    'public enum KurofoamDensity: String, CaseIterable, Sendable {',
     '    case comfortable',
     '    case compact',
     ...[
@@ -268,7 +268,7 @@ function buildMetricsSwift(source) {
     ]),
     '}',
     '',
-    'public enum KuroformSpacing {',
+    'public enum KurofoamSpacing {',
     `    public static let zero: CGFloat = ${sp['0']}`,
     `    public static let xxs: CGFloat = ${sp['1']}`,
     `    public static let xs: CGFloat = ${sp['2']}`,
@@ -282,13 +282,13 @@ function buildMetricsSwift(source) {
     `    public static let section: CGFloat = ${sp['16']}`,
     '}',
     '',
-    'public enum KuroformBorder {',
+    'public enum KurofoamBorder {',
     `    public static let hairline: CGFloat = ${brd.hairline}`,
     `    public static let focusWidth: CGFloat = ${brd.focusWidth}`,
     `    public static let focusOffset: CGFloat = ${brd.focusOffset}`,
     '}',
     '',
-    'public enum KuroformRadius {',
+    'public enum KurofoamRadius {',
     `    public static let none: CGFloat = ${rad.none}`,
     `    public static let controlXs: CGFloat = ${rad.xs}`,
     `    public static let controlSm: CGFloat = ${rad.sm}`,
@@ -299,7 +299,7 @@ function buildMetricsSwift(source) {
     `    public static let pill: CGFloat = ${rad.pill}`,
     '}',
     '',
-    'public enum KuroformMotion {',
+    'public enum KurofoamMotion {',
     `    public static let instant: TimeInterval = ${(mot.durationInstantMs / 1000).toFixed(2)}`,
     `    public static let fast: TimeInterval = ${(mot.durationFastMs / 1000).toFixed(2)}`,
     `    public static let base: TimeInterval = ${(mot.durationBaseMs / 1000).toFixed(2)}`,
@@ -319,7 +319,7 @@ function buildMetricsSwift(source) {
 
 export function buildSwiftOutputs(source) {
   const outputs = new Map()
-  const xcRoot = join('Sources', 'Kuroform', 'Resources', 'Kuroform.xcassets')
+  const xcRoot = join('Sources', 'Kurofoam', 'Resources', 'Kurofoam.xcassets')
   outputs.set(
     join(xcRoot, 'Contents.json'),
     JSON.stringify({ info: { author: 'xcode', version: 1 } }, null, 2) + '\n',
@@ -346,8 +346,8 @@ export function buildSwiftOutputs(source) {
     }
   }
 
-  outputs.set(join('Sources', 'Kuroform', 'Generated', 'KuroformPalette.swift'), buildPaletteCoreSwift())
-  outputs.set(join('Sources', 'Kuroform', 'Generated', 'KuroformPalettesData.swift'), buildPaletteDataSwift(source))
-  outputs.set(join('Sources', 'Kuroform', 'Generated', 'KuroformMetrics.swift'), buildMetricsSwift(source))
+  outputs.set(join('Sources', 'Kurofoam', 'Generated', 'KurofoamPalette.swift'), buildPaletteCoreSwift())
+  outputs.set(join('Sources', 'Kurofoam', 'Generated', 'KurofoamPalettesData.swift'), buildPaletteDataSwift(source))
+  outputs.set(join('Sources', 'Kurofoam', 'Generated', 'KurofoamMetrics.swift'), buildMetricsSwift(source))
   return outputs
 }

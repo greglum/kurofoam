@@ -1,8 +1,8 @@
-/* Deprecated Shelfwake v0.1 CSS compatibility shim. Prefer @greglum/kuroform/css. */
-@import "../kuroform.css";
+/* Deprecated Shelfwake v0.1 CSS compatibility shim. Prefer @greglum/kurofoam/css. */
+@import "../kurofoam.css";
 
-@layer kuroform.tokens {
-  :root, [data-surface], [data-theme], [data-shelfwake-theme], [data-kuroform-theme], [data-contrast], [data-density], .dark, .design-theme-light, .design-theme-dark {
+@layer kurofoam.tokens {
+  :root, [data-surface], [data-theme], [data-shelfwake-theme], [data-kurofoam-theme], [data-contrast], [data-density], .dark, .design-theme-light, .design-theme-dark {
   --sw-background: var(--background);
   --sw-panel: var(--panel);
   --sw-surface: var(--surface);

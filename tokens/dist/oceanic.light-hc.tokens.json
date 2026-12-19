@@ -12,7 +12,7 @@
       "hex": "#faf8f2"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.979,
           "c": 0.0082,
@@ -34,7 +34,7 @@
       "hex": "#ede9de"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9341,
           "c": 0.0153,
@@ -56,7 +56,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -78,7 +78,7 @@
       "hex": "#d8e6e2"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9133,
           "c": 0.0159,
@@ -100,7 +100,7 @@
       "hex": "#eff5f3"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9651,
           "c": 0.0069,
@@ -122,7 +122,7 @@
       "hex": "#071713"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.1887,
           "c": 0.0238,
@@ -144,7 +144,7 @@
       "hex": "#274139"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3514,
           "c": 0.0351,
@@ -166,7 +166,7 @@
       "hex": "#5c756d"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.54,
           "c": 0.0318,
@@ -188,7 +188,7 @@
       "hex": "#4f675f"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.4918,
           "c": 0.0313,
@@ -210,7 +210,7 @@
       "hex": "#415952"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.4421,
           "c": 0.0313,
@@ -232,7 +232,7 @@
       "hex": "#0d4a42"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3698,
           "c": 0.0607,
@@ -254,7 +254,7 @@
       "hex": "#07342e"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.2939,
           "c": 0.048,
@@ -276,7 +276,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -298,7 +298,7 @@
       "hex": "#e7edec"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9413,
           "c": 0.0065,
@@ -320,7 +320,7 @@
       "hex": "#1a4261"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3663,
           "c": 0.0699,
@@ -342,7 +342,7 @@
       "hex": "#173a55"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3366,
           "c": 0.0625,
@@ -364,7 +364,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -386,7 +386,7 @@
       "hex": "#e8ecef"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9409,
           "c": 0.0059,
@@ -408,7 +408,7 @@
       "hex": "#0d4a42"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3698,
           "c": 0.0607,
@@ -430,7 +430,7 @@
       "hex": "#0f4d2f"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3735,
           "c": 0.0802,
@@ -452,7 +452,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -474,7 +474,7 @@
       "hex": "#e7edea"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9407,
           "c": 0.0075,
@@ -496,7 +496,7 @@
       "hex": "#663900"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3919,
           "c": 0.0891,
@@ -518,7 +518,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -540,7 +540,7 @@
       "hex": "#f0ebe6"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9426,
           "c": 0.0086,
@@ -562,7 +562,7 @@
       "hex": "#7f1b17"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3932,
           "c": 0.1356,
@@ -584,7 +584,7 @@
       "hex": "#701814"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3608,
           "c": 0.1226,
@@ -606,7 +606,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -628,7 +628,7 @@
       "hex": "#f2e8e8"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9389,
           "c": 0.0109,
@@ -650,7 +650,7 @@
       "hex": "#3f2796"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3792,
           "c": 0.1696,
@@ -672,7 +672,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -694,7 +694,7 @@
       "hex": "#ece9f5"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9398,
           "c": 0.0163,
@@ -716,7 +716,7 @@
       "hex": "#763202"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.4047,
           "c": 0.109,
@@ -738,7 +738,7 @@
       "hex": "#ffffff"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 1,
           "c": 0,
@@ -760,7 +760,7 @@
       "hex": "#f7e8dd"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.9399,
           "c": 0.022,
@@ -782,7 +782,7 @@
       "hex": "#0d4a42"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3698,
           "c": 0.0607,
@@ -804,7 +804,7 @@
       "hex": "#1a4261"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3663,
           "c": 0.0699,
@@ -826,7 +826,7 @@
       "hex": "#663900"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3919,
           "c": 0.0891,
@@ -848,7 +848,7 @@
       "hex": "#3f2796"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.3792,
           "c": 0.1696,
@@ -870,7 +870,7 @@
       "hex": "#763202"
     },
     "$extensions": {
-      "com.greglum.kuroform": {
+      "com.greglum.kurofoam": {
         "oklch": {
           "l": 0.4047,
           "c": 0.109,

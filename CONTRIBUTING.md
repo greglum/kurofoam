@@ -1,6 +1,6 @@
-# Contributing to Kuroform
+# Contributing to Kurofoam
 
-Thank you for maintaining and extending Kuroform. Keep every change faithful to a single source of truth across Web, SwiftUI, and Rust.
+Thank you for maintaining and extending Kurofoam. Keep every change faithful to a single source of truth across Web, SwiftUI, and Rust.
 
 ## Making Changes
 
@@ -15,7 +15,7 @@ Thank you for maintaining and extending Kuroform. Keep every change faithful to 
 
 ## Quality Standards
 
-- **Zero runtime dependencies:** Do not add runtime dependencies to `package.json`, `Package.swift`, or `crates/kuroform-tokens/Cargo.toml` (`devDependencies` holds only lockfile-pinned `typescript` for strict typecheck verification).
+- **Zero runtime dependencies:** Do not add runtime dependencies to `package.json`, `Package.swift`, or `crates/kurofoam-tokens/Cargo.toml` (`devDependencies` holds only lockfile-pinned `typescript` for strict typecheck verification).
 - **File size discipline:** Keep hand-authored source files under 400 lines (hard gate at 500 lines) and preserve single-owner module boundaries under `scripts/`.
 - **Tool checks:** Ensure `tsc --strict` via `verify-pack.mjs`, `swiftlint lint --strict`, and `cargo clippy --all-targets -- -D warnings` exit cleanly with zero warnings.
 - **Documentation hygiene:** Write plain English without em dashes (`\u2014`), verify every relative Markdown link resolves, and follow existing [DESIGN.md](DESIGN.md) contracts.

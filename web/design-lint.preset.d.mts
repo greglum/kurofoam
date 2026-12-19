@@ -1,4 +1,4 @@
-export interface KuroformDesignLintOptions {
+export interface KurofoamDesignLintOptions {
   button?: string
   buttons?: readonly string[]
   dialogFooter?: string
@@ -13,7 +13,7 @@ export interface KuroformDesignLintOptions {
   allowAiIcons?: readonly string[]
 }
 
-export interface KuroformDesignLintPreset {
+export interface KurofoamDesignLintPreset {
   cards?: readonly string[]
   buttons?: readonly string[]
   cardClasses: readonly string[]
@@ -28,7 +28,7 @@ export interface KuroformDesignLintPreset {
   >
 }
 
-export interface KuroformRenderedAuditOptions {
+export interface KurofoamRenderedAuditOptions {
   buttonSelector?: string
   regionSelector?: string
   primarySelector?: string
@@ -40,24 +40,24 @@ export interface KuroformRenderedAuditOptions {
   checkHeadingOrder?: boolean
 }
 
-export interface KuroformRenderedAuditPreset {
+export interface KurofoamRenderedAuditPreset {
   labels: Array<{ selector: string; max: number }>
   regions: Array<{ name: string; selector: string; primary: string; max: number }>
   maxPillsPerCard: { cardSelector: string; pillSelector: string; max: number }
   checkHeadingOrder: boolean
 }
 
-export declare function kuroformDesignLintPreset(
-  options?: KuroformDesignLintOptions,
-): KuroformDesignLintPreset
+export declare function kurofoamDesignLintPreset(
+  options?: KurofoamDesignLintOptions,
+): KurofoamDesignLintPreset
 
-export declare function kuroformRenderedAuditPreset(
-  options?: KuroformRenderedAuditOptions,
-): KuroformRenderedAuditPreset
+export declare function kurofoamRenderedAuditPreset(
+  options?: KurofoamRenderedAuditOptions,
+): KurofoamRenderedAuditPreset
 
-/** @deprecated Use KuroformDesignLintOptions. */
-export type ShelfwakeDesignLintOptions = KuroformDesignLintOptions
-/** @deprecated Use KuroformDesignLintPreset. */
-export type ShelfwakeDesignLintPreset = KuroformDesignLintPreset
-/** @deprecated Use kuroformDesignLintPreset. */
-export declare const shelfwakeDesignLintPreset: typeof kuroformDesignLintPreset
+/** @deprecated Use KurofoamDesignLintOptions. */
+export type ShelfwakeDesignLintOptions = KurofoamDesignLintOptions
+/** @deprecated Use KurofoamDesignLintPreset. */
+export type ShelfwakeDesignLintPreset = KurofoamDesignLintPreset
+/** @deprecated Use kurofoamDesignLintPreset. */
+export declare const shelfwakeDesignLintPreset: typeof kurofoamDesignLintPreset
