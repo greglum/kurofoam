@@ -1,6 +1,6 @@
 # Kuroform Text
 
-Kuroform Text is Kuroform's prose face: a subset of [Source Serif 4](https://github.com/adobe-fonts/source-serif) 4.004, taken from the Google Fonts build at commit `b1748cc` and renamed so the modified files carry their own family name. It sets paragraphs, captions, and long descriptions at 14px to 20px. Headings use Shelfwake Title, and controls use system UI.
+Kuroform Text is Kuroform's prose face: a subset of [Source Serif 4](https://github.com/adobe-fonts/source-serif) 4.004, taken from the Google Fonts build at commit `b1748cc` and renamed so the modified files carry their own family name. It sets paragraphs, captions, and long descriptions at 14px to 20px. Headings and controls use Kuroform Sans.
 
 - **Axes:** weights 400 to 700 stay variable. The optical-size axis is pinned at 16, so one metric-adjusted fallback fits every prose size.
 - **Files:** `kuroform-text-latin.woff2` (Latin-1, the Hawaiian okina `U+02BB`, the ten vowels with a kahako, and common punctuation, about 40 KB), `kuroform-text-latin-ext.woff2` (the rest of Latin Extended, loaded only when a page uses it), and `kuroform-text-italic-latin.woff2` (true italic for the same Latin range). Italic Latin Extended letters fall back to a slanted roman.

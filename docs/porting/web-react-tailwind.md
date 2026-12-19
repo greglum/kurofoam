@@ -3,7 +3,7 @@
 ## 1. Install
 
 ```sh
-pnpm add github:greglum/kuroform#v0.3.0
+pnpm add github:greglum/kuroform#v0.4.0
 ```
 
 ## 2. Plain CSS / React / Tauri Frontend

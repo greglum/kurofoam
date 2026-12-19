@@ -40,9 +40,14 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .kf-display,
-  .sw-display {
+  .kf-display {
     font-family: var(--kf-font-display);
+    font-weight: var(--kf-weight-semibold);
+    letter-spacing: var(--kf-tracking-display);
+  }
+
+  .sw-display {
+    font-family: 'Shelfwake Title', 'Shelfwake Title Fallback', 'New York', Georgia, serif;
     font-weight: var(--kf-weight-regular);
     letter-spacing: var(--kf-tracking-display);
   }
@@ -83,6 +88,7 @@
 
   .kf-btn,
   .sw-btn {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -91,6 +97,7 @@
     font-size: var(--kf-font-size-body);
     font-weight: var(--kf-weight-medium);
     line-height: 1.25;
+    min-height: var(--kf-control-height);
     padding: var(--kf-control-pad-y) var(--kf-control-pad-x);
     border-radius: var(--kf-radius-md);
     border: var(--kf-border-hairline) solid var(--input);
@@ -133,7 +140,7 @@
   .kf-btn-quiet,
   .sw-btn-quiet {
     background: transparent;
-    border-color: transparent;
+    border-color: var(--kf-subtle-control-border, transparent);
     color: var(--muted-foreground);
   }
 
@@ -173,13 +180,23 @@
 
   .kf-field,
   .sw-field {
+    box-sizing: border-box;
     font-family: var(--kf-font-ui);
     font-size: var(--kf-font-size-body);
     color: var(--foreground);
     background: var(--surface);
     border: var(--kf-border-hairline) solid var(--input);
     border-radius: var(--kf-radius-md);
+    min-height: var(--kf-control-height);
     padding: var(--kf-control-pad-y) var(--kf-control-pad-x);
+  }
+
+  .kf-field:disabled,
+  .kf-field[aria-disabled="true"],
+  .sw-field:disabled,
+  .sw-field[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   .kf-field::placeholder,
@@ -272,11 +289,13 @@
   .kf-table th,
   .kf-table td {
     text-align: start;
-    padding: var(--kf-row-pad-y) var(--kf-space-3);
+    padding: var(--kf-table-cell-pad-y) var(--kf-space-3);
     border-bottom: var(--kf-border-hairline) solid var(--border);
   }
 
   .kf-table th {
+    height: var(--kf-table-head-height);
+    padding-block: 0;
     color: var(--muted-foreground);
     font-size: var(--kf-text-xs);
     font-weight: var(--kf-weight-semibold);

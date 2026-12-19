@@ -4,9 +4,9 @@
     "package": "@greglum/kuroform",
     "swiftModule": "Kuroform",
     "rustCrate": "kuroform-tokens",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "prefix": "kf",
-    "displayFont": "Shelfwake Title"
+    "displayFont": "Kuroform Sans"
   },
   "roles": [
     "background",
@@ -128,9 +128,9 @@
       "package": "@greglum/kuroform",
       "swiftModule": "Kuroform",
       "rustCrate": "kuroform-tokens",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "prefix": "kf",
-      "displayFont": "Shelfwake Title"
+      "displayFont": "Kuroform Sans"
     },
     "space": {
       "0": 0,
@@ -183,8 +183,8 @@
       }
     },
     "typography": {
-      "display": "'Shelfwake Title', 'Shelfwake Title Fallback', 'New York', Georgia, serif",
-      "ui": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif",
+      "display": "'Kuroform Sans', 'KS Fallback', 'KS Arial', -apple-system, sans-serif",
+      "ui": "'Kuroform Sans', 'KS Fallback', 'KS Arial', -apple-system, 'SF Pro Text', system-ui, sans-serif",
       "prose": "'Kuroform Text', 'Kuroform Text Fallback', 'Kuroform Text Fallback Times', Georgia, 'Times New Roman', serif",
       "mono": "ui-monospace, 'SF Mono', Menlo, monospace",
       "weights": {
@@ -232,7 +232,7 @@
         "display": {
           "sizePx": 44,
           "lineHeight": 1.05,
-          "letterSpacingEm": -0.02
+          "letterSpacingEm": -0.025
         }
       }
     },

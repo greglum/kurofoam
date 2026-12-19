@@ -164,20 +164,21 @@
     "display": {
       "$type": "fontFamily",
       "$value": [
-        "Shelfwake Title",
-        "Shelfwake Title Fallback",
-        "New York",
-        "Georgia",
-        "serif"
+        "Kuroform Sans",
+        "KS Fallback",
+        "KS Arial",
+        "-apple-system",
+        "sans-serif"
       ]
     },
     "ui": {
       "$type": "fontFamily",
       "$value": [
+        "Kuroform Sans",
+        "KS Fallback",
+        "KS Arial",
         "-apple-system",
-        "BlinkMacSystemFont",
         "SF Pro Text",
-        "SF Pro Display",
         "system-ui",
         "sans-serif"
       ]
@@ -342,10 +343,10 @@
           "value": 44,
           "unit": "px"
         },
-        "fontWeight": "{fontWeight.regular}",
+        "fontWeight": "{fontWeight.semibold}",
         "lineHeight": 1.05,
         "letterSpacing": {
-          "value": -0.88,
+          "value": -1.1,
           "unit": "px"
         }
       }

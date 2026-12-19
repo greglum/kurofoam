@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-stdlib OpenType TTF & WOFF2 verifier and character-map generator for Shelfwake Title."""
+"""Pure-stdlib OpenType TTF & WOFF2 verifier and character-map generator for Kuroform fonts."""
 
 import argparse
 import hashlib
@@ -17,6 +17,7 @@ OUTLINES_PATH = FONT_DIR / "shelfwake-outlines.json"
 CHARMAP_PATH = FONT_DIR / "character-map.json"
 SOURCE_ZIP_PATH = FONT_DIR / "shelfwake-source.zip"
 PROSE_DIR = FONT_DIR / "kuroform-text"
+SANS_DIR = FONT_DIR / "kuroform-sans"
 
 REQUIRED_CODEPOINTS = [
     *range(0x0041, 0x005B),           # A-Z
@@ -119,6 +120,24 @@ def verify_source_archive() -> None:
                 raise ValueError(f"{SOURCE_ZIP_PATH.name}:{name} drifted from font/{name}")
 
 
+def verify_sans_face() -> str:
+    """Check Kuroform Sans WOFF2 file against the manifest its build script wrote."""
+    manifest = json.loads((SANS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("family") != "Kuroform Sans":
+        raise ValueError(f"Unexpected sans family: {manifest.get('family')!r}")
+    if "SIL OPEN FONT LICENSE Version 1.1" not in (SANS_DIR / "OFL.txt").read_text(encoding="utf-8"):
+        raise ValueError("font/kuroform-sans/OFL.txt missing SIL OFL 1.1 text")
+    expected = {"kuroform-sans-latin.woff2"}
+    if {entry["file"] for entry in manifest["files"]} != expected:
+        raise ValueError(f"Sans manifest lists {[e['file'] for e in manifest['files']]}")
+    for entry in manifest["files"]:
+        data = (SANS_DIR / entry["file"]).read_bytes()
+        verify_woff2_header(data, entry["file"])
+        if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["sizeBytes"]:
+            raise ValueError(f"{entry['file']} drifted from font/kuroform-sans/manifest.json")
+    return f"{manifest['family']} ({manifest['source']}, {len(expected)} WOFF2 file verified)"
+
+
 def verify_prose_face() -> str:
     """Check Kuroform Text WOFF2 files against the manifest its build script wrote."""
     manifest = json.loads((PROSE_DIR / "manifest.json").read_text(encoding="utf-8"))
@@ -209,6 +228,7 @@ def main() -> int:
         print("DRIFT: font/character-map.json differs from inspected binary font tables", file=sys.stderr)
         return 1
 
+    print(f"PASS: {verify_sans_face()}")
     print(f"PASS: {verify_prose_face()}")
     print(
         f"PASS: Shelfwake Title ({report['version']}, {report['codepointCount']} codepoints, "

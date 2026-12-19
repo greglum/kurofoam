@@ -1,8 +1,42 @@
+/* Kuroform Sans: the UI and default display face, a subset of Instrument Sans (SIL OFL 1.1)
+   pinned at wdth 100, weights 400 to 700. Keeps narrow punctuation under tnum and an unslashed
+   zero. For prose containing the Hawaiian okina (U+02BB), use Kuroform Text. */
+@font-face {
+  font-family: 'Kuroform Sans';
+  src: url('../font/kuroform-sans/kuroform-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B7, U+00C0-00FF, U+0100-0101, U+0112-0113, U+012A-012B,
+    U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
+}
+
+/* Metric-adjusted local fallbacks measured in Chromium against Kuroform Sans at 14px weight 400
+   (2026-12-19): Helvetica Neue needs 99.88% and Arial (or Liberation Sans) 100.76%. Ascent and
+   descent are Kuroform Sans's (0.970 and 0.250 em) divided by each size-adjust. */
+@font-face {
+  font-family: 'KS Fallback';
+  src: local('Helvetica Neue');
+  size-adjust: 99.88%;
+  ascent-override: 97.12%;
+  descent-override: 25.03%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'KS Arial';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 100.76%;
+  ascent-override: 96.27%;
+  descent-override: 24.81%;
+  line-gap-override: 0%;
+}
+
+/* Deprecated compatibility face retained for v0.1 to v0.3 consumers using .sw-display. */
 @font-face {
   font-family: 'Shelfwake Title';
-  src:
-    url('../font/shelfwake-title.woff2') format('woff2'),
-    url('../font/shelfwake-title.ttf') format('truetype');
+  src: url('../font/shelfwake-title.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

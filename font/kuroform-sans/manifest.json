@@ -1,0 +1,40 @@
+{
+  "family": "Kuroform Sans",
+  "source": "Instrument Sans (Google Fonts build)",
+  "sourceCommit": "830874326c27dfb33a81dc98b5476bd05a961fe6",
+  "sourceSha256": {
+    "roman": "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1",
+    "ofl": "9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966"
+  },
+  "license": "SIL Open Font License 1.1",
+  "width": 100,
+  "weights": [
+    400,
+    700
+  ],
+  "layoutFeatures": [
+    "kern",
+    "liga",
+    "calt",
+    "ccmp",
+    "locl",
+    "tnum",
+    "lnum"
+  ],
+  "files": [
+    {
+      "file": "kuroform-sans-latin.woff2",
+      "style": "roman",
+      "unicodeRange": "U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B7, U+00C0-00FF, U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD",
+      "codepointCount": 191,
+      "sizeBytes": 26288,
+      "sha256": "33bb30dc8a3d82cb6c2dcda153a16ba37929839d984f7aefe64f1a7556524574",
+      "unitsPerEm": 1000,
+      "ascender": 970,
+      "descender": -250,
+      "lineGap": 0,
+      "xHeight": 510,
+      "capHeight": 720
+    }
+  ]
+}

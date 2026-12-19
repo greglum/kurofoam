@@ -29,9 +29,25 @@ async function verifyStructureAndFont(cdp) {
     const probe = document.getElementById('btn-layer-probe');
     const skip = document.querySelector('.kf-skip-link');
     return {
-      fontLoaded: [...document.fonts].some(f => f.family.includes('Shelfwake Title') && f.status === 'loaded'),
+      sansLoaded: [...document.fonts].some(f => f.family.includes('Kuroform Sans') && f.status === 'loaded'),
       proseLoaded: [...document.fonts].some(f => f.family.includes('Kuroform Text') && f.status === 'loaded'),
       okinaWidth: (() => { const el = document.getElementById('prose-okina'); return el ? el.getBoundingClientRect().width : 0; })(),
+      tnumPunctDelta: (() => {
+        const probe = document.createElement('span');
+        probe.style.cssText = "position:absolute;visibility:hidden;font-family:'Kuroform Sans';font-size:14px;white-space:nowrap;";
+        document.body.append(probe);
+        const measure = (tnum, ch) => {
+          probe.style.fontVariantNumeric = tnum ? 'tabular-nums' : 'normal';
+          probe.textContent = 'a' + ch + 'b';
+          const r = document.createRange();
+          r.setStart(probe.firstChild, 1);
+          r.setEnd(probe.firstChild, 2);
+          return r.getBoundingClientRect().width;
+        };
+        const maxDelta = Math.max(...[',', '.', ':'].map(ch => Math.abs(measure(true, ch) - measure(false, ch))));
+        probe.remove();
+        return maxDelta;
+      })(),
       headings,
       hasLandmarks: Boolean(
         document.querySelector('main')
@@ -42,9 +58,10 @@ async function verifyStructureAndFont(cdp) {
       layerOverrideBg: getComputedStyle(probe).backgroundColor,
     };
   })()`)
-  assert.ok(s.fontLoaded, 'Shelfwake Title webfont must load')
+  assert.ok(s.sansLoaded, 'Kuroform Sans webfont must load')
   assert.ok(s.proseLoaded, 'Kuroform Text prose webfont must load')
   assert.ok(s.okinaWidth > 2, `Kuroform Text okina must advance (got ${s.okinaWidth}px)`)
+  assert.ok(s.tnumPunctDelta <= 0.5, `Kuroform Sans tnum punctuation must match proportional width (delta ${s.tnumPunctDelta}px)`)
   assert.ok(s.hasLandmarks && s.hasSkipLink)
   for (let i = 1; i < s.headings.length; i++) {
     assert.ok(s.headings[i] <= s.headings[i - 1] + 1, `Skipped heading level in ${JSON.stringify(s.headings)}`)

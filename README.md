@@ -10,13 +10,13 @@
 **One validated design source compiled to Web CSS, Tailwind v4, shadcn/ui, SwiftUI, and `#![no_std]` Rust.**
 
 [![CI](https://github.com/greglum/kuroform/actions/workflows/ci.yml/badge.svg)](https://github.com/greglum/kuroform/actions/workflows/ci.yml)
-![Version v0.3.0](https://img.shields.io/badge/release-v0.3.0-176359?style=flat)
+![Version v0.4.0](https://img.shields.io/badge/release-v0.4.0-176359?style=flat)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime_deps-0-1c5a90?style=flat)
 ![Core CSS 11.0 KiB](https://img.shields.io/badge/core_CSS-11.0_KiB_(3.0_gzip)-112923?style=flat)
 ![WCAG 2.2 AA & AAA](https://img.shields.io/badge/WCAG_2.2-AA_%26_AAA-1c6642?style=flat)
 ![License MIT + OFL 1.1](https://img.shields.io/badge/license-MIT_%2F_OFL_1.1-435e55?style=flat)
 
-[Quick Start](#quick-start) · [Surfaces](#two-surfaces-four-appearances) · [Palette & Type](#typography-and-semantic-palette) · [Architecture](#single-source-architecture) · [Exports](#package-exports) · [Upgrade](#upgrading-from-v020) · [Migration](#migrating-from-shelfwake-v01) · [Docs](#documentation)
+[Quick Start](#quick-start) · [Surfaces](#two-surfaces-four-appearances) · [Palette & Type](#typography-and-semantic-palette) · [Architecture](#single-source-architecture) · [Exports](#package-exports) · [Upgrade](#upgrading-from-v030) · [Migration](#migrating-from-shelfwake-v01) · [Docs](#documentation)
 
 </div>
 
@@ -64,7 +64,7 @@ Kuroform pairs two distinct surface personalities across identical semantic toke
 
 ## Typography and Semantic Palette
 
-Kuroform bundles **Shelfwake Title v0.300** ([font/README.md](font/README.md), SIL OFL 1.1) for editorial headings at `32px+`, paired with metric-adjusted `'Shelfwake Title Fallback'`; **Kuroform Text** ([font/kuroform-text/README.md](font/kuroform-text/README.md), a Source Serif 4 subset under SIL OFL 1.1) for prose, paired with metric-adjusted Georgia and Times fallbacks; `SF Pro` / system UI for controls; and tabular monospaced figures (`.kf-num` / `.kuroformMonospacedDigits()`). The type and palette image below predates v0.3.0 and does not show Kuroform Text or `warm`; see [specimen/prose-faces.html](specimen/prose-faces.html) for the current prose face.
+Kuroform bundles **Kuroform Sans** ([font/kuroform-sans/README.md](font/kuroform-sans/README.md), an Instrument Sans subset under SIL OFL 1.1, `wdth 100`, weights 400 to 700) for UI controls, labels, tables, and default display headings; **Kuroform Text** ([font/kuroform-text/README.md](font/kuroform-text/README.md), a Source Serif 4 subset under SIL OFL 1.1) for prose and Hawaiian copy; and `SF Mono` / `Menlo` for code. Deprecated **Shelfwake Title** ([font/README.md](font/README.md)) remains available via `.sw-display` and `font/shelfwake-title.woff2`. The type and palette image below predates v0.3.0; see [specimen/index.html](specimen/index.html) and [specimen/prose-faces.html](specimen/prose-faces.html) for the current faces.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/greglum/kuroform/releases/download/v0.3.0/kuroform-type-palette-dark.png" />
@@ -93,10 +93,10 @@ flowchart LR
 ```
 
 - **Single token source (`tokens/`):** [tokens/source.json](tokens/source.json) and [tokens/schema.json](tokens/schema.json) emit [core.tokens.json](tokens/dist/core.tokens.json), eight surface/appearance files, [kuroform.resolver.json](tokens/dist/kuroform.resolver.json), and [manifest.json](tokens/dist/manifest.json).
-- **Web Core (`web/`):** Layered CSS ([web/kuroform.css](web/kuroform.css) at `11,226` bytes uncompressed / `3,042` bytes with `gzip -9`), Tailwind v4 `@theme inline` ([web/tailwind.css](web/tailwind.css)), shadcn/ui variable bridge ([web/shadcn.css](web/shadcn.css)), opt-in primitives ([web/components.css](web/components.css)), SCSS ([web/tokens.scss](web/tokens.scss)), typed runtime ([web/index.mjs](web/index.mjs) + [web/index.d.mts](web/index.d.mts)), `@greglum/design-lint` presets ([web/design-lint.preset.mjs](web/design-lint.preset.mjs)), and Shelfwake v0.1 CSS compat ([web/compat/shelfwake.css](web/compat/shelfwake.css)).
+- **Web Core (`web/`):** Layered CSS ([web/kuroform.css](web/kuroform.css) at `11,229` bytes uncompressed / `3,006` bytes with `gzip -9`), Tailwind v4 `@theme inline` ([web/tailwind.css](web/tailwind.css)), shadcn/ui variable bridge ([web/shadcn.css](web/shadcn.css)), opt-in primitives ([web/components.css](web/components.css)), SCSS ([web/tokens.scss](web/tokens.scss)), typed runtime ([web/index.mjs](web/index.mjs) + [web/index.d.mts](web/index.d.mts)), `@greglum/design-lint` presets ([web/design-lint.preset.mjs](web/design-lint.preset.mjs)), and Shelfwake v0.1 CSS compat ([web/compat/shelfwake.css](web/compat/shelfwake.css)).
 - **SwiftUI (`Sources/Kuroform/` & `Sources/Shelfwake/`):** 80 Xcode Asset Catalog colorsets (`Kuroform.xcassets`), dynamic palettes (`KuroformPalette`), scales and density metrics (`KuroformMetrics`), SwiftUI modifiers (`.kuroformCard()`, `KuroformButtonStyle`, `KuroformBadge`), and the deprecated `Shelfwake` compatibility target.
 - **Rust (`crates/kuroform-tokens/`):** `#![no_std]` and `#![forbid(unsafe_code)]` crate (Rust 2024 edition, MSRV `1.85`) offering `O(1)` `const fn palette(Surface, Appearance)` lookups (`hex: u32` ready for `gpui::rgb(...)`, `rgb: [u8; 3]`, `srgb: [f32; 3]`, and `hex_str`).
-- **Typefaces (`font/`):** `Shelfwake Title` v0.300 (SIL OFL 1.1) shipping WOFF2, TTF, editable outlines, reproducible Python build script, and OpenType table check (`scripts/verify-font.py`), plus the `Kuroform Text` prose face (`font/kuroform-text/`, Source Serif 4 subset, SIL OFL 1.1) with a pinned, deterministic build script and a SHA-256 manifest.
+- **Typefaces (`font/`):** `Kuroform Sans` (`font/kuroform-sans/`, Instrument Sans subset, SIL OFL 1.1) for UI and default display headings, `Kuroform Text` (`font/kuroform-text/`, Source Serif 4 subset, SIL OFL 1.1) for prose, and deprecated `Shelfwake Title` v0.300 (`font/`, SIL OFL 1.1) for `.sw-display` compatibility. All three ship pinned, deterministic build scripts and checks in `scripts/verify-font.py`.
 
 ---
 
@@ -107,7 +107,7 @@ flowchart LR
 Install directly from the release tag (`Node >= 22.13.0`, zero runtime dependencies):
 
 ```sh
-pnpm add github:greglum/kuroform#v0.3.0
+pnpm add github:greglum/kuroform#v0.4.0
 ```
 
 Import the token layer, optional component primitives, and runtime helper ([docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md)):
@@ -115,7 +115,7 @@ Import the token layer, optional component primitives, and runtime helper ([docs
 ```ts
 import '@greglum/kuroform/css'
 import '@greglum/kuroform/components.css' // optional layered primitives
-import '@greglum/kuroform/font.css'       // optional Shelfwake Title and Kuroform Text faces
+import '@greglum/kuroform/font.css'       // optional Kuroform Sans, Kuroform Text, and Shelfwake Title faces
 import { applyKuroformTheme } from '@greglum/kuroform'
 
 applyKuroformTheme(document.documentElement, {
@@ -165,7 +165,7 @@ Add the Swift package in `Package.swift` ([docs/porting/swiftui.md](docs/porting
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/greglum/kuroform.git", from: "0.3.0")
+    .package(url: "https://github.com/greglum/kuroform.git", from: "0.4.0")
 ]
 ```
 
@@ -198,7 +198,7 @@ Add `kuroform-tokens` to `Cargo.toml` ([docs/porting/rust-gpui-tauri.md](docs/po
 
 ```toml
 [dependencies]
-kuroform-tokens = { git = "https://github.com/greglum/kuroform.git", tag = "v0.3.0" }
+kuroform-tokens = { git = "https://github.com/greglum/kuroform.git", tag = "v0.4.0" }
 ```
 
 ```rust
@@ -248,7 +248,7 @@ Every surface and appearance mode is validated on every build (`tokens/dist/mani
 | `@greglum/kuroform/tailwind.css` | `web/tailwind.css` | Tailwind CSS v4 `@theme inline` bridge |
 | `@greglum/kuroform/shadcn.css` | `web/shadcn.css` | shadcn/ui CSS variable bridge preserving `--kf-accent` / `--chart2` |
 | `@greglum/kuroform/components.css` | `web/components.css` | Opt-in cards, buttons, badges, fields, callouts, tables, modal dialogs |
-| `@greglum/kuroform/font.css` | `web/font.css` | `@font-face` declarations for `Shelfwake Title`, `Kuroform Text`, and their metric-adjusted fallbacks |
+| `@greglum/kuroform/font.css` | `web/font.css` | `@font-face` declarations for `Kuroform Sans`, `Kuroform Text`, deprecated `Shelfwake Title`, and their fallbacks |
 | `@greglum/kuroform/tokens.scss` | `web/tokens.scss` | SCSS scale variables and `$kf-palettes` map |
 | `@greglum/kuroform/compat/shelfwake.css` | `web/compat/shelfwake.css` | Deprecated v0.1 `--sw-*` and `[data-contrast]` CSS bridge |
 | `@greglum/kuroform/shelfwake.css` | `web/compat/shelfwake.css` | Short alias for the Shelfwake v0.1 compat stylesheet |
@@ -263,9 +263,9 @@ Every surface and appearance mode is validated on every build (`tokens/dist/mani
 
 ---
 
-## Upgrading from v0.2.0
+## Upgrading from v0.3.0
 
-v0.3.0 adds the `warm` role family, replaces Inter with Kuroform Text in `--kf-font-prose`, and points `chart5` at `warm`. Import `@greglum/kuroform/font.css` to load the prose face. Rust `Palette`, Swift `KuroformModeValues` and `KuroformBadgeTone`, and the TypeScript palette and density types gained fields, so hand-built values and exhaustive switches need updates. The full list is in [CHANGELOG.md](CHANGELOG.md#migrating-from-v020).
+v0.4.0 bundles **Kuroform Sans** (an Instrument Sans subset) as the default for `--kf-font-ui` and `--kf-font-display` (`.kf-display` now uses weight `600` with `-0.025em` tracking) and moves `Shelfwake Title` to `.sw-display` for backward compatibility. Import `@greglum/kuroform/font.css` to load Kuroform Sans and Kuroform Text. See [CHANGELOG.md](CHANGELOG.md#migrating-from-v030) for v0.3.0 and v0.2.0 migration notes.
 
 ---
 
@@ -300,19 +300,21 @@ Checks enforced on every change: file line limits (`<= 400` target, `<= 500` cap
 | [AGENTS.md](AGENTS.md) | Coding agent guardrails, directory ownership, and mandatory checks |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local development workflow, quality bar, and release media policy |
 | [SECURITY.md](SECURITY.md) | Trust boundaries, init-script sanitization, and vulnerability reporting |
-| [CHANGELOG.md](CHANGELOG.md) | Release history from Shelfwake v0.1.0 through Kuroform v0.3.0, with v0.2.0 migration notes |
+| [CHANGELOG.md](CHANGELOG.md) | Release history from Shelfwake v0.1.0 through Kuroform v0.4.0, with migration notes |
 | [font/README.md](font/README.md) | `Shelfwake Title` specimen notes, glyph coverage, and reproducible build instructions |
 | [docs/porting/web-react-tailwind.md](docs/porting/web-react-tailwind.md) | Web, React, Tailwind v4, shadcn/ui, SSR bootstrap, and design-lint setup |
 | [docs/porting/swiftui.md](docs/porting/swiftui.md) | SwiftPM, XcodeGen, Dynamic Type, Liquid Glass rules, and `Shelfwake` migration |
 | [docs/porting/rust-gpui-tauri.md](docs/porting/rust-gpui-tauri.md) | `#![no_std]` Cargo setup, `gpui::rgb`, scales, and Tauri WebView parity |
 | [docs/porting/dtcg-and-future-stacks.md](docs/porting/dtcg-and-future-stacks.md) | W3C DTCG 2025.10 Resolver, SCSS `$kf-*` tokens, and custom emitters |
+| [font/kuroform-sans/README.md](font/kuroform-sans/README.md) | `Kuroform Sans` UI and display face: source, `tnum` rules, fallbacks, and rebuild steps |
 | [font/kuroform-text/README.md](font/kuroform-text/README.md) | `Kuroform Text` prose face: source, subset, fallbacks, and rebuild steps |
-| ADRs: [0001](docs/adr/0001-kuroform-identity-and-shelfwake-compatibility.md) · [0002](docs/adr/0002-layered-css-and-light-dark-cascade.md) · [0003](docs/adr/0003-zero-dependency-multi-stack-codegen.md) · [0004](docs/adr/0004-warm-role-and-prose-face.md) | Brand identity, CSS `@layer` + `light-dark()` cascade, zero-runtime-dependency codegen, and the warm role and prose face decisions |
+| ADRs: [0001](docs/adr/0001-kuroform-identity-and-shelfwake-compatibility.md) · [0002](docs/adr/0002-layered-css-and-light-dark-cascade.md) · [0003](docs/adr/0003-zero-dependency-multi-stack-codegen.md) · [0004](docs/adr/0004-warm-role-and-prose-face.md) · [0005](docs/adr/0005-kuroform-sans-and-display-typography.md) | Brand identity, CSS `@layer` + `light-dark()` cascade, zero-runtime-dependency codegen, warm role and prose face, and Kuroform Sans display typography |
 
 ---
 
 ## License
 
 - **Code, tokens, stylesheets, and documentation:** [MIT](LICENSE) (Copyright 2026 Greg Lum)
-- **`Shelfwake Title` typeface (`font/`):** [SIL Open Font License 1.1](font/OFL.txt)
+- **`Kuroform Sans` typeface (`font/kuroform-sans/`, from Instrument Sans):** [SIL Open Font License 1.1](font/kuroform-sans/OFL.txt)
 - **`Kuroform Text` typeface (`font/kuroform-text/`, from Source Serif 4):** [SIL Open Font License 1.1](font/kuroform-text/OFL.txt)
+- **`Shelfwake Title` typeface (`font/`, deprecated):** [SIL Open Font License 1.1](font/OFL.txt)

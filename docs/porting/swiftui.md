@@ -6,7 +6,7 @@ In `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/greglum/kuroform.git", from: "0.3.0")
+    .package(url: "https://github.com/greglum/kuroform.git", from: "0.4.0")
 ]
 ```
 
@@ -16,7 +16,7 @@ Or in XcodeGen `project.yml`:
 packages:
   Kuroform:
     url: https://github.com/greglum/kuroform.git
-    from: 0.3.0
+    from: 0.4.0
 ```
 
 Link product `Kuroform` (or keep `Shelfwake` temporarily during incremental v0.1 migration; it preserves `ShelfwakeRadius` `.xs`/`.sm`/`.md`/`.lg` and the four-tuple `resolveRGB` overload).

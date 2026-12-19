@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
+### Added
+- Added **Kuroform Sans** (`font/kuroform-sans/kuroform-sans-latin.woff2`, SIL OFL 1.1): a deterministic subset of Instrument Sans (Google Fonts commit `8308743`, pinned SHA-256) at `wdth 100` with variable weights `400` to `700`, verified Hawaiian kahako coverage, narrow `tnum` punctuation (`,`, `.`, `:`), and plain unslashed `zero.tf`. Includes Chromium-measured `'KS Fallback'` (`Helvetica Neue`, `99.88%`) and `'KS Arial'` (`100.76%`).
+- Added [ADR 0005](docs/adr/0005-kuroform-sans-and-display-typography.md) recording the move to Instrument Sans and rejected candidates (Schibsted Grotesk, Mona Sans, and AI-default sans faces).
+- `scripts/verify-font.py` now checks `font/kuroform-sans/` against its manifest and OFL 1.1 text, and `scripts/verify-browser.mjs` asserts `Kuroform Sans` loads and tabular punctuation stays within `0.5px` of proportional width.
+
+### Changed
+- `meta.displayFont`, `--kf-font-display`, and `--kf-font-ui` now default to `Kuroform Sans`. `.kf-display` uses `--kf-weight-semibold` (`600`) with `-0.025em` tracking.
+- **Shelfwake Title** is now a deprecated compatibility face (`web/font.css` via WOFF2, `.sw-display` explicitly bound to `'Shelfwake Title'`). Desktop-only `font/shelfwake-title.ttf` remains tracked in git and is omitted from the npm tarball to stay within the 200 KB package budget.
+
+### Fixed
+- Wired `.kf-btn-quiet` border to `--kf-subtle-control-border`, `.kf-btn` / `.kf-field` `min-height` to `--kf-control-height`, `.kf-field:disabled` / `[aria-disabled="true"]` opacity and cursor, and `.kf-table` header height and cell vertical padding to `--kf-table-head-height` and `--kf-table-cell-pad-y`.
+
+### Migrating from v0.3.0
+- **Web:** Import `@greglum/kuroform/font.css` so `--kf-font-display` and `--kf-font-ui` load `Kuroform Sans`. Keep prose containing the Hawaiian okina (`U+02BB`) on `var(--kf-font-prose)` / `.kf-prose` (`Kuroform Text`).
+- **Legacy headings:** Elements that must keep `Shelfwake Title` should switch from `.kf-display` to `.sw-display` (the `--sw-font-display` CSS variable aliases `--kf-font-display`, now `Kuroform Sans`).
+
 ## [0.3.0] - 2026-12-13
 
 ### Added

@@ -79,7 +79,7 @@ function buildCoreTokens(source) {
   for (const [k, v] of Object.entries(source.typography.weights)) {
     fontWeight[k] = { $type: 'fontWeight', $value: v }
   }
-  const regularScale = new Set(['xs', 'sm', 'base', 'display'])
+  const regularScale = new Set(['xs', 'sm', 'base'])
   const typeScale = {}
   for (const [k, entry] of Object.entries(source.typography.scale)) {
     const lsPx = Number(((entry.letterSpacingEm ?? 0) * entry.sizePx).toFixed(3))

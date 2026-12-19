@@ -86,7 +86,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 
 ## Typography, Spacing, and Density
 
-- **Web stacks:** [Shelfwake Title](font/README.md) (SIL OFL 1.1, WOFF2 + TTF) for editorial display headings at 32px+ (paired with metric-adjusted `'Shelfwake Title Fallback'`), system UI (`-apple-system`, `SF Pro Text`) for controls and navigation, [Kuroform Text](font/kuroform-text/README.md) (a Source Serif 4 subset, SIL OFL 1.1, WOFF2) for prose at 14px to 20px with metric-adjusted `'Kuroform Text Fallback'` (Georgia) and `'Kuroform Text Fallback Times'`, and `SF Mono` / `Menlo` for code and tabular numbers. Prose means paragraphs, captions, and long-form descriptions; labels, buttons, and tables stay in system UI. Apply it with `font-family: var(--kf-font-prose)` or `.kf-prose`.
+- **Web stacks:** [Kuroform Sans](font/kuroform-sans/README.md) (an Instrument Sans subset by Rodrigo Fuenzalida and Jordan Egstad, SIL OFL 1.1, WOFF2, `wdth 100`, weights 400 to 700) for UI controls, labels, tables, and default display headings (paired with Chromium-measured `'KS Fallback'` and `'KS Arial'`), [Kuroform Text](font/kuroform-text/README.md) (a Source Serif 4 subset, SIL OFL 1.1, WOFF2) for prose at 14px to 20px and Hawaiian copy (`U+02BB` okina and kahako vowels), and `SF Mono` / `Menlo` for code. Deprecated [Shelfwake Title](font/README.md) stays available for legacy `.sw-display` compatibility. Apply prose with `font-family: var(--kf-font-prose)` or `.kf-prose`.
 - **Apple native stacks:** `SF Pro` text styles (Kuroform Text is web only; SwiftUI keeps system text styles) (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kuroformDisplayText()`, and `.kuroformMonospacedDigits()`.
 - **Spacing & Radii:** 4pt base grid (`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64`). Type scale ranges from `xs` (`12px`) through `display` (`44px`).
 - **Density (`data-density` / `KuroformDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding, `36px` control height, `40px` table header height, `12px` table cell vertical padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding, `32px` control height, `32px` table header height, `8px` table cell vertical padding). Keep coarse-pointer touch targets `>= 44px` on mobile viewports in both densities.
@@ -101,5 +101,5 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 ## Voice and Copy
 
 - Plain, clear English with short sentences and sentence case on labels and buttons.
-- Never use em dashes in UI copy or documentation (`Shelfwake Title` keeps `U+2014` in its glyph map for editorial typography only).
+- Never use em dashes in UI copy or documentation (`Shelfwake Title`, `Kuroform Sans`, and `Kuroform Text` keep `U+2014` in their glyph maps for editorial typography only).
 - State exact problems and next actions on errors; keep loading, empty, stale, and zero states visually distinct.
