@@ -96,13 +96,16 @@
         "weights": {
           "type": "object",
           "required": ["regular", "medium", "semibold", "bold"],
+          "propertyNames": { "enum": ["regular", "medium", "semibold", "bold"] },
           "additionalProperties": { "type": "integer", "minimum": 100, "maximum": 900 }
         },
         "scale": {
           "type": "object",
           "required": ["xs", "sm", "base", "md", "lg", "xl", "2xl", "display"],
+          "propertyNames": { "enum": ["xs", "sm", "base", "md", "lg", "xl", "2xl", "display"] },
           "additionalProperties": {
             "type": "object",
+            "additionalProperties": false,
             "required": ["sizePx", "lineHeight"],
             "properties": {
               "sizePx": { "type": "number", "exclusiveMinimum": 0 },

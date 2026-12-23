@@ -23,18 +23,18 @@ export function kurofoamDesignLintPreset({
   if (allowAiIcons !== undefined) config.allowAiIcons = allowAiIcons
   if (buttons !== undefined) config.buttons = buttons
 
-  const regionActions = button ? [button] : buttons
   if (button) {
     config.labels = { [button]: { max: maxLabelChars } }
     config.actions = {
       [button]: { variantProp, primaryVariant, defaultVariant: primaryVariant },
     }
   }
-  if (dialogFooter && regionActions?.length) {
+  // A region needs an action contract, and only `button` creates one.
+  if (button && dialogFooter) {
     config.regions = {
       [dialogFooter]: {
         slot: 'children',
-        actions: regionActions,
+        actions: [button],
         max: maxPrimaryPerRegion,
         alternative: 'the quiet or secondary button variant',
       },

@@ -116,14 +116,6 @@
     background: var(--muted);
   }
 
-  .kf-btn:disabled,
-  .kf-btn[aria-disabled="true"],
-  .sw-btn:disabled,
-  .sw-btn[aria-disabled="true"] {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-
   .kf-btn-primary,
   .sw-btn-primary {
     background: var(--primary);
@@ -191,10 +183,7 @@
     padding: var(--kf-control-pad-y) var(--kf-control-pad-x);
   }
 
-  .kf-field:disabled,
-  .kf-field[aria-disabled="true"],
-  .sw-field:disabled,
-  .sw-field[aria-disabled="true"] {
+  :is(.kf-btn, .kf-field, .sw-btn, .sw-field):is(:disabled, [aria-disabled="true"]) {
     opacity: 0.55;
     cursor: not-allowed;
   }
@@ -222,12 +211,8 @@
     color: var(--danger);
   }
 
-  .kf-btn:focus-visible,
-  .kf-field:focus-visible,
-  dialog.kf-dialog :focus-visible,
-  .sw-btn:focus-visible,
-  .sw-field:focus-visible,
-  dialog.sw-dialog :focus-visible {
+  :is(.kf-btn, .kf-field, .sw-btn, .sw-field):focus-visible,
+  :is(dialog.kf-dialog, dialog.sw-dialog) :focus-visible {
     outline: var(--kf-focus-width) solid var(--ring);
     outline-offset: var(--kf-focus-offset);
   }
@@ -293,12 +278,13 @@
     border-bottom: var(--kf-border-hairline) solid var(--border);
   }
 
-  .kf-table th {
+  .kf-table th { font-weight: var(--kf-weight-semibold); }
+
+  .kf-table th:where(:not([scope="row"])) {
     height: var(--kf-table-head-height);
     padding-block: 0;
     color: var(--muted-foreground);
     font-size: var(--kf-text-xs);
-    font-weight: var(--kf-weight-semibold);
   }
 
   .kf-empty {
@@ -317,6 +303,7 @@
 
   dialog.kf-dialog,
   dialog.sw-dialog {
+    box-sizing: border-box;
     max-width: min(560px, calc(100vw - 32px));
     width: 100%;
     padding: var(--kf-card-pad);
@@ -374,14 +361,15 @@
     dialog.sw-dialog {
       border-color: CanvasText;
     }
-    .kf-btn:focus-visible,
-    .kf-field:focus-visible,
-    dialog.kf-dialog :focus-visible,
-    .sw-btn:focus-visible,
-    .sw-field:focus-visible,
-    dialog.sw-dialog :focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
+    :is(.kf-btn, .kf-field, .sw-btn, .sw-field):focus-visible,
+    :is(dialog.kf-dialog, dialog.sw-dialog) :focus-visible {
+      outline: var(--kf-focus-width) solid Highlight;
+      outline-offset: var(--kf-focus-offset);
+    }
+    /* Forced colors paint every background as Canvas, so an outline keeps the placeholder visible. */
+    .kf-skeleton {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
   }
 
@@ -393,4 +381,10 @@
       transition: none;
     }
   }
+
+  /* A layout class such as kf-stack sets display, which would otherwise show these while closed or hidden. */
+  /* A dialog shown as a popover has no open attribute, so the popover rule owns it. */
+  dialog[class*="kf-"]:not([open]):not([popover]) { display: none; }
+  [popover][class*="kf-"]:not(:popover-open):not(dialog[open]) { display: none; }
+  :is([class*="kf-"], [class*="sw-"])[hidden]:not([hidden="until-found"]) { display: none; }
 }

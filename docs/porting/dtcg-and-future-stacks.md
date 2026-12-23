@@ -3,7 +3,7 @@
 ## 1. W3C DTCG 2025.10 and Resolver
 
 Every build validates and emits official W3C DTCG 2025.10 documents:
-- [tokens/dist/core.tokens.json](../../tokens/dist/core.tokens.json): `dimension` (`space`, `radius`, `border`, `density`, `breakpoint`), `fontFamily`, `fontWeight`, `typography` (with `px` letter spacing), `duration`, `cubicBezier`, `number` (`zIndex`), `shadow`, and `scrim` (`color`).
+- [tokens/dist/core.tokens.json](../../tokens/dist/core.tokens.json): `dimension` (`space`, `radius`, `border`, `density`, `breakpoint`), `fontFamily`, `fontWeight`, `typeScale` (`typography` with `px` letter spacing), `duration`, `cubicBezier`, `number` (`zIndex`), `shadow`, and `scrim` (`color`).
 - [tokens/dist/kurofoam.resolver.json](../../tokens/dist/kurofoam.resolver.json): W3C DTCG 2025.10 Resolver declaring `sets`, the 8-context `appearance` modifier (`oceanic-light` through `slate-dark-hc`), and `resolutionOrder`.
 - Eight color files (`tokens/dist/{oceanic,slate}.{light,dark,light-hc,dark-hc}.tokens.json`) with sRGB components, hex strings, descriptions, and OKLCH extensions.
 
@@ -15,4 +15,4 @@ Import `@greglum/kurofoam/tokens.scss` to read `$kf-space-*`, `$kf-radius-*`, `$
 
 ## 3. Python, Jinja, FastAPI, or Custom Codegen Targets
 
-Consume [tokens/dist/manifest.json](../../tokens/dist/manifest.json) (which bundles the schema-validated source tokens plus precomputed WCAG 2.2 minimum ratios and APCA Lc values) or add a dedicated emitter in `scripts/emit-<stack>.mjs` registered in [scripts/build.mjs](../../scripts/build.mjs).
+Consume [tokens/dist/manifest.json](../../tokens/dist/manifest.json) (which bundles the validated source tokens plus precomputed WCAG 2.2 minimum ratios, APCA Lc values, and chart separation minimums) or add a dedicated emitter in `scripts/emit-<stack>.mjs` registered in [scripts/build.mjs](../../scripts/build.mjs).

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-surface="slate" data-theme="light" data-contrast="normal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Releases, a Kurofoam pattern specimen</title>
+    <link rel="stylesheet" href="../web/kurofoam.css" />
+    <link rel="stylesheet" href="../web/font.css" />
+    <link rel="stylesheet" href="../web/components.css" />
+    <link rel="stylesheet" href="../web/patterns.css" />
+  </head>
+  <!-- No custom CSS on purpose: if this screen needs a rule, the system is missing one. -->
+  <body class="kf-page">
+    <a class="kf-skip-link" href="#main">Skip to releases</a>
+    <div class="kf-app">
+      <aside class="kf-sidebar kf-stack">
+        <strong class="kf-heading">Harbor</strong>
+        <nav class="kf-nav" aria-label="Main">
+          <a class="kf-nav-item" id="nav-current" href="#main" aria-current="page">Releases</a>
+          <a class="kf-nav-item" href="#build-time">Build time</a>
+          <a class="kf-nav-item" href="#environments">Environments</a>
+        </nav>
+        <form class="kf-stack" id="appearance" style="--kf-gap: var(--kf-space-2)" aria-label="Appearance">
+          <label class="kf-label">Surface
+            <select class="kf-field" name="surface"><option value="slate">Slate</option><option value="oceanic">Oceanic</option></select>
+          </label>
+          <label class="kf-label">Theme
+            <select class="kf-field" name="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select>
+          </label>
+          <label class="kf-label">Contrast
+            <select class="kf-field" name="contrast"><option value="normal">Normal</option><option value="more">More</option></select>
+          </label>
+          <label class="kf-label">Density
+            <select class="kf-field" name="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+          </label>
+        </form>
+      </aside>
+
+      <main class="kf-main kf-stack" id="main" style="--kf-gap: var(--kf-space-8)">
+        <header class="kf-page-head">
+          <h1 class="kf-title">Releases</h1>
+          <div class="kf-cluster">
+            <div class="kf-seg" role="group" aria-label="Range">
+              <button type="button" id="seg-on" aria-pressed="true">This week</button>
+              <button type="button" aria-pressed="false">All</button>
+            </div>
+            <button type="button" class="kf-btn kf-btn-primary" id="open-new">New release</button>
+          </div>
+        </header>
+
+        <div class="kf-callout kf-callout-warning">
+          <strong>iOS 4.12 cannot ship yet</strong>
+          <span>The signing certificate expires Friday. Renew it, then <a class="kf-link" href="#main">restart signing</a>.</span>
+        </div>
+
+        <div class="kf-scroll" id="release-scroll" tabindex="0" role="region" aria-label="Releases this week">
+          <table class="kf-table">
+            <thead>
+              <tr><th scope="col">Release</th><th scope="col">Owner</th><th scope="col">Checks</th><th scope="col">State</th><th scope="col">Updated</th><th scope="col"><span class="kf-sr-only">Actions</span></th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row">iOS 4.12</th>
+                  <td>Marisol Vega</td>
+                  <td class="kf-num">13 of 14</td>
+                  <td><span class="kf-badge kf-badge-warning">Needs signing</span></td>
+                  <td class="kf-num">Dec 22</td>
+                  <td><button type="button" class="kf-btn kf-btn-quiet" popovertarget="row-menu" aria-label="Actions for iOS 4.12">Actions</button></td>
+                </tr>
+                <tr>
+                  <th scope="row">Web 2026.51</th>
+                  <td>Tomas Lindqvist</td>
+                  <td class="kf-num">14 of 14</td>
+                  <td>Shipped</td>
+                  <td class="kf-num">Dec 21</td>
+                  <td><button type="button" class="kf-btn kf-btn-quiet" popovertarget="row-menu" aria-label="Actions for Web 2026.51">Actions</button></td>
+                </tr>
+                <tr>
+                  <th scope="row">macOS 2.8</th>
+                  <td>Ana Kealoha</td>
+                  <td class="kf-num">9 of 14</td>
+                  <td><span class="kf-badge kf-badge-danger">Tests failed</span></td>
+                  <td class="kf-num">Dec 20</td>
+                  <td><button type="button" class="kf-btn kf-btn-quiet" popovertarget="row-menu" aria-label="Actions for macOS 2.8">Actions</button></td>
+                </tr>
+                <tr>
+                  <th scope="row">Rust core 0.31</th>
+                  <td>Dev Raman</td>
+                  <td class="kf-num">14 of 14</td>
+                  <td>Shipped</td>
+                  <td class="kf-num">Dec 18</td>
+                  <td><button type="button" class="kf-btn kf-btn-quiet" popovertarget="row-menu" aria-label="Actions for Rust core 0.31">Actions</button></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="kf-grid" style="--kf-gap: var(--kf-space-8); --kf-grid-min: 300px">
+          <section class="kf-stack" id="build-time" style="--kf-gap: var(--kf-space-3)" aria-labelledby="build-time-title">
+            <div>
+              <h2 class="kf-heading" id="build-time-title">iOS builds now take the longest</h2>
+              <p class="kf-meta">Median build minutes per week, sample data</p>
+            </div>
+            <svg viewBox="0 0 350 216" width="100%" style="max-width: 440px" role="img" aria-label="Line chart of median build minutes. iOS rises from 92 to 139 while Web falls from 118 to 78." font-size="12">
+              <line x1="34" x2="270" y1="190" y2="190" style="stroke: var(--border)" />
+              <text x="28" y="194" text-anchor="end" style="fill: var(--muted-foreground)">0</text>
+              <line x1="34" x2="270" y1="133" y2="133" style="stroke: var(--border)" />
+              <text x="28" y="137" text-anchor="end" style="fill: var(--muted-foreground)">50</text>
+              <line x1="34" x2="270" y1="77" y2="77" style="stroke: var(--border)" />
+              <text x="28" y="81" text-anchor="end" style="fill: var(--muted-foreground)">100</text>
+              <line x1="34" x2="270" y1="20" y2="20" style="stroke: var(--border)" />
+              <text x="28" y="24" text-anchor="end" style="fill: var(--muted-foreground)">150</text>
+              <text x="34" y="208" style="fill: var(--muted-foreground)">Oct 26</text>
+              <text x="270" y="208" text-anchor="end" style="fill: var(--muted-foreground)">Dec 14</text>
+              <polyline points="34.0,56.3 67.7,63.1 101.4,54.0 135.1,67.6 168.9,81.2 202.6,88.0 236.3,94.8 270.0,101.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--chart1)"><title>Web: 118 to 78 minutes</title></polyline>
+              <circle cx="270.0" cy="101.6" r="4" stroke-width="2" style="fill: var(--chart1); stroke: var(--surface)" />
+              <text x="280" y="105.6" style="fill: var(--foreground)">Web 78</text>
+              <polyline points="34.0,85.7 67.7,78.9 101.4,72.1 135.1,63.1 168.9,52.9 202.6,44.9 236.3,39.3 270.0,32.5" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--chart2)"><title>iOS: 92 to 139 minutes</title></polyline>
+              <circle cx="270.0" cy="32.5" r="4" stroke-width="2" style="fill: var(--chart2); stroke: var(--surface)" />
+              <text x="280" y="36.5" style="fill: var(--foreground)">iOS 139</text>
+              <polyline points="34.0,110.7 67.7,108.4 101.4,111.8 135.1,106.1 168.9,99.3 202.6,92.5 236.3,82.3 270.0,67.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--chart3)"><title>macOS: 70 to 108 minutes</title></polyline>
+              <circle cx="270.0" cy="67.6" r="4" stroke-width="2" style="fill: var(--chart3); stroke: var(--surface)" />
+              <text x="280" y="71.6" style="fill: var(--foreground)">macOS 108</text>
+              <polyline points="34.0,122.0 67.7,124.3 101.4,127.7 135.1,131.1 168.9,133.3 202.6,134.5 236.3,136.7 270.0,139.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--chart4)"><title>Rust: 60 to 45 minutes</title></polyline>
+              <circle cx="270.0" cy="139.0" r="4" stroke-width="2" style="fill: var(--chart4); stroke: var(--surface)" />
+              <text x="280" y="143.0" style="fill: var(--foreground)">Rust 45</text>
+              <polyline points="34.0,174.1 67.7,171.9 101.4,175.3 135.1,173.0 168.9,169.6 202.6,171.9 236.3,170.7 270.0,173.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--chart5)"><title>Docs: 14 to 15 minutes</title></polyline>
+              <circle cx="270.0" cy="173.0" r="4" stroke-width="2" style="fill: var(--chart5); stroke: var(--surface)" />
+              <text x="280" y="177.0" style="fill: var(--foreground)">Docs 15</text>
+            </svg>
+            <details>
+              <summary>Show the numbers</summary>
+              <div class="kf-scroll" tabindex="0" role="region" aria-label="Build minutes by week">
+                <table class="kf-table">
+                  <thead><tr><th scope="col">Week</th><th scope="col">Web</th><th scope="col">iOS</th><th scope="col">macOS</th><th scope="col">Rust</th><th scope="col">Docs</th></tr></thead>
+                  <tbody>
+                  <tr><th scope="row">Oct 26</th><td class="kf-num">118</td><td class="kf-num">92</td><td class="kf-num">70</td><td class="kf-num">60</td><td class="kf-num">14</td></tr>
+                  <tr><th scope="row">Nov 2</th><td class="kf-num">112</td><td class="kf-num">98</td><td class="kf-num">72</td><td class="kf-num">58</td><td class="kf-num">16</td></tr>
+                  <tr><th scope="row">Nov 9</th><td class="kf-num">120</td><td class="kf-num">104</td><td class="kf-num">69</td><td class="kf-num">55</td><td class="kf-num">13</td></tr>
+                  <tr><th scope="row">Nov 16</th><td class="kf-num">108</td><td class="kf-num">112</td><td class="kf-num">74</td><td class="kf-num">52</td><td class="kf-num">15</td></tr>
+                  <tr><th scope="row">Nov 23</th><td class="kf-num">96</td><td class="kf-num">121</td><td class="kf-num">80</td><td class="kf-num">50</td><td class="kf-num">18</td></tr>
+                  <tr><th scope="row">Nov 30</th><td class="kf-num">90</td><td class="kf-num">128</td><td class="kf-num">86</td><td class="kf-num">49</td><td class="kf-num">16</td></tr>
+                  <tr><th scope="row">Dec 7</th><td class="kf-num">84</td><td class="kf-num">133</td><td class="kf-num">95</td><td class="kf-num">47</td><td class="kf-num">17</td></tr>
+                  <tr><th scope="row">Dec 14</th><td class="kf-num">78</td><td class="kf-num">139</td><td class="kf-num">108</td><td class="kf-num">45</td><td class="kf-num">15</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <section class="kf-stack" id="environments" aria-labelledby="environments-title">
+            <h2 class="kf-heading" id="environments-title">Environments</h2>
+            <dl class="kf-facts">
+              <dt>Production</dt><dd>Web 2026.51</dd>
+              <dt>Staging</dt><dd>Web 2026.52</dd>
+              <dt>Last rollback</dt><dd>Nov 9, 4 minutes</dd>
+            </dl>
+            <label class="kf-label">Staging rollout, 60%
+              <progress class="kf-progress" max="100" value="60">60%</progress>
+            </label>
+            <label class="kf-check" id="check"><input type="checkbox" checked /> Tell owners when a rollout stops</label>
+            <div class="kf-empty">
+              <strong>No preview environments</strong>
+              <p>Open a pull request with the preview label to create one.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="row-menu" class="kf-menu" popover>
+      <button type="button" class="kf-menu-item">View checks</button>
+      <button type="button" class="kf-menu-item">Copy link</button>
+      <button type="button" class="kf-menu-item kf-menu-item-danger">Roll back</button>
+    </div>
+
+    <dialog class="kf-dialog" id="new-release" aria-labelledby="new-release-title">
+      <form class="kf-stack" method="dialog">
+        <h2 class="kf-heading" id="new-release-title">New release</h2>
+        <label class="kf-label">Release name
+          <input class="kf-field" value="iOS 4.12" aria-invalid="true" aria-describedby="name-error" />
+        </label>
+        <span class="kf-error-text" id="name-error">iOS 4.12 already exists. Use the next version.</span>
+        <div class="kf-dialog-footer">
+          <button type="button" class="kf-btn" id="cancel-new">Cancel</button>
+          <button class="kf-btn kf-btn-primary">Create release</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module">
+      import { applyKurofoamTheme } from '../web/index.mjs'
+
+      const appearance = document.getElementById('appearance')
+      appearance.addEventListener('change', () => {
+        applyKurofoamTheme(document.documentElement, Object.fromEntries(new FormData(appearance)))
+      })
+      appearance.addEventListener('submit', (event) => event.preventDefault())
+
+      // Cancel is not a submit button, so Enter in the field goes to Create release.
+      const dialog = document.getElementById('new-release')
+      document.getElementById('open-new').addEventListener('click', () => dialog.showModal())
+      document.getElementById('cancel-new').addEventListener('click', () => dialog.close())
+
+      const seg = document.querySelectorAll('.kf-seg button')
+      for (const button of seg) {
+        button.addEventListener('click', () => {
+          for (const other of seg) other.setAttribute('aria-pressed', String(other === button))
+        })
+      }
+
+      // The app positions its menus. This one right-aligns below the button that opened it.
+      const menu = document.getElementById('row-menu')
+      menu.addEventListener('click', (event) => {
+        if (event.target.closest('.kf-menu-item')) menu.hidePopover()
+      })
+      for (const trigger of document.querySelectorAll('[popovertarget="row-menu"]')) {
+        trigger.addEventListener('click', () => {
+          const box = trigger.getBoundingClientRect()
+          const top = Math.min(box.bottom + 4, innerHeight - 160)
+          Object.assign(menu.style, { inset: `${top}px ${Math.max(8, innerWidth - box.right)}px auto auto`, margin: '0' })
+        })
+      }
+    </script>
+  </body>
+</html>

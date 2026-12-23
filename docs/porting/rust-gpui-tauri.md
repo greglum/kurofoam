@@ -6,7 +6,7 @@ In `Cargo.toml` (path dependency or git dependency):
 
 ```toml
 [dependencies]
-kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.4.0" }
+kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.6.0" }
 # Or for monorepo / local sibling checkouts:
 # kurofoam-tokens = { path = "../kurofoam/crates/kurofoam-tokens" }
 ```

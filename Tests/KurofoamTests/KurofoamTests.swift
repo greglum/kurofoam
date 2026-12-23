@@ -1,7 +1,6 @@
 import SwiftUI
 import XCTest
 @testable import Kurofoam
-@testable import Shelfwake
 
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
 import AppKit
@@ -40,88 +39,100 @@ final class KurofoamTests: XCTestCase {
         XCTAssertEqual(Int((dark.primary.blue * 255).rounded()), 0xBC)
     }
 
+    private typealias Role = KeyPath<KurofoamModeValues, KurofoamRGB>
+
     private struct ContrastCheck {
+        let name: String
         let mode: KurofoamModeValues
         let textMin: Double
         let controlMin: Double
-        let isHighContrast: Bool
+    }
+
+    private func assertContrast(
+        _ check: ContrastCheck,
+        _ ink: Role,
+        on ground: Role,
+        atLeast minimum: Double,
+        line: UInt = #line
+    ) {
+        XCTAssertGreaterThanOrEqual(
+            contrast(check.mode[keyPath: ink], check.mode[keyPath: ground]),
+            minimum,
+            "\(check.name): \(ink) on \(ground)",
+            line: line
+        )
     }
 
     func testAllSurfaceModesAndAllRolesMeetWcagContrast() {
+        let grounds: [Role] = [\.background, \.panel, \.surface, \.muted, \.elevated]
+        let inks: [Role] = [
+            \.foreground, \.mutedForeground, \.primary,
+            \.accent, \.success, \.warning, \.danger, \.ai, \.warm
+        ]
         for surface in KurofoamSurface.allCases {
             let palette = KurofoamPalette.palette(for: surface)
-            let checks = [
-                ContrastCheck(mode: palette.lightValues, textMin: 4.5, controlMin: 3.0, isHighContrast: false),
-                ContrastCheck(mode: palette.darkValues, textMin: 4.5, controlMin: 3.0, isHighContrast: false),
-                ContrastCheck(
-                    mode: palette.lightHighContrastValues,
-                    textMin: 7.0,
-                    controlMin: 4.5,
-                    isHighContrast: true
-                ),
-                ContrastCheck(
-                    mode: palette.darkHighContrastValues,
-                    textMin: 7.0,
-                    controlMin: 4.5,
-                    isHighContrast: true
-                )
+            let modes = [
+                ("light", palette.lightValues, false),
+                ("dark", palette.darkValues, false),
+                ("light high contrast", palette.lightHighContrastValues, true),
+                ("dark high contrast", palette.darkHighContrastValues, true)
             ]
-            for check in checks {
-                let mode = check.mode
-                let grounds = [mode.background, mode.panel, mode.surface, mode.muted, mode.elevated]
-                let inks = [
-                    mode.foreground, mode.mutedForeground, mode.primary,
-                    mode.accent, mode.success, mode.warning, mode.danger, mode.ai, mode.warm
-                ]
+            for (name, mode, isHighContrast) in modes {
+                let check = ContrastCheck(
+                    name: "\(surface.rawValue) \(name)",
+                    mode: mode,
+                    textMin: isHighContrast ? 7.0 : 4.5,
+                    controlMin: isHighContrast ? 4.5 : 3.0
+                )
                 for ground in grounds {
                     for ink in inks {
-                        XCTAssertGreaterThanOrEqual(contrast(ink, ground), check.textMin)
+                        assertContrast(check, ink, on: ground, atLeast: check.textMin)
                     }
-                    XCTAssertGreaterThanOrEqual(contrast(mode.input, ground), check.controlMin)
-                    XCTAssertGreaterThanOrEqual(contrast(mode.ring, ground), check.controlMin)
+                    assertContrast(check, \.input, on: ground, atLeast: check.controlMin)
+                    assertContrast(check, \.ring, on: ground, atLeast: check.controlMin)
                 }
-                if check.isHighContrast {
-                    XCTAssertGreaterThanOrEqual(contrast(mode.borderStrong, mode.surface), check.controlMin)
-                    XCTAssertGreaterThanOrEqual(contrast(mode.borderStrong, mode.background), check.controlMin)
+                if isHighContrast {
+                    assertContrast(check, \.borderStrong, on: \.surface, atLeast: check.controlMin)
+                    assertContrast(check, \.borderStrong, on: \.background, atLeast: check.controlMin)
                 }
-                assertSemanticPairsAndSubtle(mode: mode, textMin: check.textMin, controlMin: check.controlMin)
+                assertSemanticPairsAndSubtle(check)
             }
         }
     }
 
-    private func assertSemanticPairsAndSubtle(mode: KurofoamModeValues, textMin: Double, controlMin: Double) {
-        let solidPairs: [(KurofoamRGB, KurofoamRGB)] = [
-            (mode.primaryForeground, mode.primary),
-            (mode.primaryForeground, mode.primaryHover),
-            (mode.accentForeground, mode.accent),
-            (mode.accentForeground, mode.accentHover),
-            (mode.successForeground, mode.success),
-            (mode.warningForeground, mode.warning),
-            (mode.dangerForeground, mode.danger),
-            (mode.dangerForeground, mode.dangerHover),
-            (mode.aiForeground, mode.ai),
-            (mode.warmForeground, mode.warm)
+    private func assertSemanticPairsAndSubtle(_ check: ContrastCheck) {
+        let solidPairs: [(Role, Role)] = [
+            (\.primaryForeground, \.primary),
+            (\.primaryForeground, \.primaryHover),
+            (\.accentForeground, \.accent),
+            (\.accentForeground, \.accentHover),
+            (\.successForeground, \.success),
+            (\.warningForeground, \.warning),
+            (\.dangerForeground, \.danger),
+            (\.dangerForeground, \.dangerHover),
+            (\.aiForeground, \.ai),
+            (\.warmForeground, \.warm)
         ]
         for (fg, bg) in solidPairs {
-            XCTAssertGreaterThanOrEqual(contrast(fg, bg), textMin)
+            assertContrast(check, fg, on: bg, atLeast: check.textMin)
         }
-        let subtlePairs: [(KurofoamRGB, KurofoamRGB)] = [
-            (mode.primary, mode.primarySubtle),
-            (mode.accent, mode.accentSubtle),
-            (mode.success, mode.successSubtle),
-            (mode.warning, mode.warningSubtle),
-            (mode.danger, mode.dangerSubtle),
-            (mode.ai, mode.aiSubtle),
-            (mode.warm, mode.warmSubtle)
+        let subtlePairs: [(Role, Role)] = [
+            (\.primary, \.primarySubtle),
+            (\.accent, \.accentSubtle),
+            (\.success, \.successSubtle),
+            (\.warning, \.warningSubtle),
+            (\.danger, \.dangerSubtle),
+            (\.ai, \.aiSubtle),
+            (\.warm, \.warmSubtle)
         ]
         for (ink, subtleBg) in subtlePairs {
-            XCTAssertGreaterThanOrEqual(contrast(mode.foreground, subtleBg), textMin)
-            XCTAssertGreaterThanOrEqual(contrast(ink, subtleBg), textMin)
+            assertContrast(check, \.foreground, on: subtleBg, atLeast: check.textMin)
+            assertContrast(check, ink, on: subtleBg, atLeast: check.textMin)
         }
-        let charts = [mode.chart1, mode.chart2, mode.chart3, mode.chart4, mode.chart5]
+        let charts: [Role] = [\.chart1, \.chart2, \.chart3, \.chart4, \.chart5]
         for chart in charts {
-            XCTAssertGreaterThanOrEqual(contrast(chart, mode.background), controlMin)
-            XCTAssertGreaterThanOrEqual(contrast(chart, mode.surface), controlMin)
+            assertContrast(check, chart, on: \.background, atLeast: check.controlMin)
+            assertContrast(check, chart, on: \.surface, atLeast: check.controlMin)
         }
     }
 
@@ -139,8 +150,10 @@ final class KurofoamTests: XCTestCase {
         XCTAssertEqual(KurofoamSpacing.md, 16)
         XCTAssertEqual(KurofoamSpacing.space10, 40)
         XCTAssertEqual(KurofoamBorder.hairline, 1)
-        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .oceanic), KurofoamRadius.card)
-        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .slate), KurofoamRadius.workbenchCard)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .oceanic), 20)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .slate), 12)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .oceanic, override: 6), 6)
+        XCTAssertEqual(KurofoamCardStyle.cornerRadius(for: .slate, override: 0), 0)
         XCTAssertTrue(KurofoamCardStyle.showsShadow(surface: .oceanic, colorScheme: .light))
         XCTAssertFalse(KurofoamCardStyle.showsShadow(surface: .oceanic, colorScheme: .dark))
         XCTAssertFalse(KurofoamCardStyle.showsShadow(surface: .slate, colorScheme: .light))
@@ -158,31 +171,37 @@ final class KurofoamTests: XCTestCase {
         XCTAssertNil(KurofoamMotion.completionSpring(reduceMotion: true))
     }
 
-    func testFourModeLookupsAndShelfwakeCompatAliases() {
+    func testModeLookupsResolveAllFourQuadrants() {
         let palette = KurofoamPalette.oceanic
-        let light = palette.values(dark: false, highContrast: false)
-        let dark = palette.values(dark: true, highContrast: false)
-        let lightHC = palette.values(dark: false, highContrast: true)
-        let darkHC = palette.values(dark: true, highContrast: true)
-        XCTAssertEqual(light.primary.red, palette.lightValues.primary.red, accuracy: 0.0001)
-        XCTAssertEqual(dark.primary.red, palette.darkValues.primary.red, accuracy: 0.0001)
-        XCTAssertEqual(lightHC.primary.red, palette.lightHighContrastValues.primary.red, accuracy: 0.0001)
-        XCTAssertEqual(darkHC.primary.red, palette.darkHighContrastValues.primary.red, accuracy: 0.0001)
-
-        let modes = KurofoamModeSet(light: light, dark: dark, lightHighContrast: lightHC, darkHighContrast: darkHC)
-        let resolvedHC = KurofoamPalette.resolveRGB(
-            modes: modes,
-            keyPath: \.primary,
-            isDark: true,
-            isHighContrast: true
+        let modes = KurofoamModeSet(
+            light: palette.lightValues,
+            dark: palette.darkValues,
+            lightHighContrast: palette.lightHighContrastValues,
+            darkHighContrast: palette.darkHighContrastValues
         )
-        XCTAssertEqual(resolvedHC.red, darkHC.primary.red, accuracy: 0.0001)
-
-        let resolved = palette.color(\.primary, colorScheme: .dark, contrast: .increased)
-        var env = EnvironmentValues()
-        env.colorScheme = .dark
-        let envResolved = resolved.resolve(in: env)
-        XCTAssertEqual(Double(envResolved.red), darkHC.primary.red, accuracy: 0.01)
+        for (isDark, isHighContrast, expected) in [
+            (false, false, palette.lightValues.primary),
+            (true, false, palette.darkValues.primary),
+            (false, true, palette.lightHighContrastValues.primary),
+            (true, true, palette.darkHighContrastValues.primary)
+        ] {
+            let message = "dark: \(isDark), high contrast: \(isHighContrast)"
+            let values = palette.values(dark: isDark, highContrast: isHighContrast)
+            XCTAssertEqual(values.primary.red, expected.red, accuracy: 0.0001, message)
+            let resolved = KurofoamPalette.resolveRGB(
+                modes: modes,
+                keyPath: \.primary,
+                isDark: isDark,
+                isHighContrast: isHighContrast
+            )
+            XCTAssertEqual(resolved.red, expected.red, accuracy: 0.0001, message)
+            let color = palette.color(
+                \.primary,
+                colorScheme: isDark ? .dark : .light,
+                contrast: isHighContrast ? .increased : .standard
+            )
+            XCTAssertEqual(Double(color.resolve(in: EnvironmentValues()).red), expected.red, accuracy: 0.005, message)
+        }
     }
 
     func testCustomPaletteUsesModesWithoutAssetCollision() {
@@ -200,10 +219,22 @@ final class KurofoamTests: XCTestCase {
             return env
         }()
         let viaProp = custom.primary.resolve(in: darkEnv)
-        let viaExplicit = custom.color(\.primary, colorScheme: .dark, contrast: .standard).resolve(in: darkEnv)
+        // On macOS the dynamic color also follows the system Increase Contrast setting.
+        #if canImport(AppKit) && !targetEnvironment(macCatalyst)
+        let isHighContrast = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+        #else
+        let isHighContrast = false
+        #endif
+        let viaExplicit = custom.color(
+            \.primary,
+            colorScheme: .dark,
+            contrast: isHighContrast ? .increased : .standard
+        ).resolve(in: darkEnv)
         XCTAssertEqual(Double(viaProp.red), Double(viaExplicit.red), accuracy: 0.005)
         XCTAssertEqual(Double(viaProp.green), Double(viaExplicit.green), accuracy: 0.005)
         XCTAssertEqual(Double(viaProp.blue), Double(viaExplicit.blue), accuracy: 0.005)
+        let oceanic = KurofoamPalette.oceanic.primary.resolve(in: darkEnv)
+        XCTAssertGreaterThan(abs(viaProp.blue - oceanic.blue), 0.02, "Custom palette resolved the Oceanic primary")
     }
 }
 
@@ -238,6 +269,8 @@ final class KurofoamMacAppKitTests: XCTestCase {
                 darkHighContrast: slate.darkHighContrastValues
             )
         )
+        // `NSAppearance(named:)` returns plain Aqua or Dark Aqua for the accessibilityHighContrast names,
+        // so only the system Increase Contrast setting can reach the high contrast values here.
         let hc = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
         for (color, expected) in [
             (oceanic.primary, oceanic.values(dark: false, highContrast: hc).primary),

@@ -38,11 +38,11 @@ pub const OCEANIC_LIGHT: Palette = Palette {
     warm: ColorToken::new("warm", "#904311", 0x0090_4311),
     warm_foreground: ColorToken::new("warm-foreground", "#ffffff", 0x00FF_FFFF),
     warm_subtle: ColorToken::new("warm-subtle", "#f3dfd0", 0x00F3_DFD0),
-    chart1: ColorToken::new("chart1", "#176359", 0x0017_6359),
-    chart2: ColorToken::new("chart2", "#285779", 0x0028_5779),
-    chart3: ColorToken::new("chart3", "#7f4900", 0x007F_4900),
-    chart4: ColorToken::new("chart4", "#563eb0", 0x0056_3EB0),
-    chart5: ColorToken::new("chart5", "#904311", 0x0090_4311),
+    chart1: ColorToken::new("chart1", "#158f7e", 0x0015_8F7E),
+    chart2: ColorToken::new("chart2", "#185486", 0x0018_5486),
+    chart3: ColorToken::new("chart3", "#b17511", 0x00B1_7511),
+    chart4: ColorToken::new("chart4", "#8b70ca", 0x008B_70CA),
+    chart5: ColorToken::new("chart5", "#80382b", 0x0080_382B),
 };
 
 pub const OCEANIC_DARK: Palette = Palette {
@@ -81,11 +81,11 @@ pub const OCEANIC_DARK: Palette = Palette {
     warm: ColorToken::new("warm", "#e3a06c", 0x00E3_A06C),
     warm_foreground: ColorToken::new("warm-foreground", "#1f1006", 0x001F_1006),
     warm_subtle: ColorToken::new("warm-subtle", "#34271e", 0x0034_271E),
-    chart1: ColorToken::new("chart1", "#80cebc", 0x0080_CEBC),
-    chart2: ColorToken::new("chart2", "#9fc4e0", 0x009F_C4E0),
-    chart3: ColorToken::new("chart3", "#f2c15a", 0x00F2_C15A),
-    chart4: ColorToken::new("chart4", "#c6b5ff", 0x00C6_B5FF),
-    chart5: ColorToken::new("chart5", "#e3a06c", 0x00E3_A06C),
+    chart1: ColorToken::new("chart1", "#3bb28e", 0x003B_B28E),
+    chart2: ColorToken::new("chart2", "#3b87b5", 0x003B_87B5),
+    chart3: ColorToken::new("chart3", "#bb9a20", 0x00BB_9A20),
+    chart4: ColorToken::new("chart4", "#a38aec", 0x00A3_8AEC),
+    chart5: ColorToken::new("chart5", "#c8624f", 0x00C8_624F),
 };
 
 pub const OCEANIC_LIGHT_HC: Palette = Palette {
@@ -124,11 +124,11 @@ pub const OCEANIC_LIGHT_HC: Palette = Palette {
     warm: ColorToken::new("warm", "#763202", 0x0076_3202),
     warm_foreground: ColorToken::new("warm-foreground", "#ffffff", 0x00FF_FFFF),
     warm_subtle: ColorToken::new("warm-subtle", "#f7e8dd", 0x00F7_E8DD),
-    chart1: ColorToken::new("chart1", "#0d4a42", 0x000D_4A42),
-    chart2: ColorToken::new("chart2", "#1a4261", 0x001A_4261),
-    chart3: ColorToken::new("chart3", "#663900", 0x0066_3900),
-    chart4: ColorToken::new("chart4", "#3f2796", 0x003F_2796),
-    chart5: ColorToken::new("chart5", "#763202", 0x0076_3202),
+    chart1: ColorToken::new("chart1", "#075449", 0x0007_5449),
+    chart2: ColorToken::new("chart2", "#2268b1", 0x0022_68B1),
+    chart3: ColorToken::new("chart3", "#875e0f", 0x0087_5E0F),
+    chart4: ColorToken::new("chart4", "#301d70", 0x0030_1D70),
+    chart5: ColorToken::new("chart5", "#501a09", 0x0050_1A09),
 };
 
 pub const OCEANIC_DARK_HC: Palette = Palette {
@@ -167,11 +167,11 @@ pub const OCEANIC_DARK_HC: Palette = Palette {
     warm: ColorToken::new("warm", "#f0b283", 0x00F0_B283),
     warm_foreground: ColorToken::new("warm-foreground", "#140902", 0x0014_0902),
     warm_subtle: ColorToken::new("warm-subtle", "#261d16", 0x0026_1D16),
-    chart1: ColorToken::new("chart1", "#9ee5d5", 0x009E_E5D5),
-    chart2: ColorToken::new("chart2", "#b8daf5", 0x00B8_DAF5),
-    chart3: ColorToken::new("chart3", "#ffd578", 0x00FF_D578),
-    chart4: ColorToken::new("chart4", "#dad0ff", 0x00DA_D0FF),
-    chart5: ColorToken::new("chart5", "#f0b283", 0x00F0_B283),
+    chart1: ColorToken::new("chart1", "#7efce5", 0x007E_FCE5),
+    chart2: ColorToken::new("chart2", "#369dd7", 0x0036_9DD7),
+    chart3: ColorToken::new("chart3", "#edc461", 0x00ED_C461),
+    chart4: ColorToken::new("chart4", "#c0befc", 0x00C0_BEFC),
+    chart5: ColorToken::new("chart5", "#be877c", 0x00BE_877C),
 };
 
 pub const OCEANIC: SurfaceSet = SurfaceSet {
@@ -217,11 +217,11 @@ pub const SLATE_LIGHT: Palette = Palette {
     warm: ColorToken::new("warm", "#8a3d07", 0x008A_3D07),
     warm_foreground: ColorToken::new("warm-foreground", "#ffffff", 0x00FF_FFFF),
     warm_subtle: ColorToken::new("warm-subtle", "#f3dfd0", 0x00F3_DFD0),
-    chart1: ColorToken::new("chart1", "#005a53", 0x0000_5A53),
-    chart2: ColorToken::new("chart2", "#175183", 0x0017_5183),
-    chart3: ColorToken::new("chart3", "#784400", 0x0078_4400),
-    chart4: ColorToken::new("chart4", "#5941b2", 0x0059_41B2),
-    chart5: ColorToken::new("chart5", "#8a3d07", 0x008A_3D07),
+    chart1: ColorToken::new("chart1", "#158f7e", 0x0015_8F7E),
+    chart2: ColorToken::new("chart2", "#185486", 0x0018_5486),
+    chart3: ColorToken::new("chart3", "#b17511", 0x00B1_7511),
+    chart4: ColorToken::new("chart4", "#8b70ca", 0x008B_70CA),
+    chart5: ColorToken::new("chart5", "#80382b", 0x0080_382B),
 };
 
 pub const SLATE_DARK: Palette = Palette {
@@ -260,11 +260,11 @@ pub const SLATE_DARK: Palette = Palette {
     warm: ColorToken::new("warm", "#e7a36f", 0x00E7_A36F),
     warm_foreground: ColorToken::new("warm-foreground", "#1f1006", 0x001F_1006),
     warm_subtle: ColorToken::new("warm-subtle", "#34271e", 0x0034_271E),
-    chart1: ColorToken::new("chart1", "#6cd6cc", 0x006C_D6CC),
-    chart2: ColorToken::new("chart2", "#98cdf5", 0x0098_CDF5),
-    chart3: ColorToken::new("chart3", "#f5c451", 0x00F5_C451),
-    chart4: ColorToken::new("chart4", "#cbbaff", 0x00CB_BAFF),
-    chart5: ColorToken::new("chart5", "#e7a36f", 0x00E7_A36F),
+    chart1: ColorToken::new("chart1", "#3bb28e", 0x003B_B28E),
+    chart2: ColorToken::new("chart2", "#3b87b5", 0x003B_87B5),
+    chart3: ColorToken::new("chart3", "#bb9a20", 0x00BB_9A20),
+    chart4: ColorToken::new("chart4", "#a38aec", 0x00A3_8AEC),
+    chart5: ColorToken::new("chart5", "#c8624f", 0x00C8_624F),
 };
 
 pub const SLATE_LIGHT_HC: Palette = Palette {
@@ -303,11 +303,11 @@ pub const SLATE_LIGHT_HC: Palette = Palette {
     warm: ColorToken::new("warm", "#743101", 0x0074_3101),
     warm_foreground: ColorToken::new("warm-foreground", "#ffffff", 0x00FF_FFFF),
     warm_subtle: ColorToken::new("warm-subtle", "#f7e8dd", 0x00F7_E8DD),
-    chart1: ColorToken::new("chart1", "#004b46", 0x0000_4B46),
-    chart2: ColorToken::new("chart2", "#114370", 0x0011_4370),
-    chart3: ColorToken::new("chart3", "#663800", 0x0066_3800),
-    chart4: ColorToken::new("chart4", "#422999", 0x0042_2999),
-    chart5: ColorToken::new("chart5", "#743101", 0x0074_3101),
+    chart1: ColorToken::new("chart1", "#075449", 0x0007_5449),
+    chart2: ColorToken::new("chart2", "#2268b1", 0x0022_68B1),
+    chart3: ColorToken::new("chart3", "#875e0f", 0x0087_5E0F),
+    chart4: ColorToken::new("chart4", "#301d70", 0x0030_1D70),
+    chart5: ColorToken::new("chart5", "#501a09", 0x0050_1A09),
 };
 
 pub const SLATE_DARK_HC: Palette = Palette {
@@ -346,11 +346,11 @@ pub const SLATE_DARK_HC: Palette = Palette {
     warm: ColorToken::new("warm", "#f3b586", 0x00F3_B586),
     warm_foreground: ColorToken::new("warm-foreground", "#140902", 0x0014_0902),
     warm_subtle: ColorToken::new("warm-subtle", "#261d16", 0x0026_1D16),
-    chart1: ColorToken::new("chart1", "#96eae2", 0x0096_EAE2),
-    chart2: ColorToken::new("chart2", "#b5dfff", 0x00B5_DFFF),
-    chart3: ColorToken::new("chart3", "#ffd573", 0x00FF_D573),
-    chart4: ColorToken::new("chart4", "#dfd4ff", 0x00DF_D4FF),
-    chart5: ColorToken::new("chart5", "#f3b586", 0x00F3_B586),
+    chart1: ColorToken::new("chart1", "#7efce5", 0x007E_FCE5),
+    chart2: ColorToken::new("chart2", "#369dd7", 0x0036_9DD7),
+    chart3: ColorToken::new("chart3", "#edc461", 0x00ED_C461),
+    chart4: ColorToken::new("chart4", "#c0befc", 0x00C0_BEFC),
+    chart5: ColorToken::new("chart5", "#be877c", 0x00BE_877C),
 };
 
 pub const SLATE: SurfaceSet = SurfaceSet {

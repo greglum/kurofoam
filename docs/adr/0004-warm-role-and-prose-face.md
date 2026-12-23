@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2026-12-13, Kurofoam v0.3.0)
 - **Decision owner:** Greg Lum
+- **Note:** [ADR 0006](0006-categorical-chart-palette.md) later gave `chart1` to `chart5` their own colors.
 
 ## Context
 

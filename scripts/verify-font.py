@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ CHARMAP_PATH = FONT_DIR / "character-map.json"
 SOURCE_ZIP_PATH = FONT_DIR / "shelfwake-source.zip"
 PROSE_DIR = FONT_DIR / "kurofoam-text"
 SANS_DIR = FONT_DIR / "kurofoam-sans"
+FONT_CSS_PATH = ROOT / "web" / "font.css"
 
 REQUIRED_CODEPOINTS = [
     *range(0x0041, 0x005B),           # A-Z
@@ -158,6 +160,25 @@ def verify_prose_face() -> str:
     return f"{manifest['family']} ({manifest['source']}, {len(expected)} WOFF2 files verified)"
 
 
+def verify_css_ranges() -> str:
+    """Check that each unicode-range in web/font.css equals the range its font was built with."""
+    css = re.sub(r"/\*.*?\*/", "", FONT_CSS_PATH.read_text(encoding="utf-8"), flags=re.S)
+    in_css = []
+    for block in re.findall(r"@font-face\s*\{([^}]*)\}", css):
+        url = re.search(r"url\(['\"]?([^'\")]+)", block)
+        unicode_range = re.search(r"unicode-range:([^;]*)", block)
+        if url and unicode_range:
+            in_css.append((url[1].rsplit("/", 1)[-1], " ".join(unicode_range[1].split())))
+    built = [
+        (entry["file"], entry["unicodeRange"])
+        for face_dir in (SANS_DIR, PROSE_DIR)
+        for entry in json.loads((face_dir / "manifest.json").read_text(encoding="utf-8"))["files"]
+    ]
+    if sorted(in_css) != sorted(built):
+        raise ValueError(f"web/font.css unicode-range differs from the font manifests: {sorted(set(in_css) ^ set(built))}")
+    return f"web/font.css ({len(in_css)} unicode ranges match the font manifests)"
+
+
 def build_font_report() -> dict:
     ttf_bytes = TTF_PATH.read_bytes()
     woff2_bytes = WOFF2_PATH.read_bytes()
@@ -230,6 +251,7 @@ def main() -> int:
 
     print(f"PASS: {verify_sans_face()}")
     print(f"PASS: {verify_prose_face()}")
+    print(f"PASS: {verify_css_ranges()}")
     print(
         f"PASS: Shelfwake Title ({report['version']}, {report['codepointCount']} codepoints, "
         f"{report['glyphCount']} glyphs, TTF + WOFF2 verified)"

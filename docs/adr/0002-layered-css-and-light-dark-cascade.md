@@ -4,6 +4,8 @@
 
 Accepted (2026-12-10)
 
+- **Note:** In v0.3.0, flat card shadows changed from `box-shadow: none` to `0 0 #0000` so Tailwind ring shadows keep composing.
+
 ## Context
 
 In `v0.1.0`, `web/shelfwake.css` emitted 8 unlayered palette blocks totaling 17.8 KB for 23 roles. Because it lacked `@layer` isolation, component styles risked clashing with Tailwind v4 utilities, and nested dark-inside-light surface overrides failed when outer and inner specificity matched in the wrong source order. It also lacked an explicit `[data-contrast="more" | "normal" | "system"]` DOM attribute toggle.

@@ -4,7 +4,7 @@
     "package": "@greglum/kurofoam",
     "swiftModule": "Kurofoam",
     "rustCrate": "kurofoam-tokens",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "prefix": "kf",
     "displayFont": "Kurofoam Sans"
   },
@@ -64,61 +64,109 @@
     "oceanic": {
       "light": {
         "minTextContrastWcag": 5.43,
-        "minControlContrastWcag": 3.71,
+        "minControlContrastWcag": 3.55,
         "apcaBodyOnSurface": 100.7,
         "apcaMutedOnSurface": 83,
-        "apcaPrimaryButton": -88.1
+        "apcaPrimaryButton": -88.1,
+        "minChartSeparation": {
+          "normal": 18.7,
+          "protan": 11.6,
+          "deutan": 11.4,
+          "tritan": 10.8
+        }
       },
       "dark": {
         "minTextContrastWcag": 6.2,
-        "minControlContrastWcag": 4.21,
+        "minControlContrastWcag": 4.11,
         "apcaBodyOnSurface": -97.4,
         "apcaMutedOnSurface": -64.1,
-        "apcaPrimaryButton": 67.5
+        "apcaPrimaryButton": 67.5,
+        "minChartSeparation": {
+          "normal": 15.6,
+          "protan": 8.9,
+          "deutan": 9,
+          "tritan": 9.4
+        }
       },
       "lightHighContrast": {
         "minTextContrastWcag": 7.33,
         "minControlContrastWcag": 5.04,
         "apcaBodyOnSurface": 105,
         "apcaMutedOnSurface": 95.5,
-        "apcaPrimaryButton": -97.3
+        "apcaPrimaryButton": -97.3,
+        "minChartSeparation": {
+          "normal": 17.4,
+          "protan": 11.1,
+          "deutan": 11.1,
+          "tritan": 11.4
+        }
       },
       "darkHighContrast": {
         "minTextContrastWcag": 8.32,
-        "minControlContrastWcag": 6.53,
+        "minControlContrastWcag": 5.82,
         "apcaBodyOnSurface": -103.6,
         "apcaMutedOnSurface": -81.7,
-        "apcaPrimaryButton": 82.3
+        "apcaPrimaryButton": 82.3,
+        "minChartSeparation": {
+          "normal": 18.6,
+          "protan": 12.9,
+          "deutan": 11.8,
+          "tritan": 11.5
+        }
       }
     },
     "slate": {
       "light": {
         "minTextContrastWcag": 5.37,
-        "minControlContrastWcag": 3.64,
+        "minControlContrastWcag": 3.41,
         "apcaBodyOnSurface": 102.6,
         "apcaMutedOnSurface": 85.2,
-        "apcaPrimaryButton": -92.3
+        "apcaPrimaryButton": -92.3,
+        "minChartSeparation": {
+          "normal": 18.7,
+          "protan": 11.6,
+          "deutan": 11.4,
+          "tritan": 10.8
+        }
       },
       "dark": {
         "minTextContrastWcag": 5.85,
-        "minControlContrastWcag": 4.23,
+        "minControlContrastWcag": 3.85,
         "apcaBodyOnSurface": -92.7,
         "apcaMutedOnSurface": -60.5,
-        "apcaPrimaryButton": 71.2
+        "apcaPrimaryButton": 71.2,
+        "minChartSeparation": {
+          "normal": 15.6,
+          "protan": 8.9,
+          "deutan": 9,
+          "tritan": 9.4
+        }
       },
       "lightHighContrast": {
         "minTextContrastWcag": 7.24,
         "minControlContrastWcag": 5.07,
         "apcaBodyOnSurface": 105.1,
         "apcaMutedOnSurface": 94.1,
-        "apcaPrimaryButton": -97
+        "apcaPrimaryButton": -97,
+        "minChartSeparation": {
+          "normal": 17.4,
+          "protan": 11.1,
+          "deutan": 11.1,
+          "tritan": 11.4
+        }
       },
       "darkHighContrast": {
         "minTextContrastWcag": 7.8,
-        "minControlContrastWcag": 6.02,
+        "minControlContrastWcag": 5.54,
         "apcaBodyOnSurface": -101.5,
         "apcaMutedOnSurface": -78.8,
-        "apcaPrimaryButton": 84.4
+        "apcaPrimaryButton": 84.4,
+        "minChartSeparation": {
+          "normal": 18.6,
+          "protan": 12.9,
+          "deutan": 11.8,
+          "tritan": 11.5
+        }
       }
     }
   },
@@ -128,7 +176,7 @@
       "package": "@greglum/kurofoam",
       "swiftModule": "Kurofoam",
       "rustCrate": "kurofoam-tokens",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "prefix": "kf",
       "displayFont": "Kurofoam Sans"
     },
@@ -319,11 +367,11 @@
           "warm": "#904311",
           "warmForeground": "#ffffff",
           "warmSubtle": "#f3dfd0",
-          "chart1": "#176359",
-          "chart2": "#285779",
-          "chart3": "#7f4900",
-          "chart4": "#563eb0",
-          "chart5": "#904311"
+          "chart1": "#158f7e",
+          "chart2": "#185486",
+          "chart3": "#b17511",
+          "chart4": "#8b70ca",
+          "chart5": "#80382b"
         },
         "dark": {
           "background": "#091518",
@@ -361,11 +409,11 @@
           "warm": "#e3a06c",
           "warmForeground": "#1f1006",
           "warmSubtle": "#34271e",
-          "chart1": "#80cebc",
-          "chart2": "#9fc4e0",
-          "chart3": "#f2c15a",
-          "chart4": "#c6b5ff",
-          "chart5": "#e3a06c"
+          "chart1": "#3bb28e",
+          "chart2": "#3b87b5",
+          "chart3": "#bb9a20",
+          "chart4": "#a38aec",
+          "chart5": "#c8624f"
         },
         "lightHighContrast": {
           "background": "#faf8f2",
@@ -403,11 +451,11 @@
           "warm": "#763202",
           "warmForeground": "#ffffff",
           "warmSubtle": "#f7e8dd",
-          "chart1": "#0d4a42",
-          "chart2": "#1a4261",
-          "chart3": "#663900",
-          "chart4": "#3f2796",
-          "chart5": "#763202"
+          "chart1": "#075449",
+          "chart2": "#2268b1",
+          "chart3": "#875e0f",
+          "chart4": "#301d70",
+          "chart5": "#501a09"
         },
         "darkHighContrast": {
           "background": "#040b0d",
@@ -445,11 +493,11 @@
           "warm": "#f0b283",
           "warmForeground": "#140902",
           "warmSubtle": "#261d16",
-          "chart1": "#9ee5d5",
-          "chart2": "#b8daf5",
-          "chart3": "#ffd578",
-          "chart4": "#dad0ff",
-          "chart5": "#f0b283"
+          "chart1": "#7efce5",
+          "chart2": "#369dd7",
+          "chart3": "#edc461",
+          "chart4": "#c0befc",
+          "chart5": "#be877c"
         }
       },
       "slate": {
@@ -489,11 +537,11 @@
           "warm": "#8a3d07",
           "warmForeground": "#ffffff",
           "warmSubtle": "#f3dfd0",
-          "chart1": "#005a53",
-          "chart2": "#175183",
-          "chart3": "#784400",
-          "chart4": "#5941b2",
-          "chart5": "#8a3d07"
+          "chart1": "#158f7e",
+          "chart2": "#185486",
+          "chart3": "#b17511",
+          "chart4": "#8b70ca",
+          "chart5": "#80382b"
         },
         "dark": {
           "background": "#131b20",
@@ -531,11 +579,11 @@
           "warm": "#e7a36f",
           "warmForeground": "#1f1006",
           "warmSubtle": "#34271e",
-          "chart1": "#6cd6cc",
-          "chart2": "#98cdf5",
-          "chart3": "#f5c451",
-          "chart4": "#cbbaff",
-          "chart5": "#e7a36f"
+          "chart1": "#3bb28e",
+          "chart2": "#3b87b5",
+          "chart3": "#bb9a20",
+          "chart4": "#a38aec",
+          "chart5": "#c8624f"
         },
         "lightHighContrast": {
           "background": "#f2f5f7",
@@ -573,11 +621,11 @@
           "warm": "#743101",
           "warmForeground": "#ffffff",
           "warmSubtle": "#f7e8dd",
-          "chart1": "#004b46",
-          "chart2": "#114370",
-          "chart3": "#663800",
-          "chart4": "#422999",
-          "chart5": "#743101"
+          "chart1": "#075449",
+          "chart2": "#2268b1",
+          "chart3": "#875e0f",
+          "chart4": "#301d70",
+          "chart5": "#501a09"
         },
         "darkHighContrast": {
           "background": "#0b1115",
@@ -615,11 +663,11 @@
           "warm": "#f3b586",
           "warmForeground": "#140902",
           "warmSubtle": "#261d16",
-          "chart1": "#96eae2",
-          "chart2": "#b5dfff",
-          "chart3": "#ffd573",
-          "chart4": "#dfd4ff",
-          "chart5": "#f3b586"
+          "chart1": "#7efce5",
+          "chart2": "#369dd7",
+          "chart3": "#edc461",
+          "chart4": "#c0befc",
+          "chart5": "#be877c"
         }
       }
     }

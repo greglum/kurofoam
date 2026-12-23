@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import test from 'node:test'
+import { buildDocsOutputs } from '../scripts/emit-docs.mjs'
+import { ROLES, assertExactKeys } from '../scripts/lib/model.mjs'
 import { validateSource } from '../scripts/lib/validate.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -60,6 +63,13 @@ test('validateSource rejects failing visualization chart contrast', () => {
   assert.throws(() => validateSource(s), /chart5/)
 })
 
+test('validateSource rejects chart series that color-blind readers cannot tell apart', () => {
+  const s = cloneSource()
+  s.surfaces.oceanic.light.chart3 = s.surfaces.oceanic.light.warning
+  s.surfaces.oceanic.light.chart5 = s.surfaces.oceanic.light.warm
+  assert.throws(() => validateSource(s), /chart3 and chart5 are .* apart/)
+})
+
 test('validateSource rejects invalid cubic-bezier motion curve', () => {
   const s = cloneSource()
   s.motion.easeCalm = [0.22, 1]
@@ -102,4 +112,59 @@ test('validateSource rejects missing scale keys, wrong types, u16 overflows, and
   const zeroFont = cloneSource()
   zeroFont.density.comfortable.fontSizeBodyPx = 0
   assert.throws(() => validateSource(zeroFont), /density\.comfortable\.fontSizeBodyPx/)
+})
+
+test('validateSource rejects unknown keys in every object the emitters iterate', () => {
+  const plant = (path) => {
+    const s = cloneSource()
+    path.reduce((node, key) => node[key], s).extra = 1
+    return s
+  }
+  const paths = [
+    [[], /Token source keys do not match.*unknown or repeated: \[extra\]/],
+    [['meta'], /meta keys/],
+    [['space'], /space keys/],
+    [['radius'], /radius keys/],
+    [['border'], /border keys/],
+    [['density'], /density keys/],
+    [['density', 'compact'], /density\.compact keys/],
+    [['typography'], /typography keys/],
+    [['typography', 'weights'], /typography\.weights keys/],
+    [['typography', 'scale'], /typography\.scale keys/],
+    [['typography', 'scale', 'md'], /typography\.scale\.md keys/],
+    [['motion'], /motion keys/],
+    [['elevation', 'dark'], /elevation\.dark keys/],
+    [['breakpoints'], /breakpoints keys/],
+    [['zIndex'], /zIndex keys/],
+    [['surfaces'], /surfaces keys/],
+    [['surfaces', 'slate'], /surfaces\.slate keys/],
+    [['surfaces', 'slate', 'dark'], /slate\.dark keys/],
+  ]
+  for (const [path, message] of paths) assert.throws(() => validateSource(plant(path)), message)
+
+  const missingMeta = cloneSource()
+  delete missingMeta.meta.rustCrate
+  assert.throws(() => validateSource(missingMeta), /meta\.rustCrate/)
+
+  const noTracking = cloneSource()
+  delete noTracking.typography.scale.md.letterSpacingEm
+  assert.doesNotThrow(() => validateSource(noTracking))
+})
+
+test('assertExactKeys rejects a role table that misses, invents, or repeats a role', () => {
+  assert.doesNotThrow(() => assertExactKeys([...ROLES].reverse(), ROLES, 'table'))
+  assert.throws(() => assertExactKeys(ROLES.slice(1), ROLES, 'table'), /table keys do not match \(missing: \[background\];/)
+  assert.throws(() => assertExactKeys([...ROLES, 'glow'], ROLES, 'table'), /unknown or repeated: \[glow\]/)
+  assert.throws(() => assertExactKeys([...ROLES, 'ring'], ROLES, 'table'), /unknown or repeated: \[ring\]/)
+})
+
+test('buildDocsOutputs fails loudly when DESIGN.md or its color-table markers are missing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kurofoam-docs-'))
+  try {
+    assert.throws(() => buildDocsOutputs(BASE_SOURCE, dir), /ENOENT.*DESIGN\.md/)
+    writeFileSync(join(dir, 'DESIGN.md'), '# Design\n<!-- generated:color-table:start -->\n')
+    assert.throws(() => buildDocsOutputs(BASE_SOURCE, dir), /DESIGN\.md must contain .*start --> \(found\).*end --> \(missing\)/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

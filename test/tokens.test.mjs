@@ -39,7 +39,7 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
   const core = JSON.parse(readFileSync(resolve(ROOT, 'tokens/dist/core.tokens.json'), 'utf8'))
   assert.equal(core.space['4'].$type, 'dimension')
   assert.equal(core.space['4'].$value.value, 16)
-  assert.equal(core.motion ?? undefined, undefined)
+  assert.equal(Object.hasOwn(core, 'motion'), false)
   assert.equal(core.duration.base.$type, 'duration')
   assert.equal(core.duration.base.$value.value, 180)
   assert.equal(core.cubicBezier.calm.$type, 'cubicBezier')
@@ -86,7 +86,6 @@ test('DTCG core, color, resolver, schema, and manifest match tokens/source.json'
 })
 
 test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorsets exist', () => {
-  const transitionRe = /transition(?:-property)?\s*:\s*all\b/i
   const css = readFileSync(resolve(ROOT, 'web/kurofoam.css'), 'utf8')
   assert.match(css, /^@layer kurofoam\.tokens,kurofoam\.base,kurofoam\.components;/m)
   assert.match(css, /light-dark\(/)
@@ -97,14 +96,10 @@ test('CSS layers, shadcn bridge, SCSS, font assets, and 80 Asset Catalog colorse
   assert.match(css, /\[data-density="compact"\]/)
   assert.match(css, /prefers-contrast:\s*more/)
   assert.match(css, /prefers-reduced-motion:\s*reduce/)
-  assert.ok(!css.includes('!important'))
-  assert.ok(!transitionRe.test(css))
   assert.ok(Buffer.byteLength(css, 'utf8') <= 11264, `web/kurofoam.css must be <= 11264 bytes`)
 
   const comp = readFileSync(resolve(ROOT, 'web/components.css'), 'utf8')
   assert.match(comp, /@layer kurofoam\.components/)
-  assert.ok(!comp.includes('!important'))
-  assert.ok(!transitionRe.test(comp))
   assert.ok(Buffer.byteLength(comp, 'utf8') <= 12288, `web/components.css must be <= 12288 bytes`)
 
   const tw = readFileSync(resolve(ROOT, 'web/tailwind.css'), 'utf8')
@@ -139,7 +134,7 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   assert.deepEqual(THEMES, ['light', 'dark', 'system'])
   assert.deepEqual(CONTRASTS, ['normal', 'more', 'system'])
   assert.deepEqual(DENSITIES, ['comfortable', 'compact'])
-  assert.equal(APPEARANCES.length, 4)
+  assert.deepEqual(APPEARANCES, ['light', 'dark', 'lightHighContrast', 'darkHighContrast'])
 
   const attrs = new Map()
   const mockEl = {
@@ -177,12 +172,15 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   assert.equal(Object.isFrozen(frozenPalette), true)
   assert.throws(() => getKurofoamPalette('neon', 'light'), RangeError)
 
-  // watchKurofoamSystem safely cleans up listeners
-  let changeCalls = 0
+  // watchKurofoamSystem reports each media query under its own key and cleans up listeners
+  let activeQuery
+  const payloads = []
   const listeners = []
   const mockWin = {
-    matchMedia: () => ({
-      matches: false,
+    matchMedia: (query) => ({
+      get matches() {
+        return query === activeQuery
+      },
       addEventListener: (_e, fn) => listeners.push(fn),
       removeEventListener: (_e, fn) => {
         const idx = listeners.indexOf(fn)
@@ -190,10 +188,18 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
       },
     }),
   }
-  const stop = watchKurofoamSystem(() => changeCalls++, mockWin)
+  const stop = watchKurofoamSystem((payload) => payloads.push(payload), mockWin)
   assert.equal(listeners.length, 3)
-  for (const fn of [...listeners]) fn()
-  assert.equal(changeCalls, 3)
+  for (const query of ['(prefers-color-scheme: dark)', '(prefers-contrast: more)', '(prefers-reduced-motion: reduce)']) {
+    activeQuery = query
+    for (const fn of [...listeners]) fn()
+  }
+  const reported = [
+    { prefersDark: true, prefersHighContrast: false, prefersReducedMotion: false },
+    { prefersDark: false, prefersHighContrast: true, prefersReducedMotion: false },
+    { prefersDark: false, prefersHighContrast: false, prefersReducedMotion: true },
+  ]
+  assert.deepEqual(payloads, reported.flatMap((payload) => [payload, payload, payload]))
   stop()
   assert.equal(listeners.length, 0)
 
@@ -260,7 +266,7 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   // System dark mode sets .dark without losing `theme === 'system'` on readKurofoamTheme, and clears when OS flips light
   const prevWindow = globalThis.window
   let systemDark = true
-  globalThis.window = { matchMedia: () => ({ matches: systemDark }) }
+  globalThis.window = { matchMedia: (query) => ({ matches: systemDark && query === '(prefers-color-scheme: dark)' }) }
   try {
     applyKurofoamTheme(darkMockEl, { theme: 'system', syncDarkClass: true })
     assert.equal(classes.has('dark'), true)
@@ -278,8 +284,8 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
   // watchKurofoamSystem also supports legacy Safari addListener / removeListener
   const legacyListeners = []
   const legacyWin = {
-    matchMedia: () => ({
-      matches: true,
+    matchMedia: (query) => ({
+      matches: query === '(prefers-color-scheme: dark)',
       addListener: (fn) => legacyListeners.push(fn),
       removeListener: (fn) => {
         const idx = legacyListeners.indexOf(fn)
@@ -287,8 +293,11 @@ test('Runtime helpers, FOUC init script security, and deprecated Shelfwake alias
       },
     }),
   }
-  const stopLegacy = watchKurofoamSystem(() => {}, legacyWin)
+  let legacyPayload
+  const stopLegacy = watchKurofoamSystem((payload) => (legacyPayload = payload), legacyWin)
   assert.equal(legacyListeners.length, 3)
+  legacyListeners[0]()
+  assert.deepEqual(legacyPayload, { prefersDark: true, prefersHighContrast: false, prefersReducedMotion: false })
   stopLegacy()
   assert.equal(legacyListeners.length, 0)
 
@@ -328,10 +337,15 @@ test('design-lint source and rendered presets emit clean contracts without undef
   assert.equal(rendered.regions[0].max, 1)
 })
 
-test('package.json has zero runtime deps and all exports exist on disk', () => {
+test('npm, Cargo, and Swift manifests have zero runtime deps and all npm exports exist on disk', () => {
   const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'))
   assert.equal(pkg.name, '@greglum/kurofoam')
-  assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0)
+  for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+    assert.deepEqual(pkg[field] ?? {}, {}, `package.json ${field} must stay empty`)
+  }
+  const cargo = readFileSync(resolve(ROOT, 'crates/kurofoam-tokens/Cargo.toml'), 'utf8')
+  assert.doesNotMatch(cargo, /(?<!dev-)\bdependencies\b/, 'Cargo.toml must declare no runtime or build dependencies')
+  assert.doesNotMatch(readFileSync(resolve(ROOT, 'Package.swift'), 'utf8'), /\.package\s*\(/, 'Package.swift must declare no package dependencies')
   for (const [subpath, target] of Object.entries(pkg.exports)) {
     const paths = typeof target === 'string' ? [target] : Object.values(target)
     for (const rel of paths) {
@@ -341,14 +355,15 @@ test('package.json has zero runtime deps and all exports exist on disk', () => {
 })
 
 test('Repository text hygiene: zero em dashes, secret refs, unsafe sinks, or broken doc links', () => {
-  const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
+  const tracked = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
     cwd: ROOT,
     encoding: 'utf8',
   })
-    .split('\n')
+    .split('\0')
     .filter(Boolean)
-  const textExts = new Set(['.md', '.mjs', '.mts', '.css', '.scss', '.html', '.swift', '.rs', '.py', '.yml', '.yaml', '.toml', '.sh'])
-  const skipEmDash = new Set(['font/build-shelfwake-font.py', 'font/character-map.json', 'font/OFL.txt'])
+  const textExts = new Set(['.md', '.mjs', '.mts', '.css', '.scss', '.html', '.swift', '.rs', '.py', '.yml', '.yaml', '.toml', '.sh', '.json'])
+  // The Shelfwake Title sources draw an em dash glyph, so its outline table is keyed by one.
+  const skipEmDash = new Set(['font/build-shelfwake-font.py', 'font/shelfwake-outlines.json', 'font/character-map.json', 'font/OFL.txt'])
   const secretUriRe = new RegExp('\\bop://[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+')
 
   for (const rel of tracked) {

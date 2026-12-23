@@ -31,7 +31,7 @@
         align-items: flex-end;
         gap: 16px;
         padding-bottom: 18px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: var(--kf-border-hairline) solid var(--border);
       }
       .eyebrow {
         font-size: 12px;
@@ -64,7 +64,7 @@
         padding: 3px;
         border-radius: var(--kf-radius-md);
         background: var(--panel);
-        border: 1px solid var(--border);
+        border: var(--kf-border-hairline) solid var(--border);
         gap: 2px;
       }
       .seg button {
@@ -114,7 +114,7 @@
       }
       .swatch-card {
         background: var(--surface);
-        border: 1px solid var(--border);
+        border: var(--kf-border-hairline) solid var(--border);
         border-radius: var(--kf-radius-md);
         padding: 8px;
         display: flex;
@@ -124,7 +124,7 @@
       .swatch-chip {
         height: 40px;
         border-radius: var(--kf-radius-sm);
-        border: 1px solid var(--border);
+        border: var(--kf-border-hairline) solid var(--border);
       }
       .swatch-title {
         font-size: 12.5px;
@@ -137,7 +137,7 @@
       .nested-box {
         background: var(--background);
         color: var(--foreground);
-        border: 1px solid var(--border);
+        border: var(--kf-border-hairline) solid var(--border);
         border-radius: var(--kf-radius-lg);
         padding: 16px;
       }
@@ -165,7 +165,7 @@
     <div class="wrap">
       <header class="head">
         <div>
-          <div class="eyebrow">Kurofoam Design System v0.4.0</div>
+          <div class="eyebrow">Design system specimen</div>
           <h1 class="kf-display">Kurofoam</h1>
           <p class="lead kf-prose">
             Coastal surfaces, layered CSS tokens, and WCAG AA and AAA checks across Web, SwiftUI, and Rust. UI and display set in Kurofoam Sans; prose in Kurofoam Text with the <span id="prose-okina">ʻ</span>okina and kahakō of Hawaiʻi and Haleakalā.
@@ -226,7 +226,7 @@
               <div class="stack">
                 <label class="kf-label">
                   Weekly target
-                  <input class="kf-field" id="field-valid" type="text" value="Ship Kurofoam tokens v0.4.0" />
+                  <input class="kf-field" id="field-valid" type="text" value="Ship Kurofoam tokens" />
                 </label>
                 <div class="stack">
                   <label class="kf-label">
@@ -255,8 +255,8 @@
               <div class="kf-empty">No archived releases match this filter.</div>
             </div>
 
-            <div class="kf-card table-wrap">
-              <h3>Cross-Stack Targets</h3>
+            <div class="kf-card table-wrap" tabindex="0" role="region" aria-labelledby="targets-title">
+              <h3 id="targets-title">Cross-Stack Targets</h3>
               <table class="kf-table">
                 <thead>
                   <tr>

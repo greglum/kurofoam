@@ -2,7 +2,39 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [0.6.0] - 2026-12-23
+
+### Added
+- An agent guide in `skills/kurofoam/`: a short workflow and rules, with web, SwiftUI, and token references. It is generated from `agents/usage.json` and the shipped code, and the build fails if they disagree ([ADR 0007](docs/adr/0007-agent-guide-and-source-check.md)).
+- `kurofoam check <paths>`, which reports raw colors, unknown `kf-` classes and tokens, retired names, and ruled-out styling.
+- `@greglum/kurofoam/patterns.css`: page layout, type, navigation, segmented control, menu, checkbox, progress, and fact list classes.
+- `specimen/patterns.html`, a full screen with no custom CSS, checked in headless Chromium.
+- A build check that keeps chart series apart in normal and simulated color-blind vision. `manifest.json` records the measured minimum.
+- [ADR 0008](docs/adr/0008-one-brand-no-app-palettes.md): an app cannot load its own palette into Kurofoam yet, and when to revisit that.
+
+### Changed
+- **Chart colors changed in every appearance.** `chart1` to `chart5` are now a separate categorical palette and no longer equal `primary`, `accent`, `warning`, `ai`, and `warm` ([ADR 0006](docs/adr/0006-categorical-chart-palette.md)).
+- **SwiftUI buttons have a minimum height.** `KurofoamButtonStyle` is now at least `controlHeight` tall on macOS (36 points comfortable, 32 compact) and at least 44 points on iOS, matching the web button and the touch target rule in `DESIGN.md`. Buttons with a one-line label get taller. A label taller than the minimum is not affected.
+- Rust `ColorToken::new` panics when `hex` is above `0x00FF_FFFF`, which is a compile error in a `const` context. It used to drop the top byte from `rgb` and keep it in `hex`.
+- `DESIGN.md` is shorter and follows the DESIGN.md format's section order. The README covers setup and agent use.
+- The npm package no longer includes `CHANGELOG.md`, `tokens/source.json`, or `tokens/schema.json`. None had a public export. `@greglum/kurofoam/tokens` still has every value.
+
+### Deprecated
+- The Shelfwake names will be removed in 1.0.0: the `Shelfwake` Swift product, `.sw-*` classes, `--sw-*` variables, `compat/shelfwake.css`, `data-shelfwake-theme`, and the deprecated JavaScript aliases. They stay in every 0.x release. The Shelfwake Title font keeps its name. Whether it stays in the package after 1.0.0 is not decided.
+
+### Fixed
+- `.kf-table` row headers (`th scope="row"`) use body size and full ink instead of the column header style.
+- The `hidden` attribute now hides elements with `kf-` or `sw-` classes, and a closed `dialog` or popover with a `kf-` class stays hidden. Their `display` rules used to win.
+- `.kf-skeleton` keeps an outline in forced colors mode, where its fill is not painted.
+- `applyKurofoamTheme` checks every option before it changes the element, so an unsupported value no longer leaves it half updated.
+- `applyKurofoamTheme` with `syncDarkClass` no longer adds `.dark` from the OS setting to a nested element that has no theme of its own. Clearing `theme` on a nested element removes `.dark`.
+- `readKurofoamTheme` reports the theme the stylesheet applies when an element carries more than one theme attribute or class. Dark wins over light, and an empty or unknown value is skipped.
+- `kurofoamDesignLintPreset` adds the dialog footer region only when `button` is set. With `buttons` alone it named actions that had no contract.
+- A quiet `KurofoamButtonStyle` button takes clicks and taps anywhere inside its shape, not only on its label.
+- With Increase Contrast on, a quiet `KurofoamButtonStyle` button draws a `borderStrong` edge, as the web button does.
+- `kf-dialog` counts its padding in its width, so it keeps a 16px margin on narrow screens and is 560px wide at most instead of 594px.
+- Setup guides pinned `v0.4.0`, a tag that was never published. They now pin the current release.
+- `LICENSE` names all three bundled fonts.
 
 ## [0.5.0] - 2026-12-19
 

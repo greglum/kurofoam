@@ -1,10 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { ROLES, assertExactKeys } from './lib/model.mjs'
 
 const START_MARKER = '<!-- generated:color-table:start -->'
 const END_MARKER = '<!-- generated:color-table:end -->'
 
-const DOC_ROLES = [
+export const DOC_ROLES = [
   ['background', 'Canvas background'],
   ['panel', 'Sidebars, shelves, chrome'],
   ['surface', 'Cards, inputs, list containers'],
@@ -24,7 +26,7 @@ const DOC_ROLES = [
   ['ring', 'Keyboard focus ring'],
   ['success', 'Verified pass states'],
   ['successForeground', 'Text and icons on solid success fills'],
-  ['warning', 'Overruns, carry counts, cautions'],
+  ['warning', 'Late items, overruns, cautions'],
   ['warningForeground', 'Text and icons on solid warning fills'],
   ['danger', 'Errors, destructive actions, live recording'],
   ['dangerHover', 'Hover fill for danger controls'],
@@ -40,12 +42,13 @@ const DOC_ROLES = [
   ['warm', 'Editorial highlights, story markers, selected content'],
   ['warmForeground', 'Text and icons on solid warm fills'],
   ['warmSubtle', 'Sunrise tint for editorial highlights'],
-  ['chart1', 'Primary visualization series'],
-  ['chart2', 'Secondary visualization series'],
-  ['chart3', 'Warning visualization series'],
-  ['chart4', 'Agent-attributed visualization series'],
-  ['chart5', 'Warm visualization series (mirrors warm)'],
+  ['chart1', 'Categorical series 1, sea teal'],
+  ['chart2', 'Categorical series 2, deep blue'],
+  ['chart3', 'Categorical series 3, ochre'],
+  ['chart4', 'Categorical series 4, violet'],
+  ['chart5', 'Categorical series 5, clay'],
 ]
+assertExactKeys(DOC_ROLES.map(([role]) => role), ROLES, 'DOC_ROLES')
 
 export function renderColorTable(source) {
   const o = source.surfaces.oceanic
@@ -62,18 +65,16 @@ export function renderColorTable(source) {
   return lines.join('\n')
 }
 
-export function buildDocsOutputs(root, source) {
-  const files = new Map()
-  const designPath = resolve(root, 'DESIGN.md')
-  if (!existsSync(designPath)) return files
-  const existing = readFileSync(designPath, 'utf8')
+export function buildDocsOutputs(source, root) {
+  const existing = readFileSync(resolve(root, 'DESIGN.md'), 'utf8')
   const startIdx = existing.indexOf(START_MARKER)
   const endIdx = existing.indexOf(END_MARKER)
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return files
-
+  const state = (idx) => (idx === -1 ? 'missing' : 'found')
+  assert.ok(
+    startIdx !== -1 && endIdx > startIdx,
+    `DESIGN.md must contain ${START_MARKER} (${state(startIdx)}) followed by ${END_MARKER} (${state(endIdx)})`,
+  )
   const before = existing.slice(0, startIdx + START_MARKER.length)
   const after = existing.slice(endIdx)
-  const updated = `${before}\n\n${renderColorTable(source)}\n\n${after}`
-  files.set('DESIGN.md', updated)
-  return files
+  return new Map([['DESIGN.md', `${before}\n\n${renderColorTable(source)}\n\n${after}`]])
 }
