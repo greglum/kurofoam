@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Note: Files under `font/` (the Shelfwake Title typeface and source outlines) are
-licensed separately under the SIL Open Font License 1.1; see `font/OFL.txt`.
+Note: Files under `font/` (Kurofoam Sans, Kurofoam Text, and Shelfwake Title) are
+licensed separately under the SIL Open Font License 1.1; see `font/OFL.txt`,
+`font/kurofoam-sans/OFL.txt`, and `font/kurofoam-text/OFL.txt`.

@@ -1,41 +1,40 @@
 # Kurofoam Design System
 
-Kurofoam is an enterprise portable coastal design system for Web, React, Tailwind CSS v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI (macOS and iOS). Every color token, DTCG export, CSS rule, Tailwind bridge, shadcn bridge, SCSS map, TypeScript declaration, Swift dynamic palette, Xcode Asset Catalog, and `no_std` Rust constant compiles from [tokens/source.json](tokens/source.json). Semantic token pairs pass automated WCAG 2.2 AA (4.5:1 text, 3:1 controls and charts) in Light and Dark modes plus AAA High Contrast (7:1 text, 4.5:1 controls and charts) in both increased-contrast variants, with advisory APCA Lc values emitted in [tokens/dist/manifest.json](tokens/dist/manifest.json).
+## Overview
 
-## One-Sentence Brief and Chrome Restraint
+Kurofoam is coastal light, engineered: calm surfaces, clear hierarchy, and color that always means something. One source, [tokens/source.json](tokens/source.json), compiles to web, SwiftUI, and Rust.
 
-- Open each consuming app's `DESIGN.md` with one factual sentence that only that app can say. Name its register (`editorial`, `dense-workbench`, or `native-utility`) and the design defaults it rejects.
-- Use badges and pills only for states that need human action (`carry`, `over`, `error`) or interactive filters. Render durations, counts, timestamps, and shortcut hints as muted text with tabular numerals (`.kf-num` / `.kurofoamMonospacedDigits()`).
-- Ban tracked ALL-CAPS eyebrow kickers, decorative arrows glued into button labels, dashboard openers with four equally weighted KPIs, decorative side-border accents (`border-left: 3px`), nested cards (`.kf-card .kf-card`), and card hover-lift transforms.
-- Reserve `ai` violet (`#563eb0` / `#c6b5ff`) strictly for auditing machine-authored mutations, such as MCP edits or Ask approvals. Keep generic assistant chrome neutral.
-- Keep geometry disciplined per surface: one control radius (`8px` / `4px`), one tile radius (`--kf-tile-radius`: `8px` on `slate`, `12px` on `oceanic`), one card radius (`12px` on `slate` workbenches, `20px` on `oceanic` or native cards, `28px` for editorial cards), and `9999px` for pills. Keep `slate` cards flat with `1px solid var(--border)` (`0` shadow on standard or elevated cards); reserve shadows on `slate` solely for floating popovers, drawers, and dialogs (`.kf-floating`).
-- Keep workbench navigation sidebars quiet (`~232px` wide, hairline `--border`, `panel` ground, zero active-tab left accent bars) and start primary tables, boards, or timelines promptly above the fold without tall multi-row KPI openers. Give primary identifier columns spare table width, make pinned horizontal grids visibly scrollable, and stack multi-lane boards to one lane on narrow viewports.
-- Use `--kf-subtle-control-border` (`transparent` in normal contrast, `var(--border-strong)` in high contrast) on soft secondary controls so high-contrast boundaries stay sharp without adding visual noise in default mode.
-- Use `danger` or an app-verified WCAG AA contrast pair for live recording indicators. Verify AAA in high-contrast appearances.
+This file holds the visual contract. Agents building a screen should start with [skills/kurofoam/SKILL.md](skills/kurofoam/SKILL.md), which has the class list, the Swift API, and a check command. A consuming app's own `DESIGN.md` wins over this one. Open it with one factual sentence only that app can say, name its register (`editorial`, `dense-workbench`, or `native-utility`), and list the defaults it rejects.
 
-## Point of View: Coastal Light, Engineered
+| Surface | Character | Use for | Set with |
+| --- | --- | --- | --- |
+| `oceanic` (default) | Warm paper, sea-glass tints, deep blue-green dark | Editorial sites, journals, portfolios, calm consumer tools | `data-surface="oceanic"`, `.kurofoamSurface(.oceanic)`, `Surface::Oceanic` |
+| `slate` | Cool blue-grey, agave teal, flat cards | Workbenches, calendars, tables, multi-pane desktop tools | `data-surface="slate"`, `.kurofoamSurface(.slate)`, `Surface::Slate` |
 
-- **Calm surfaces, clear hierarchy:** Warm-paper (`oceanic`) supports restrained card elevation in light mode only (`0` shadow in Oceanic Dark). Cool blue-grey (`slate`) keeps all cards flat with clean 1px hairlines (`borderStrong` on elevated cards).
-- **One primary action per region:** Deep teal (`primary`) owns the primary call to action. Never place multiple primary buttons inside one dialog footer or toolbar region.
-- **Semantic color discipline:**
-  - **Teal (`primary`):** primary actions, active selections, focus outlines (`ring`).
-  - **Ocean Blue (`accent`):** secondary emphasis, links, calendar blocks, informational charts (`chart2`).
-  - **Amber (`warning`):** caution states, late items, capacity overruns (`chart3`).
-  - **Red (`danger` / `destructive`):** destructive actions, failures, live recording.
-  - **Violet (`ai`):** audit cues for machine-authored mutations (`chart4`).
-  - **Warm (`warm`, sunrise clay):** editorial highlights, story markers (a dated entry, a chapter or photograph marker), and the selected item inside content (the current chapter in a reading list, the chosen stop on a story timeline) (`chart5`). Sampled from the sunrise and clay tones in Greg's photographs. Warm never marks a primary action, a link, keyboard focus, a status, or a caution: teal owns actions, control selection, and focus; blue owns links; amber owns caution. Use at most one warm cue per region, and pair it with a label or shape like every other tint.
-  - Never introduce pink, magenta, or neon glows.
-- **Color is never the sole cue:** Pair every semantic tint with a visible label, icon, or distinct geometry.
-- **Motion at specific moments:** Short `ease-calm` / `ease-out` transitions (`100ms` to `260ms`) explain user-triggered state changes and drop to `0ms` under `prefers-reduced-motion: reduce` (or Swift `accessibilityReduceMotion`).
+Set the surface explicitly instead of relying on the default. Both surfaces share role names and four appearances: `light`, `dark`, `lightHighContrast`, and `darkHighContrast`.
 
-## Two curated surfaces
+## Colors
 
-1. **`oceanic` (default):** Warm paper light (`#f7f5ed`) with pale sea-glass muted tints (`#dcebe7`) and deep coastal blue-green dark (`#091518` ground, `#112327` card). Suits editorial sites, journals, portfolios, and calm consumer tools.
-2. **`slate` (`data-surface="slate"` on web, `.kurofoamSurface(.slate)` in SwiftUI, `Surface::Slate` in Rust):** Cool blue-grey slate (`#edf1f3` light, `#131b20` dark) paired with agave teal (`#00655e` / `#6cd6cc`). Suits dense workbenches, calendars, data tables, and multi-column desktop tools.
+- **Teal (`primary`):** the primary action, the active selection, and focus (`ring`).
+- **Ocean blue (`accent`):** links, secondary emphasis, and calendar blocks. With `shadcn.css` loaded, `--accent` is retargeted to the menu hover fill (`--muted`) and `--kf-accent` keeps the blue.
+- **Green (`success`):** passed or verified.
+- **Amber (`warning`):** late items, overruns, and cautions.
+- **Red (`danger`):** failures, destructive actions, and live recording.
+- **Violet (`ai`):** machine-authored changes awaiting review. Assistant chrome stays neutral.
+- **Clay (`warm`):** editorial highlights, story markers, and the selected item inside content. At most one per region. Never an action, link, focus ring, status, or caution.
+- **`chart1` to `chart5`:** categorical series, used in order. They are separate from the status roles, so a series never reads as a warning.
 
-Both surfaces guarantee identical semantic token names and WCAG AA + AAA contrast guarantees across four appearances: `light`, `dark`, `lightHighContrast`, and `darkHighContrast`.
+Color is never the only cue. Pair it with a label, icon, or shape. Do not add pink, magenta, or neon.
 
-## Color Roles (WCAG AA + AAA Verified)
+Every build checks these limits:
+
+| Check | Light and dark | High contrast |
+| --- | --- | --- |
+| Text on every ground and fill | 4.5:1 | 7:1 |
+| Controls, focus ring, and charts | 3:1 | 4.5:1 |
+| Distance between any two chart colors (OKLab x 100) | 15 in normal vision, 8 in simulated color blindness | Same |
+
+[tokens/dist/manifest.json](tokens/dist/manifest.json) records the measured values and advisory APCA scores. WCAG 2.2 is the gate because the WCAG 3 contrast method is not settled.
 
 <!-- generated:color-table:start -->
 
@@ -60,7 +59,7 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `ring` | `#1b7167` | `#8dd8ca` | `#087e76` | `#9eece4` | Keyboard focus ring |
 | `success` | `#1c6642` | `#7dd9a8` | `#1a5d36` | `#86dfa7` | Verified pass states |
 | `successForeground` | `#f8fffc` | `#09201b` | `#ffffff` | `#0b1a12` | Text and icons on solid success fills |
-| `warning` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Overruns, carry counts, cautions |
+| `warning` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Late items, overruns, cautions |
 | `warningForeground` | `#fffdf9` | `#1c1300` | `#ffffff` | `#1a1200` | Text and icons on solid warning fills |
 | `danger` | `#9f2d28` | `#ffaaa5` | `#982119` | `#ffb0b0` | Errors, destructive actions, live recording |
 | `dangerHover` | `#8c2823` | `#ffb4b0` | `#7d1912` | `#ffb9b9` | Hover fill for danger controls |
@@ -76,30 +75,83 @@ Both surfaces guarantee identical semantic token names and WCAG AA + AAA contras
 | `warm` | `#904311` | `#e3a06c` | `#8a3d07` | `#e7a36f` | Editorial highlights, story markers, selected content |
 | `warmForeground` | `#ffffff` | `#1f1006` | `#ffffff` | `#1f1006` | Text and icons on solid warm fills |
 | `warmSubtle` | `#f3dfd0` | `#34271e` | `#f3dfd0` | `#34271e` | Sunrise tint for editorial highlights |
-| `chart1` | `#176359` | `#80cebc` | `#005a53` | `#6cd6cc` | Primary visualization series |
-| `chart2` | `#285779` | `#9fc4e0` | `#175183` | `#98cdf5` | Secondary visualization series |
-| `chart3` | `#7f4900` | `#f2c15a` | `#784400` | `#f5c451` | Warning visualization series |
-| `chart4` | `#563eb0` | `#c6b5ff` | `#5941b2` | `#cbbaff` | Agent-attributed visualization series |
-| `chart5` | `#904311` | `#e3a06c` | `#8a3d07` | `#e7a36f` | Warm visualization series (mirrors warm) |
+| `chart1` | `#158f7e` | `#3bb28e` | `#158f7e` | `#3bb28e` | Categorical series 1, sea teal |
+| `chart2` | `#185486` | `#3b87b5` | `#185486` | `#3b87b5` | Categorical series 2, deep blue |
+| `chart3` | `#b17511` | `#bb9a20` | `#b17511` | `#bb9a20` | Categorical series 3, ochre |
+| `chart4` | `#8b70ca` | `#a38aec` | `#8b70ca` | `#a38aec` | Categorical series 4, violet |
+| `chart5` | `#80382b` | `#c8624f` | `#80382b` | `#c8624f` | Categorical series 5, clay |
 
 <!-- generated:color-table:end -->
 
-## Typography, Spacing, and Density
+## Typography
 
-- **Web stacks:** [Kurofoam Sans](font/kurofoam-sans/README.md) (an Instrument Sans subset by Rodrigo Fuenzalida and Jordan Egstad, SIL OFL 1.1, WOFF2, `wdth 100`, weights 400 to 700) for UI controls, labels, tables, and default display headings (paired with Chromium-measured `'KS Fallback'` and `'KS Arial'`), [Kurofoam Text](font/kurofoam-text/README.md) (a Source Serif 4 subset, SIL OFL 1.1, WOFF2) for prose at 14px to 20px and Hawaiian copy (`U+02BB` okina and kahako vowels), and `SF Mono` / `Menlo` for code. Deprecated [Shelfwake Title](font/README.md) stays available for legacy `.sw-display` compatibility. Apply prose with `font-family: var(--kf-font-prose)` or `.kf-prose`.
-- **Apple native stacks:** `SF Pro` text styles (Kurofoam Text is web only; SwiftUI keeps system text styles) (Dynamic Type and Bold Text), `SF Pro Rounded` via `.kurofoamDisplayText()`, and `.kurofoamMonospacedDigits()`.
-- **Spacing & Radii:** 4pt base grid (`0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64`). Type scale ranges from `xs` (`12px`) through `display` (`44px`).
-- **Density (`data-density` / `KurofoamDensity`):** `comfortable` (default: `14px` body, `16px` card padding, `5px` table row padding, `7px 14px` control padding, `36px` control height, `40px` table header height, `12px` table cell vertical padding) and `compact` (`13px` body, `12px` card padding, `3px` row padding, `5px 10px` control padding, `32px` control height, `32px` table header height, `8px` table cell vertical padding). Keep coarse-pointer touch targets `>= 44px` on mobile viewports in both densities.
+- **[Kurofoam Sans](font/kurofoam-sans/README.md):** web controls, labels, tables, and headings. Weights 400 to 700.
+- **[Kurofoam Text](font/kurofoam-text/README.md):** web prose at 14px to 20px, and all Hawaiian text, because it draws the okina (`U+02BB`).
+- **SF Pro text styles:** all Apple text, so Dynamic Type and Bold Text work. Use `.kurofoamDisplayText()` for rounded titles.
+- **SF Mono or Menlo:** code.
+- **Numbers that align or change:** tabular numerals with `.kf-num` or `.kurofoamMonospacedDigits()`.
 
-## Platform Rules (Web, Apple Native, and Rust)
+The scale runs from `xs` (12px) to `display` (44px). [Shelfwake Title](font/README.md) is deprecated and only serves `.sw-display`.
 
-- **Web, React, Tailwind v4, shadcn/ui:** Import `@greglum/kurofoam/css` (`@layer kurofoam.tokens, kurofoam.base, kurofoam.components`). With Tailwind v4, declare `@layer theme, base, kurofoam.tokens, kurofoam.base, kurofoam.components, components, utilities;` before `@import "tailwindcss";`, then import `@greglum/kurofoam/tailwind.css` and optionally `@greglum/kurofoam/shadcn.css`. Enforce usage budgets with `@greglum/kurofoam/design-lint`.
-- **SwiftUI (macOS 15+ / iOS 18+):** Leave native system bars, toolbars, and sheets untouched (preserving automatic Liquid Glass on macOS 26 / iOS 26 when built with Xcode 26). Apply `.kurofoamSurface(.oceanic | .slate)`, `.kurofoamDensity(.comfortable | .compact)`, `.kurofoamCard()`, `.kurofoamTint()`, `KurofoamButtonStyle`, and `KurofoamBadge`, paired with native Dynamic Type text styles and native `TextField`. Never apply custom blur directly onto content cards or list rows.
-- **Rust / GPUI (`kurofoam-tokens`):** Consume `#![no_std]` `kurofoam_tokens::palette(Surface::Slate, Appearance::Dark)` with zero runtime allocations (`hex: u32` and `srgb: [f32; 3]`).
-- **Accessibility:** Keyboard focus uses `2px` `--ring` with `2px` offset, supports `prefers-reduced-motion`, `prefers-contrast: more` plus explicit `[data-contrast="more" | "normal" | "system"]`, `@media (forced-colors: active)`, `>= 44px` coarse-pointer targets, and `320px` reflow.
+## Layout
 
-## Voice and Copy
+- **Grid:** 4pt steps: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
+- **Density:** `comfortable` for reading and mixed use, `compact` for tables and workbenches. Compact changes size, never contrast or touch targets.
+- **Workbenches:** a quiet 232px sidebar on `panel`, then the main table, board, or timeline above the fold. Give identifier columns the spare width. Make horizontal scrolling visible, and stack boards to one lane on narrow screens.
+- **Reflow and touch:** no page-level horizontal scroll at 320px. Touch targets are at least 44px in both densities.
 
-- Plain, clear English with short sentences and sentence case on labels and buttons.
-- Never use em dashes in UI copy or documentation (`Shelfwake Title`, `Kurofoam Sans`, and `Kurofoam Text` keep `U+2014` in their glyph maps for editorial typography only).
-- State exact problems and next actions on errors; keep loading, empty, stale, and zero states visually distinct.
+## Elevation & Depth
+
+- `slate` cards are flat with a hairline border. Elevated cards step up to `border-strong`.
+- `oceanic` cards have a soft shadow in light mode only.
+- Shadows on `slate`, and in any dark mode, belong to floating layers: popovers, drawers, and dialogs.
+- Do not blur content cards or list rows. System bars and sheets on Apple platforms keep their own material.
+
+## Shapes
+
+| Shape | `oceanic` | `slate` |
+| --- | --- | --- |
+| Card (`--kf-card-radius`) | 20px | 12px |
+| Tile (`--kf-tile-radius`) | 12px | 8px |
+| Control | 8px | 8px |
+
+Editorial cards may use 28px. Pills are for badges and filters.
+
+## Motion & Micro-interaction
+
+Motion explains a change the user made. Nothing loops, bounces, or animates on page load.
+
+| Purpose | Duration | Easing |
+| --- | --- | --- |
+| State change: hover, press, toggle | `--kf-duration-fast` (120ms) | `--kf-ease-calm` |
+| Element enters: menu, toast | `--kf-duration-base` (180ms) | `--kf-ease-out` |
+| Element leaves | `--kf-duration-fast` (120ms) | `--kf-ease-calm` |
+| Panel or page region moves | `--kf-duration-slow` (260ms) | `--kf-ease-out` |
+
+Durations become 0 under reduced motion on web. In SwiftUI, pass `accessibilityReduceMotion` to `KurofoamMotion.calm(reduceMotion:)`.
+
+## Voice & Content Strategy
+
+- Use plain English, short sentences, and sentence case. Never use em dashes.
+- Buttons start with a verb and name the object: "Delete release", not "Confirm".
+- An error says what failed and what to do next. Loading, empty, stale, and zero look different from each other.
+
+## Components
+
+- **Web:** [web/components.css](web/components.css) has controls, containers, and status. [web/patterns.css](web/patterns.css) has page layout, type, navigation, and menus. [references/web.md](skills/kurofoam/references/web.md) lists every class.
+- **SwiftUI:** cards, buttons, and badges are Kurofoam. Bars, sheets, lists, and fields stay native. See [references/swift.md](skills/kurofoam/references/swift.md).
+- **One primary action per region**, including dialog footers and toolbars.
+- **Badges** mark states that need a person to act, and active filters. Durations, counts, and timestamps are muted text.
+- **High contrast:** `--kf-subtle-control-border` is transparent normally and strong in high contrast, so quiet controls keep an edge.
+
+## Do's and Don'ts
+
+| Do | Don't |
+| --- | --- |
+| Open a tool on its real work: the table, board, or timeline | Open with a row of equal metric cards |
+| Use a heading and space to group content | Nest a card inside a card |
+| Use a callout, badge, or full border for emphasis | Add a colored stripe down one side |
+| Change border or fill on hover | Lift or scale cards on hover |
+| Write headings in sentence case | Add uppercase tracked eyebrows |
+| Use a semantic role | Paste a hex value or a Tailwind hue |
+| Report a missing role or component | Invent a one-off value |

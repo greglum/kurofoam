@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+
+export const toKebab = (value) => value.replace(/([A-Z])/g, '-$1').toLowerCase()
+export const toSnake = (value) => value.replace(/([A-Z])/g, '_$1').toLowerCase()
+
+export const SURFACES = ['oceanic', 'slate']
+
+export const MODES = [
+  { key: 'light', slug: 'light', isDark: false, isHighContrast: false },
+  { key: 'dark', slug: 'dark', isDark: true, isHighContrast: false },
+  { key: 'lightHighContrast', slug: 'light-hc', isDark: false, isHighContrast: true },
+  { key: 'darkHighContrast', slug: 'dark-hc', isDark: true, isHighContrast: true },
+]
+
+export const CHART_ROLES = ['chart1', 'chart2', 'chart3', 'chart4', 'chart5']
+
+export const ROLES = [
+  'background',
+  'panel',
+  'surface',
+  'muted',
+  'elevated',
+  'foreground',
+  'mutedForeground',
+  'border',
+  'borderStrong',
+  'input',
+  'primary',
+  'primaryHover',
+  'primaryForeground',
+  'primarySubtle',
+  'accent',
+  'accentHover',
+  'accentForeground',
+  'accentSubtle',
+  'ring',
+  'success',
+  'successForeground',
+  'successSubtle',
+  'warning',
+  'warningForeground',
+  'warningSubtle',
+  'danger',
+  'dangerHover',
+  'dangerForeground',
+  'dangerSubtle',
+  'ai',
+  'aiForeground',
+  'aiSubtle',
+  'warm',
+  'warmForeground',
+  'warmSubtle',
+  ...CHART_ROLES,
+]
+
+// A hand-kept table that misses or repeats a key would silently drop or double generated output.
+export function assertExactKeys(actual, expected, label) {
+  const missing = expected.filter((key) => !actual.includes(key))
+  const unexpected = actual.filter((key, i) => !expected.includes(key) || actual.indexOf(key) !== i)
+  assert.ok(
+    missing.length === 0 && unexpected.length === 0,
+    `${label} keys do not match (missing: [${missing.join(', ')}]; unknown or repeated: [${unexpected.join(', ')}])`,
+  )
+}

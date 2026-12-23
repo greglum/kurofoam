@@ -771,110 +771,110 @@
   },
   "chart1": {
     "$type": "color",
-    "$description": "Primary series in coastal visualizations",
+    "$description": "Categorical series 1, sea teal",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.09019607843137255,
-        0.38823529411764707,
-        0.34901960784313724
+        0.08235294117647059,
+        0.5607843137254902,
+        0.49411764705882355
       ],
-      "hex": "#176359"
+      "hex": "#158f7e"
     },
     "$extensions": {
       "com.greglum.kurofoam": {
         "oklch": {
-          "l": 0.4523,
-          "c": 0.0731,
-          "h": 182.12
+          "l": 0.5845,
+          "c": 0.1018,
+          "h": 180.11
         }
       }
     }
   },
   "chart2": {
     "$type": "color",
-    "$description": "Secondary series in coastal visualizations",
+    "$description": "Categorical series 2, deep blue",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.1568627450980392,
-        0.3411764705882353,
-        0.4745098039215686
+        0.09411764705882353,
+        0.32941176470588235,
+        0.5254901960784314
       ],
-      "hex": "#285779"
+      "hex": "#185486"
     },
     "$extensions": {
       "com.greglum.kurofoam": {
         "oklch": {
-          "l": 0.44,
-          "c": 0.0761,
-          "h": 242.63
+          "l": 0.4346,
+          "c": 0.1021,
+          "h": 248.26
         }
       }
     }
   },
   "chart3": {
     "$type": "color",
-    "$description": "Caution or threshold series in visualizations",
+    "$description": "Categorical series 3, ochre (identity only, not caution)",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.4980392156862745,
-        0.28627450980392155,
-        0
+        0.6941176470588235,
+        0.4588235294117647,
+        0.06666666666666667
       ],
-      "hex": "#7f4900"
+      "hex": "#b17511"
     },
     "$extensions": {
       "com.greglum.kurofoam": {
         "oklch": {
-          "l": 0.4594,
-          "c": 0.1039,
-          "h": 64.05
+          "l": 0.6107,
+          "c": 0.126,
+          "h": 72.23
         }
       }
     }
   },
   "chart4": {
     "$type": "color",
-    "$description": "Agent-attributed series in visualizations",
+    "$description": "Categorical series 4, violet (identity only, not AI)",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.33725490196078434,
-        0.24313725490196078,
-        0.6901960784313725
+        0.5450980392156862,
+        0.4392156862745098,
+        0.792156862745098
       ],
-      "hex": "#563eb0"
+      "hex": "#8b70ca"
     },
     "$extensions": {
       "com.greglum.kurofoam": {
         "oklch": {
-          "l": 0.4577,
-          "c": 0.1725,
-          "h": 287.18
+          "l": 0.6098,
+          "c": 0.1347,
+          "h": 295.99
         }
       }
     }
   },
   "chart5": {
     "$type": "color",
-    "$description": "Warm series for categorical charts (mirrors warm)",
+    "$description": "Categorical series 5, clay",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.5647058823529412,
-        0.2627450980392157,
-        0.06666666666666667
+        0.5019607843137255,
+        0.2196078431372549,
+        0.16862745098039217
       ],
-      "hex": "#904311"
+      "hex": "#80382b"
     },
     "$extensions": {
       "com.greglum.kurofoam": {
         "oklch": {
-          "l": 0.475,
-          "c": 0.1195,
-          "h": 48.14
+          "l": 0.4349,
+          "c": 0.1029,
+          "h": 31.94
         }
       }
     }

@@ -137,21 +137,41 @@ public struct KurofoamButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         let palette = KurofoamPalette.palette(for: surface)
-        let colors = resolvedColors(palette: palette, isPressed: configuration.isPressed)
+        let colors = Self.resolvedColors(
+            role: role,
+            palette: palette,
+            colorScheme: colorScheme,
+            contrast: contrast,
+            isPressed: configuration.isPressed
+        )
         let shape = RoundedRectangle(cornerRadius: KurofoamRadius.control, style: .continuous)
 
         return configuration.label
             .font(.body.weight(.medium))
             .padding(.vertical, density.controlVerticalPadding)
             .padding(.horizontal, density.controlHorizontalPadding)
+            .frame(minHeight: minimumHeight)
             .foregroundStyle(colors.foreground)
             .background(colors.background, in: shape)
             .overlay(shape.strokeBorder(colors.border, lineWidth: KurofoamBorder.hairline))
+            .contentShape(shape)
             .opacity(isEnabled ? 1 : 0.55)
     }
 
-    private func resolvedColors(
+    private var minimumHeight: CGFloat {
+        #if os(iOS)
+        // Touch targets stay at least 44pt in both densities.
+        return max(44, density.controlHeight)
+        #else
+        return density.controlHeight
+        #endif
+    }
+
+    static func resolvedColors(
+        role: KurofoamButtonRole,
         palette: KurofoamPalette,
+        colorScheme: ColorScheme,
+        contrast: ColorSchemeContrast,
         isPressed: Bool
     ) -> (background: Color, foreground: Color, border: Color) {
         let resolve = { (path: KeyPath<KurofoamModeValues, KurofoamRGB>) in
@@ -166,7 +186,8 @@ public struct KurofoamButtonStyle: ButtonStyle {
             return (bg, resolve(\.foreground), resolve(\.input))
         case .quiet:
             let bg = isPressed ? resolve(\.muted) : Color.clear
-            return (bg, resolve(\.mutedForeground), Color.clear)
+            let border = contrast == .increased ? resolve(\.borderStrong) : Color.clear
+            return (bg, resolve(\.mutedForeground), border)
         case .danger:
             let bg = resolve(isPressed ? \.dangerHover : \.danger)
             return (bg, resolve(\.dangerForeground), bg)
@@ -175,6 +196,11 @@ public struct KurofoamButtonStyle: ButtonStyle {
 }
 
 public struct KurofoamBadge: View {
+    private typealias KeyPathPair = (
+        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
+        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
+    )
+
     @Environment(\.kurofoamSurface) private var surface
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
@@ -200,25 +226,14 @@ public struct KurofoamBadge: View {
     }
 
     private func badgePair(palette: KurofoamPalette) -> (background: Color, foreground: Color) {
-        let keys = badgeKeyPaths()
+        let keys = solid ? solidBadgePaths() : subtleBadgePaths()
         return (
             palette.color(keys.bg, colorScheme: colorScheme, contrast: contrast),
             palette.color(keys.fg, colorScheme: colorScheme, contrast: contrast)
         )
     }
 
-    private func badgeKeyPaths() -> (
-        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
-        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
-    ) {
-        if tone == .neutral { return (\.muted, \.foreground) }
-        return solid ? solidBadgePaths() : subtleBadgePaths()
-    }
-
-    private func solidBadgePaths() -> (
-        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
-        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
-    ) {
+    private func solidBadgePaths() -> KeyPathPair {
         switch tone {
         case .neutral: return (\.muted, \.foreground)
         case .primary: return (\.primary, \.primaryForeground)
@@ -231,10 +246,7 @@ public struct KurofoamBadge: View {
         }
     }
 
-    private func subtleBadgePaths() -> (
-        bg: KeyPath<KurofoamModeValues, KurofoamRGB>,
-        fg: KeyPath<KurofoamModeValues, KurofoamRGB>
-    ) {
+    private func subtleBadgePaths() -> KeyPathPair {
         switch tone {
         case .neutral: return (\.muted, \.foreground)
         case .primary: return (\.primarySubtle, \.primary)

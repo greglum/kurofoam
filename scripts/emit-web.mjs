@@ -1,19 +1,12 @@
 import { buildJsTokens } from './emit-web-types.mjs'
-import { parseCssRgbColor, parseCssShadowList, rgbaToHex8, toKebab } from './lib/color.mjs'
-import { ROLES, SURFACES } from './lib/validate.mjs'
+import { parseCssRgbColor, parseCssShadowList, rgbaToHex8 } from './lib/color.mjs'
+import { CHART_ROLES, ROLES, SURFACES, toKebab } from './lib/model.mjs'
 
 const LIGHT_SEL = ':is([data-theme="light"],[data-kurofoam-theme="light"],[data-shelfwake-theme="light"],.design-theme-light)'
 const DARK_SEL = ':is([data-theme="dark"],[data-kurofoam-theme="dark"],[data-shelfwake-theme="dark"],.design-theme-dark,.dark)'
 const SYSTEM_SEL = ':is([data-theme="system"],[data-kurofoam-theme="system"],[data-shelfwake-theme="system"])'
 
-const CHART_PAIR_MAP = [
-  ['chart1', 'primary'],
-  ['chart2', 'accent'],
-  ['chart3', 'warning'],
-  ['chart4', 'ai'],
-  ['chart5', 'warm'],
-]
-const SHELWAKE_V1_ROLES = [
+const SHELFWAKE_V1_ROLES = [
   'background', 'panel', 'surface', 'muted', 'elevated', 'foreground', 'mutedForeground',
   'border', 'input', 'primary', 'primaryHover', 'primaryForeground', 'accent', 'accentForeground',
   'ring', 'success', 'successForeground', 'warning', 'warningForeground', 'danger',
@@ -21,23 +14,15 @@ const SHELWAKE_V1_ROLES = [
 ]
 const shortHex = (hex) => (/^#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3$/i.test(hex) ? `#${hex[1]}${hex[3]}${hex[5]}` : hex)
 
-function getAliasedChartRoles(source) {
-  return CHART_PAIR_MAP.filter(([chartRole, targetRole]) =>
-    SURFACES.every((sf) =>
-      Object.values(source.surfaces[sf]).every((mode) => mode[chartRole] === mode[targetRole]),
-    ),
-  )
-}
-
 // Surface switches (--_k: Oceanic initial / --_o: Slate initial) compose cleanly with --_h / --_s contrast toggles.
 // Trailing semicolons inside `{--_k: ;}` preserve CSS whitespace tokens verbatim under nested ancestors.
-function formatSurfaceContrastVars(source, uniqueRoles) {
+function formatSurfaceContrastVars(source, roles) {
   const o = source.surfaces.oceanic
   const s = source.surfaces.slate
   const pair = (lightHex, darkHex) => `light-dark(${shortHex(lightHex)},${shortHex(darkHex)})`
   return (
     '  ' +
-    uniqueRoles
+    roles
       .map((role) => {
         const oStd = pair(o.light[role], o.dark[role])
         const oHc = pair(o.lightHighContrast[role], o.darkHighContrast[role])
@@ -45,15 +30,15 @@ function formatSurfaceContrastVars(source, uniqueRoles) {
         const sHc = pair(s.lightHighContrast[role], s.darkHighContrast[role])
         // Identical values on both surfaces need no surface toggle.
         if (oStd === sStd && oHc === sHc) return `--${toKebab(role)}:var(--_h,${oHc}) var(--_s,${oStd});`
+        if (oHc === sHc) return `--${toKebab(role)}:var(--_h,${oHc}) var(--_s,var(--_k,${oStd}) var(--_o,${sStd}));`
         return `--${toKebab(role)}:var(--_k,var(--_h,${oHc}) var(--_s,${oStd})) var(--_o,var(--_h,${sHc}) var(--_s,${sStd}));`
       })
       .join('')
   )
 }
 
-function buildCoreAliases(aliasedCharts) {
+function buildCoreAliases() {
   const aliases = [
-    ...aliasedCharts,
     ['card', 'surface'],
     ['destructive', 'danger'],
     ['destructive-hover', 'danger-hover'],
@@ -62,19 +47,8 @@ function buildCoreAliases(aliasedCharts) {
   return '  ' + aliases.map(([alias, role]) => `--${alias}:var(--${role});`).join('')
 }
 
-const DENSITY_FIELDS = [
-  ['fontSizeBodyPx', 'font-size-body'],
-  ['rowPadYPx', 'row-pad-y'],
-  ['cardPadPx', 'card-pad'],
-  ['controlPadYPx', 'control-pad-y'],
-  ['controlPadXPx', 'control-pad-x'],
-  ['controlHeightPx', 'control-height'],
-  ['tableHeadHeightPx', 'table-head-height'],
-  ['tableCellPadYPx', 'table-cell-pad-y'],
-]
-
 function formatDensityVars(entry) {
-  return DENSITY_FIELDS.map(([key, slug]) => `--kf-${slug}:${entry[key]}px;`).join('')
+  return Object.entries(entry).map(([key, value]) => `--kf-${toKebab(key).replace(/-px$/, '')}:${value}px;`).join('')
 }
 
 function buildScaleLines(source) {
@@ -146,15 +120,33 @@ function buildElevationVars(source) {
   ].join('\n')
 }
 
+const SURFACE_ADAPTIVE_VARS = [
+  '--kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));',
+  '--kf-tile-radius:var(--_k,var(--kf-radius-lg)) var(--_o,var(--kf-radius-md));',
+  '--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);',
+  '--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);',
+  '--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));',
+  '--kf-subtle-control-border:var(--_h,var(--border-strong)) var(--_s,transparent);',
+]
+
+// Drop whitespace CSS does not need. `--_x: ;` toggles rely on their space and stay intact.
+function compactCss(css) {
+  return css
+    .replace(/\n {2}/g, '\n')
+    .replaceAll(') var(--_', ')var(--_')
+    .replaceAll(', ', ',')
+    .replace(/:-?0em/g, ':0')
+    .replace(/\{\n(?=--)/g, '{')
+    .replace(/([^ ]);\n?\}/g, '$1}')
+    .replace(/([:,(-])0\.(\d)/g, '$1.$2')
+}
+
 function buildKurofoamCss(source) {
   const cmp = source.density.compact
   const com = source.density.comfortable
-  const aliasedCharts = getAliasedChartRoles(source)
-  const aliasedSet = new Set(aliasedCharts.map(([role]) => role))
-  const uniqueRoles = ROLES.filter((r) => !aliasedSet.has(r))
 
-  return [
-    '/* Generated by scripts/build.mjs from tokens/source.json. Do not hand-edit. */',
+  return compactCss([
+    '/* Generated from tokens/source.json. */',
     '@layer kurofoam.tokens,kurofoam.base,kurofoam.components;',
     '@layer kurofoam.tokens{',
     ':root{',
@@ -173,27 +165,25 @@ function buildKurofoamCss(source) {
     `:root,[data-density="comfortable"]{${formatDensityVars(com)}}`,
     `[data-density="compact"]{${formatDensityVars(cmp)}}`,
     ':root,[data-surface],[data-contrast]{',
-    formatSurfaceContrastVars(source, uniqueRoles),
-    buildCoreAliases(aliasedCharts),
+    formatSurfaceContrastVars(source, ROLES),
+    buildCoreAliases(),
     '}',
     ':root,[data-surface],[data-theme],[data-kurofoam-theme],[data-shelfwake-theme],[data-contrast],.dark,.design-theme-light,.design-theme-dark{',
-    '  --kf-card-radius:var(--_k,var(--kf-radius-xl)) var(--_o,var(--kf-radius-lg));--kf-tile-radius:var(--_k,var(--kf-radius-lg)) var(--_o,var(--kf-radius-md));--kf-card-shadow:var(--_k,var(--_l,var(--kf-shadow-sm)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-shadow:var(--_k,var(--_l,var(--kf-shadow-md)) var(--_d,0 0 #0000)) var(--_o,0 0 #0000);--kf-card-elevated-border:var(--_k,var(--border)) var(--_o,var(--border-strong));--kf-subtle-control-border:var(--_h,var(--border-strong)) var(--_s,transparent);',
+    '  ' + SURFACE_ADAPTIVE_VARS.join(''),
     '}',
     '@media (prefers-reduced-motion:reduce){:root{--kf-duration-instant:0ms;--kf-duration-fast:0ms;--kf-duration-base:0ms;--kf-duration-slow:0ms}}',
     '}',
     '',
-  ].join('\n')
+  ].join('\n'))
 }
 
+// Tailwind and shadcn name the series chart-1 to chart-5.
+const chartSlug = (role) => role.replace('chart', 'chart-')
+
 function buildTailwindCss(source) {
-  const chartSet = new Set(['chart1', 'chart2', 'chart3', 'chart4', 'chart5'])
-  const colorLines = ROLES.filter((r) => !chartSet.has(r)).map((role) => `  --color-${toKebab(role)}: var(--${toKebab(role)});`)
+  const colorLines = ROLES.filter((r) => !CHART_ROLES.includes(r)).map((role) => `  --color-${toKebab(role)}: var(--${toKebab(role)});`)
   colorLines.push(
-    '  --color-chart-1: var(--chart1);',
-    '  --color-chart-2: var(--chart2);',
-    '  --color-chart-3: var(--chart3);',
-    '  --color-chart-4: var(--chart4);',
-    '  --color-chart-5: var(--chart5);',
+    ...CHART_ROLES.map((role) => `  --color-${chartSlug(role)}: var(--${role});`),
     '  --color-card: var(--card);',
     '  --color-card-foreground: var(--foreground);',
     '  --color-popover: var(--elevated);',
@@ -242,7 +232,6 @@ function buildTailwindCss(source) {
 
 function buildShadcnCss(source) {
   const kfAccent = formatSurfaceContrastVars(source, ['accent']).trim().replace('--accent:', '--kf-accent:')
-  const chart2 = formatSurfaceContrastVars(source, ['chart2']).trim()
   return [
     '/* Generated by scripts/build.mjs. Optional shadcn/ui variable bridge. */',
     '@layer kurofoam.tokens {',
@@ -254,14 +243,9 @@ function buildShadcnCss(source) {
     '    --secondary: var(--muted);',
     '    --secondary-foreground: var(--foreground);',
     `    ${kfAccent}`,
-    `    ${chart2}`,
     '    --accent: var(--muted);',
     '    --accent-foreground: var(--foreground);',
-    '    --chart-1: var(--chart1);',
-    '    --chart-2: var(--chart2);',
-    '    --chart-3: var(--chart3);',
-    '    --chart-4: var(--chart4);',
-    '    --chart-5: var(--chart5);',
+    ...CHART_ROLES.map((role) => `    --${chartSlug(role)}: var(--${role});`),
     '    --sidebar: var(--panel);',
     '    --sidebar-foreground: var(--foreground);',
     '    --sidebar-primary: var(--primary);',
@@ -278,7 +262,7 @@ function buildShadcnCss(source) {
 
 function buildShelfwakeCompatCss() {
   const swVars = [
-    ...SHELWAKE_V1_ROLES.map((r) => `  --sw-${toKebab(r)}: var(--${toKebab(r)});`),
+    ...SHELFWAKE_V1_ROLES.map((r) => `  --sw-${toKebab(r)}: var(--${toKebab(r)});`),
     '  --sw-space-1: var(--kf-space-1); --sw-space-2: var(--kf-space-2); --sw-space-3: var(--kf-space-3);',
     '  --sw-space-4: var(--kf-space-4); --sw-space-5: var(--kf-space-5); --sw-space-6: var(--kf-space-6);',
     '  --sw-space-8: var(--kf-space-8); --sw-space-10: var(--kf-space-10); --sw-space-12: var(--kf-space-12);',
@@ -330,11 +314,11 @@ function buildScss(source) {
     ...Object.entries(typography.weights).map(([k, v]) => `$kf-weight-${k}: ${v};`),
     ...Object.entries(breakpoints).map(([k, v]) => `$kf-breakpoint-${k}: ${v}px;`),
     ...Object.entries(zIndex).map(([k, v]) => `$kf-z-${k}: ${v};`),
-    ...['comfortable', 'compact'].flatMap((d) =>
-      Object.entries(density[d]).map(([k, v]) => `$kf-density-${d}-${toKebab(k)}: ${v}px;`),
+    ...Object.entries(density).flatMap(([d, entry]) =>
+      Object.entries(entry).map(([k, v]) => `$kf-density-${d}-${toKebab(k)}: ${v}px;`),
     ),
-    ...['light', 'dark'].flatMap((m) =>
-      Object.entries(elevation[m]).map(([k, v]) => `$kf-elevation-${m}-${k}: ${v};`),
+    ...Object.entries(elevation).flatMap(([m, layers]) =>
+      Object.entries(layers).map(([k, v]) => `$kf-elevation-${m}-${k}: ${v};`),
     ),
     '$kf-palettes: (',
   ]

@@ -1,57 +1,6 @@
 import assert from 'node:assert/strict'
-import { contrastRatio, parseCssRgbColor, parseCssShadowList } from './color.mjs'
-
-export const SURFACES = ['oceanic', 'slate']
-export const MODES = ['light', 'dark', 'lightHighContrast', 'darkHighContrast']
-export const MODE_FILE_SLUGS = {
-  light: 'light',
-  dark: 'dark',
-  lightHighContrast: 'light-hc',
-  darkHighContrast: 'dark-hc',
-}
-
-export const ROLES = [
-  'background',
-  'panel',
-  'surface',
-  'muted',
-  'elevated',
-  'foreground',
-  'mutedForeground',
-  'border',
-  'borderStrong',
-  'input',
-  'primary',
-  'primaryHover',
-  'primaryForeground',
-  'primarySubtle',
-  'accent',
-  'accentHover',
-  'accentForeground',
-  'accentSubtle',
-  'ring',
-  'success',
-  'successForeground',
-  'successSubtle',
-  'warning',
-  'warningForeground',
-  'warningSubtle',
-  'danger',
-  'dangerHover',
-  'dangerForeground',
-  'dangerSubtle',
-  'ai',
-  'aiForeground',
-  'aiSubtle',
-  'warm',
-  'warmForeground',
-  'warmSubtle',
-  'chart1',
-  'chart2',
-  'chart3',
-  'chart4',
-  'chart5',
-]
+import { VISION_TYPES, contrastRatio, parseCssRgbColor, parseCssShadowList, perceivedDistance } from './color.mjs'
+import { CHART_ROLES, MODES, ROLES, SURFACES, assertExactKeys } from './model.mjs'
 
 const GROUNDS = ['background', 'panel', 'surface', 'muted', 'elevated']
 const INK_ROLES = [
@@ -66,7 +15,6 @@ const INK_ROLES = [
   'warm',
 ]
 const CONTROL_ROLES = ['input', 'ring']
-const CHART_ROLES = ['chart1', 'chart2', 'chart3', 'chart4', 'chart5']
 const PAIR_ROLES = [
   ['primaryForeground', 'primary'],
   ['primaryForeground', 'primaryHover'],
@@ -89,89 +37,87 @@ const SUBTLE_PAIRS = [
   ['warm', 'warmSubtle'],
 ]
 
-const SPACE_KEYS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16']
-const RADIUS_KEYS = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'editorial', 'pill']
-const SCALE_KEYS = ['xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', 'display']
-const BREAKPOINT_KEYS = ['sm', 'md', 'lg', 'xl']
-const ZINDEX_KEYS = ['base', 'sticky', 'popover', 'modal', 'toast']
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+const present = (value, label) => assert.ok(isObject(value), `Missing ${label}`)
 
-function assertU16(value, label, min = 0) {
-  assert.ok(
-    Number.isInteger(value) && value >= min && value <= 65535,
-    `${label} must be an integer in ${min}..65535`,
-  )
+// Value checks run before the key check so a missing key keeps its own message; the key check then rejects unknown keys.
+function checkShape(value, label, spec) {
+  present(value, label)
+  for (const [key, check] of Object.entries(spec)) check(value[key], `${label}.${key}`)
+  assertExactKeys(Object.keys(value), Object.keys(spec), label)
+}
+const shape = (spec) => (value, label) => checkShape(value, label, spec)
+const each = (keys, check) => Object.fromEntries(keys.map((key) => [key, check]))
+
+const u16 = (min = 0) => (value, label) =>
+  assert.ok(Number.isInteger(value) && value >= min && value <= 65535, `${label} must be an integer in ${min}..65535`)
+const text = (value, label) =>
+  assert.ok(typeof value === 'string' && value.trim().length > 0, `${label} must be non-empty string`)
+const pattern = (regex, rule) => (value, label) => assert.match(value ?? '', regex, `${label} must be ${rule}`)
+const positive = (value, label) =>
+  assert.ok(typeof value === 'number' && Number.isFinite(value) && value > 0, `${label} must be > 0`)
+const finite = (value, label) => assert.ok(typeof value === 'number' && Number.isFinite(value), `${label} must be finite`)
+const weight = (value, label) =>
+  assert.ok(Number.isInteger(value) && value >= 100 && value <= 900, `${label} must be integer in 100..900`)
+const css = (parse) => (value, label) => {
+  assert.ok(typeof value === 'string', `Missing ${label}`)
+  parse(value)
 }
 
-function validateNonColorTokens(source) {
-  assert.ok(source && typeof source === 'object', 'Token source must be an object')
-  assert.ok(source.meta && typeof source.meta === 'object', 'Missing meta section')
-  assert.match(source.meta.version ?? '', /^\d+\.\d+\.\d+$/, 'meta.version must be semver')
-  assert.match(source.meta.prefix ?? '', /^[a-z][a-z0-9-]*$/, 'meta.prefix must be lowercase slug')
+function easing(curve, label) {
+  assert.ok(Array.isArray(curve) && curve.length === 4, `${label} must have 4 control points`)
+  for (const num of curve) assert.ok(typeof num === 'number' && Number.isFinite(num), `Invalid point in ${label}`)
+  assert.ok(curve[0] >= 0 && curve[0] <= 1 && curve[2] >= 0 && curve[2] <= 1, `${label} x1/x2 must be in [0, 1]`)
+}
 
-  for (const key of SPACE_KEYS) assertU16(source.space?.[key], `space.${key}`)
-  for (const key of RADIUS_KEYS) assertU16(source.radius?.[key], `radius.${key}`)
-  assertU16(source.border?.hairline, 'border.hairline', 1)
-  assertU16(source.border?.focusWidth, 'border.focusWidth', 2)
-  assertU16(source.border?.focusOffset, 'border.focusOffset', 0)
+function scaleEntry(entry, label) {
+  present(entry, label)
+  // letterSpacingEm is optional and reads as 0.
+  checkShape({ letterSpacingEm: 0, ...entry }, label, { sizePx: positive, lineHeight: positive, letterSpacingEm: finite })
+}
 
-  const densityMins = [
-    ['fontSizeBodyPx', 10],
-    ['rowPadYPx', 0],
-    ['cardPadPx', 4],
-    ['controlPadYPx', 2],
-    ['controlPadXPx', 4],
-    ['controlHeightPx', 24],
-    ['tableHeadHeightPx', 20],
-    ['tableCellPadYPx', 2],
-  ]
-  for (const density of ['comfortable', 'compact']) {
-    const entry = source.density?.[density]
-    assert.ok(entry, `Missing density.${density}`)
-    for (const [field, min] of densityMins) {
-      assertU16(entry[field], `density.${density}.${field}`, min)
-    }
-  }
-
-  const typo = source.typography
-  assert.ok(typo && typeof typo === 'object', 'Missing typography section')
-  for (const familyKey of ['display', 'ui', 'prose', 'mono']) {
-    assert.ok(typeof typo[familyKey] === 'string' && typo[familyKey].trim().length > 0, `typography.${familyKey} must be non-empty string`)
-  }
-  for (const weightKey of ['regular', 'medium', 'semibold', 'bold']) {
-    const w = typo.weights?.[weightKey]
-    assert.ok(Number.isInteger(w) && w >= 100 && w <= 900, `typography.weights.${weightKey} must be integer in 100..900`)
-  }
-  for (const scaleKey of SCALE_KEYS) {
-    const entry = typo.scale?.[scaleKey]
-    assert.ok(entry && typeof entry === 'object', `Missing typography.scale.${scaleKey}`)
-    assert.ok(typeof entry.sizePx === 'number' && Number.isFinite(entry.sizePx) && entry.sizePx > 0, `typography.scale.${scaleKey}.sizePx must be > 0`)
-    assert.ok(typeof entry.lineHeight === 'number' && Number.isFinite(entry.lineHeight) && entry.lineHeight > 0, `typography.scale.${scaleKey}.lineHeight must be > 0`)
-    if (entry.letterSpacingEm !== undefined) {
-      assert.ok(typeof entry.letterSpacingEm === 'number' && Number.isFinite(entry.letterSpacingEm), `typography.scale.${scaleKey}.letterSpacingEm must be finite`)
-    }
-  }
-
-  for (const key of ['durationInstantMs', 'durationFastMs', 'durationBaseMs', 'durationSlowMs']) {
-    assertU16(source.motion?.[key], `motion.${key}`)
-  }
-  for (const easeKey of ['easeCalm', 'easeOut']) {
-    const curve = source.motion?.[easeKey]
-    assert.ok(Array.isArray(curve) && curve.length === 4, `motion.${easeKey} must have 4 control points`)
-    for (const num of curve) assert.ok(typeof num === 'number' && Number.isFinite(num), `Invalid point in ${easeKey}`)
-    assert.ok(curve[0] >= 0 && curve[0] <= 1 && curve[2] >= 0 && curve[2] <= 1, `motion.${easeKey} x1/x2 must be in [0, 1]`)
-  }
-
-  for (const mode of ['light', 'dark']) {
-    const elev = source.elevation?.[mode]
-    assert.ok(elev && elev.sm && elev.md && elev.lg && elev.scrim, `Missing elevation.${mode} layers`)
-    parseCssShadowList(elev.sm)
-    parseCssShadowList(elev.md)
-    parseCssShadowList(elev.lg)
-    parseCssRgbColor(elev.scrim)
-  }
-
-  for (const bp of BREAKPOINT_KEYS) assertU16(source.breakpoints?.[bp], `breakpoints.${bp}`, 1)
-  for (const z of ZINDEX_KEYS) assertU16(source.zIndex?.[z], `zIndex.${z}`, 0)
+// The one strict boundary: emitters iterate these objects, so each must hold exactly these keys.
+const SOURCE_SHAPE = {
+  meta: shape({
+    ...each(['name', 'package', 'swiftModule', 'rustCrate'], text),
+    version: pattern(/^\d+\.\d+\.\d+$/, 'semver'),
+    prefix: pattern(/^[a-z][a-z0-9-]*$/, 'lowercase slug'),
+    displayFont: text,
+  }),
+  space: shape(each(['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'], u16())),
+  radius: shape(each(['none', 'xs', 'sm', 'md', 'lg', 'xl', 'editorial', 'pill'], u16())),
+  border: shape({ hairline: u16(1), focusWidth: u16(2), focusOffset: u16() }),
+  density: shape(
+    each(
+      ['comfortable', 'compact'],
+      shape({
+        fontSizeBodyPx: u16(10),
+        rowPadYPx: u16(),
+        cardPadPx: u16(4),
+        controlPadYPx: u16(2),
+        controlPadXPx: u16(4),
+        controlHeightPx: u16(24),
+        tableHeadHeightPx: u16(20),
+        tableCellPadYPx: u16(2),
+      }),
+    ),
+  ),
+  typography: shape({
+    ...each(['display', 'ui', 'prose', 'mono'], text),
+    weights: shape(each(['regular', 'medium', 'semibold', 'bold'], weight)),
+    scale: shape(each(['xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', 'display'], scaleEntry)),
+  }),
+  motion: shape({
+    ...each(['durationInstantMs', 'durationFastMs', 'durationBaseMs', 'durationSlowMs'], u16()),
+    ...each(['easeCalm', 'easeOut'], easing),
+  }),
+  elevation: shape(
+    each(['light', 'dark'], shape({ ...each(['sm', 'md', 'lg'], css(parseCssShadowList)), scrim: css(parseCssRgbColor) })),
+  ),
+  breakpoints: shape(each(['sm', 'md', 'lg', 'xl'], u16(1))),
+  zIndex: shape(each(['base', 'sticky', 'popover', 'modal', 'toast'], u16())),
+  // Palettes get their hex, role, contrast, and chart checks in validateSource.
+  surfaces: shape(each(SURFACES, shape(each(MODES.map((mode) => mode.key), present)))),
 }
 
 export function collectContrastMetrics(palette, isHC) {
@@ -213,16 +159,24 @@ export function collectContrastMetrics(palette, isHC) {
   }
 }
 
+// Closest chart pair per vision type. Series identity needs 15 in normal vision and 8 under dichromacy (OKLab x 100).
+export function collectChartSeparation(palette) {
+  const pairs = CHART_ROLES.flatMap((a, i) => CHART_ROLES.slice(i + 1).map((b) => [a, b]))
+  return VISION_TYPES.map((vision) => {
+    const ranked = pairs.map((pair) => ({ pair, distance: perceivedDistance(...pair.map((r) => palette[r]), vision) }))
+    const closest = ranked.sort((x, y) => x.distance - y.distance)[0]
+    return { vision, min: vision === 'normal' ? 15 : 8, ...closest }
+  })
+}
+
 export function validateSource(source) {
-  validateNonColorTokens(source)
-  assert.ok(source.surfaces && typeof source.surfaces === 'object', 'Missing surfaces map')
+  assert.ok(isObject(source), 'Token source must be an object')
+  for (const [section, check] of Object.entries(SOURCE_SHAPE)) check(source[section], section)
+  assertExactKeys(Object.keys(source), Object.keys(SOURCE_SHAPE), 'Token source')
 
   for (const surfaceName of SURFACES) {
-    const modes = source.surfaces[surfaceName]
-    assert.ok(modes, `Missing surface: ${surfaceName}`)
-    for (const mode of MODES) {
-      const palette = modes[mode]
-      assert.ok(palette, `Missing ${surfaceName}.${mode}`)
+    for (const { key: mode, isHighContrast } of MODES) {
+      const palette = source.surfaces[surfaceName][mode]
       for (const role of ROLES) {
         assert.match(
           palette[role] ?? '',
@@ -230,18 +184,20 @@ export function validateSource(source) {
           `Invalid hex for ${surfaceName}.${mode}.${role}: ${palette[role]}`,
         )
       }
-      const isHC = mode.includes('HighContrast')
-      const metrics = collectContrastMetrics(palette, isHC)
-      for (const entry of metrics.textEntries) {
-        assert.ok(
-          entry.ratio >= metrics.textMin,
-          `${surfaceName}.${mode}: ${entry.fg} (${palette[entry.fg]}) on ${entry.bg} (${palette[entry.bg]}) is ${entry.ratio.toFixed(2)}:1 < ${metrics.textMin}:1`,
-        )
+      assertExactKeys(Object.keys(palette), ROLES, `${surfaceName}.${mode}`)
+      const metrics = collectContrastMetrics(palette, isHighContrast)
+      for (const [entries, min] of [[metrics.textEntries, metrics.textMin], [metrics.controlEntries, metrics.ctrlMin]]) {
+        for (const entry of entries) {
+          assert.ok(
+            entry.ratio >= min,
+            `${surfaceName}.${mode}: ${entry.fg} (${palette[entry.fg]}) on ${entry.bg} (${palette[entry.bg]}) is ${entry.ratio.toFixed(2)}:1 < ${min}:1`,
+          )
+        }
       }
-      for (const entry of metrics.controlEntries) {
+      for (const { vision, min, pair, distance } of collectChartSeparation(palette)) {
         assert.ok(
-          entry.ratio >= metrics.ctrlMin,
-          `${surfaceName}.${mode}: ${entry.fg} (${palette[entry.fg]}) on ${entry.bg} (${palette[entry.bg]}) is ${entry.ratio.toFixed(2)}:1 < ${metrics.ctrlMin}:1`,
+          distance >= min,
+          `${surfaceName}.${mode}: ${pair.join(' and ')} are ${distance.toFixed(1)} apart in ${vision} vision < ${min}`,
         )
       }
     }

@@ -17,27 +17,31 @@ for arg in "$@"; do
   esac
 done
 
-echo "==> Checking file line limits (<= 400 code target, <= 500 hard cap)"
-HARD_OVER=0
-WARN_COUNT=0
-while IFS= read -r file; do
-  lines=$(wc -l < "$file" | tr -d ' ')
-  if [ "$lines" -gt 500 ]; then
-    echo "FAIL: $file has $lines lines (> 500 hard cap)"
-    HARD_OVER=1
-  elif [ "$lines" -gt 400 ]; then
-    echo "WARN: $file has $lines lines (> 400 target)"
-    WARN_COUNT=$((WARN_COUNT + 1))
-    if [ "$file" != "tokens/source.json" ]; then
-      echo "FAIL: hand-authored code file $file exceeds 400 lines"
-      HARD_OVER=1
-    fi
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/kurofoam-verify.XXXXXX")"
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+echo "==> Checking file line limits (<= 400 lines, <= 500 for tokens/source.json)"
+OVER=0
+# Written to a file first: set -e does not see a failure inside < <(...).
+git ls-files -z --cached --others --exclude-standard > "$WORK_DIR/files"
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.mjs | *.mts | *.ts | *.css | *.scss | *.swift | *.rs | *.py | *.html | *.sh) ;;
+    source.json | */source.json | schema.json | */schema.json) ;;
+    *) continue ;;
+  esac
+  [ -f "$file" ] || continue
+  limit=400
+  [ "$file" != "tokens/source.json" ] || limit=500
+  # awk counts a last line that has no newline. wc -l does not.
+  lines=$(awk 'END {print NR}' "$file")
+  if [ "$lines" -gt "$limit" ]; then
+    echo "FAIL: $file has $lines lines (limit $limit)"
+    OVER=1
   fi
-done < <(find scripts web Sources Tests test crates/kurofoam-tokens/src font specimen tokens -maxdepth 3 -type f \( -name '*.mjs' -o -name '*.mts' -o -name '*.ts' -o -name '*.css' -o -name '*.scss' -o -name '*.swift' -o -name '*.rs' -o -name '*.py' -o -name '*.html' -o -name 'source.json' -o -name 'schema.json' \) | sort)
-if [ "$HARD_OVER" -ne 0 ]; then
-  exit 1
-fi
-echo "PASS: all code files <= 400 lines and token source <= 500 lines (warnings: $WARN_COUNT)"
+done < "$WORK_DIR/files"
+[ "$OVER" -eq 0 ] || exit 1
+echo "PASS: every checked file is within its line limit"
 
 echo "==> Checking generated token/CSS/Swift/Rust/DESIGN.md drift and WCAG contrast"
 node scripts/build.mjs --check
@@ -45,7 +49,7 @@ node scripts/build.mjs --check
 echo "==> Running Node token, runtime, hygiene, and negative validation tests"
 node --test test/*.test.mjs
 
-echo "==> Verifying Shelfwake Title OpenType binary tables and source archive"
+echo "==> Verifying bundled font binaries and source archive"
 python3 scripts/verify-font.py --check
 
 if [ "$SKIP_TOOLS" -eq 1 ]; then
@@ -100,14 +104,11 @@ fi
 
 if command -v gitleaks >/dev/null 2>&1; then
   echo "==> Scanning workspace for secrets with gitleaks"
-  GITLEAKS_STAGE="$(mktemp -d)"
-  trap 'rm -rf "$GITLEAKS_STAGE"' EXIT
-  git ls-files --cached --others --exclude-standard -z | xargs -0 -I{} rsync -a --relative "{}" "$GITLEAKS_STAGE"/ 2>/dev/null || \
-    git ls-files --cached --others --exclude-standard | while IFS= read -r f; do
-      [ -f "$f" ] || continue
-      mkdir -p "$GITLEAKS_STAGE/$(dirname "$f")"
-      cp "$f" "$GITLEAKS_STAGE/$f"
-    done
+  GITLEAKS_STAGE="$WORK_DIR/gitleaks"
+  mkdir "$GITLEAKS_STAGE"
+  git ls-files -z --cached --others --exclude-standard |
+    while IFS= read -r -d '' f; do [ ! -e "$f" ] || printf '%s\0' "$f"; done |
+    rsync -a --from0 --files-from=- ./ "$GITLEAKS_STAGE"/
   gitleaks detect --no-git --source "$GITLEAKS_STAGE" --exit-code 1
 elif [ "$STRICT" -eq 1 ]; then
   echo "FAIL: gitleaks missing under --strict" >&2

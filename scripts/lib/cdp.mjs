@@ -102,11 +102,13 @@ export function startStaticServer(rootDir) {
   })
 }
 
+const TIMEOUT_MS = 30_000
+
 async function waitForCdp(stderrChunks, child) {
-  const deadline = Date.now() + 8000
+  const deadline = Date.now() + TIMEOUT_MS
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) {
-      throw new Error(`Chromium exited early (${child.exitCode}): ${stderrChunks.join('')}`)
+    if (child.exitCode !== null || child.signalCode !== null) {
+      throw new Error(`Chromium exited early (${child.exitCode ?? child.signalCode}): ${stderrChunks.join('')}`)
     }
     const match = stderrChunks.join('').match(/DevTools listening on (ws:\/\/[^\s]+)/)
     if (match) return match[1]
@@ -116,8 +118,9 @@ async function waitForCdp(stderrChunks, child) {
 }
 
 export class CdpClient {
-  constructor(ws) {
+  constructor(ws, sendTimeoutMs = TIMEOUT_MS) {
     this.ws = ws
+    this.sendTimeoutMs = sendTimeoutMs
     this.nextId = 1
     this.pending = new Map()
     this.events = []
@@ -126,7 +129,6 @@ export class CdpClient {
       if (msg.id !== undefined) {
         const entry = this.pending.get(msg.id)
         if (entry) {
-          this.pending.delete(msg.id)
           if (msg.error) entry.reject(new Error(msg.error.message))
           else entry.resolve(msg.result)
         }
@@ -134,13 +136,25 @@ export class CdpClient {
         this.events.push(msg)
       }
     })
+    ws.addEventListener('close', () => {
+      for (const entry of [...this.pending.values()]) entry.reject(new Error('Chromium closed the DevTools connection'))
+    })
   }
 
   send(method, params = {}) {
     const id = this.nextId++
     return new Promise((resolveSend, reject) => {
-      this.pending.set(id, { resolve: resolveSend, reject })
+      if (this.ws.readyState !== WebSocket.OPEN) throw new Error(`${method}: the DevTools connection is closed`)
+      // Sent first, so a throw here rejects before a timer or a pending entry exists.
       this.ws.send(JSON.stringify({ id, method, params }))
+      const settle = (done) => (value) => {
+        clearTimeout(timer)
+        this.pending.delete(id)
+        done(value)
+      }
+      const entry = { resolve: settle(resolveSend), reject: settle(reject) }
+      const timer = setTimeout(() => entry.reject(new Error(`${method} timed out after ${this.sendTimeoutMs}ms`)), this.sendTimeoutMs)
+      this.pending.set(id, entry)
     })
   }
 
@@ -173,17 +187,27 @@ export async function launchPageCdp(chromeBinary, userDataDir) {
     { stdio: ['ignore', 'ignore', 'pipe'] },
   )
   child.stderr.on('data', (d) => stderrChunks.push(d.toString()))
-  const browserWsUrl = await waitForCdp(stderrChunks, child)
-  const listUrl = browserWsUrl.replace('ws://', 'http://').replace(/\/devtools\/browser\/.*/, '/json/list')
-  const targets = await (await fetch(listUrl)).json()
-  const pageTarget = targets.find((t) => t.type === 'page') ?? targets[0]
-  if (!pageTarget?.webSocketDebuggerUrl) {
-    throw new Error('No page CDP target found')
+  // A binary that cannot start has no exit event. Without a listener its error would crash the run.
+  child.once('error', (error) => stderrChunks.push(String(error)))
+  try {
+    const browserWsUrl = await waitForCdp(stderrChunks, child)
+    const listUrl = browserWsUrl.replace('ws://', 'http://').replace(/\/devtools\/browser\/.*/, '/json/list')
+    const targets = await (await fetch(listUrl, { signal: AbortSignal.timeout(TIMEOUT_MS) })).json()
+    const pageTarget = targets.find((t) => t.type === 'page') ?? targets[0]
+    if (!pageTarget?.webSocketDebuggerUrl) {
+      throw new Error('No page CDP target found')
+    }
+    const ws = new WebSocket(pageTarget.webSocketDebuggerUrl)
+    await new Promise((res, rej) => {
+      ws.addEventListener('open', res, { once: true })
+      ws.addEventListener('error', rej, { once: true })
+      // A browser that accepts the connection and then stalls must not hang the run.
+      setTimeout(() => rej(new Error('Timed out opening the DevTools connection')), TIMEOUT_MS).unref()
+    })
+    return { child, ws, cdp: new CdpClient(ws) }
+  } catch (err) {
+    // The caller never receives the child when startup fails, so stop it here.
+    child.kill('SIGKILL')
+    throw err
   }
-  const ws = new WebSocket(pageTarget.webSocketDebuggerUrl)
-  await new Promise((res, rej) => {
-    ws.addEventListener('open', res, { once: true })
-    ws.addEventListener('error', rej, { once: true })
-  })
-  return { child, ws, cdp: new CdpClient(ws) }
 }

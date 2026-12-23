@@ -8,7 +8,9 @@ export const CONTRASTS = Object.freeze(['normal', 'more', 'system'])
 export const DENSITIES = Object.freeze(['comfortable', 'compact'])
 export const APPEARANCES = Object.freeze(['light', 'dark', 'lightHighContrast', 'darkHighContrast'])
 
+const THEME_ATTRS = ['data-theme', 'data-kurofoam-theme', 'data-shelfwake-theme']
 const STORAGE_KEY_PATTERN = /^[a-zA-Z0-9._:-]{1,64}$/
+// Defense in depth: every config value is already an enum, a boolean, or a pattern-limited key.
 const SCRIPT_ESCAPE_MAP = { '<': '\\u003C', '>': '\\u003E', '/': '\\u002F', '\u2028': '\\u2028', '\u2029': '\\u2029' }
 
 function isRootElement(el) {
@@ -26,11 +28,29 @@ function setOrClear(el, attr, value, defaultVal, validValues, label, isRoot) {
   }
 }
 
+function hasOwnTheme(el) {
+  return (
+    THEME_ATTRS.some((attr) => THEMES.includes(el.getAttribute(attr))) ||
+    ['design-theme-light', 'design-theme-dark'].some((name) => el.classList.contains(name))
+  )
+}
+
 export function applyKurofoamTheme(target, options = {}) {
   const el = target ?? (typeof document !== 'undefined' ? document.documentElement : null)
   if (!el) return
   const isRoot = target == null || isRootElement(el)
   const { surface, theme, contrast, density, syncDarkClass = false } = options
+  // Validate everything first, so a bad value cannot leave the element half updated.
+  for (const [label, value, validValues] of [
+    ['surface', surface, SURFACES],
+    ['theme', theme, THEMES],
+    ['contrast', contrast, CONTRASTS],
+    ['density', density, DENSITIES],
+  ]) {
+    if (value != null && value !== '' && !validValues.includes(value)) {
+      throw new RangeError(`Unsupported Kurofoam ${label}: ${String(value)}`)
+    }
+  }
   if (typeof syncDarkClass !== 'boolean') {
     throw new RangeError(`Unsupported Kurofoam syncDarkClass: ${String(syncDarkClass)}`)
   }
@@ -43,7 +63,11 @@ export function applyKurofoamTheme(target, options = {}) {
   setOrClear(el, 'data-theme', theme, 'system', THEMES, 'theme', isRoot)
   setOrClear(el, 'data-contrast', contrast, 'system', CONTRASTS, 'contrast', isRoot)
   setOrClear(el, 'data-density', density, 'comfortable', DENSITIES, 'density', isRoot)
-  if (syncDarkClass && el.classList) {
+  if (!syncDarkClass || !el.classList) return
+  // A nested element with no theme of its own inherits its parent's theme, so only the root falls back to the OS.
+  if (!isRoot && (theme === null || theme === '')) {
+    el.classList.remove('dark')
+  } else if (isRoot || theme !== undefined || hasOwnTheme(el)) {
     const effectiveTheme = theme === undefined ? readKurofoamTheme(el).theme : theme
     const prefersDark =
       typeof window !== 'undefined' &&
@@ -61,14 +85,8 @@ export function readKurofoamTheme(target) {
   }
   const rawSurface = el.getAttribute('data-surface')
   const rawTheme =
-    el.getAttribute('data-theme') ??
-    el.getAttribute('data-kurofoam-theme') ??
-    el.getAttribute('data-shelfwake-theme') ??
-    (el.classList?.contains('design-theme-dark')
-      ? 'dark'
-      : el.classList?.contains('design-theme-light')
-        ? 'light'
-        : null)
+    // The stylesheet decides the same way: dark beats light, and an empty or unknown value sets nothing.
+    ['dark', 'light'].find((name) => THEME_ATTRS.some((attr) => el.getAttribute(attr) === name) || el.classList?.contains(`design-theme-${name}`))
   const rawContrast = el.getAttribute('data-contrast')
   const rawDensity = el.getAttribute('data-density')
   return {

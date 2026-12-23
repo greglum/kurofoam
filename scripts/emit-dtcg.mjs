@@ -1,13 +1,6 @@
-import {
-  apcaContrast,
-  contrastRatio,
-  hexToOklch,
-  parseCssRgbColor,
-  parseCssShadowList,
-  srgbChannels,
-  toKebab,
-} from './lib/color.mjs'
-import { MODES, MODE_FILE_SLUGS, ROLES, SURFACES, collectContrastMetrics } from './lib/validate.mjs'
+import { apcaContrast, hexToOklch, parseCssRgbColor, parseCssShadowList, srgbChannels } from './lib/color.mjs'
+import { MODES, ROLES, SURFACES, assertExactKeys, toKebab } from './lib/model.mjs'
+import { collectChartSeparation, collectContrastMetrics } from './lib/validate.mjs'
 
 const ROLE_DESCRIPTIONS = {
   background: 'Primary canvas background',
@@ -45,55 +38,37 @@ const ROLE_DESCRIPTIONS = {
   warm: 'Editorial highlights, story markers, and selected states inside content',
   warmForeground: 'Text and icons on solid warm fills',
   warmSubtle: 'Sunrise-tinted surface for editorial highlights and story markers',
-  chart1: 'Primary series in coastal visualizations',
-  chart2: 'Secondary series in coastal visualizations',
-  chart3: 'Caution or threshold series in visualizations',
-  chart4: 'Agent-attributed series in visualizations',
-  chart5: 'Warm series for categorical charts (mirrors warm)',
+  chart1: 'Categorical series 1, sea teal',
+  chart2: 'Categorical series 2, deep blue',
+  chart3: 'Categorical series 3, ochre (identity only, not caution)',
+  chart4: 'Categorical series 4, violet (identity only, not AI)',
+  chart5: 'Categorical series 5, clay',
 }
+
+assertExactKeys(Object.keys(ROLE_DESCRIPTIONS), ROLES, 'ROLE_DESCRIPTIONS')
 
 function splitCssFamily(value) {
   return value.split(',').map((part) => part.trim().replace(/^['"]|['"]$/g, ''))
 }
 
+const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const dimension = (value) => ({ $type: 'dimension', $value: { value, unit: 'px' } })
+const mapTokens = (group, toToken, keyOf = (key) => key) =>
+  Object.fromEntries(Object.entries(group).map(([key, value]) => [keyOf(key), toToken(value, key)]))
+
 function buildCoreTokens(source) {
-  const space = {}
-  for (const [k, v] of Object.entries(source.space)) {
-    space[k] = { $type: 'dimension', $value: { value: v, unit: 'px' } }
-  }
-  const radius = {}
-  for (const [k, v] of Object.entries(source.radius)) {
-    radius[k] = { $type: 'dimension', $value: { value: v, unit: 'px' } }
-  }
-  const border = {}
-  for (const [k, v] of Object.entries(source.border)) {
-    border[toKebab(k)] = { $type: 'dimension', $value: { value: v, unit: 'px' } }
-  }
-  const fontFamily = {
-    display: { $type: 'fontFamily', $value: splitCssFamily(source.typography.display) },
-    ui: { $type: 'fontFamily', $value: splitCssFamily(source.typography.ui) },
-    prose: { $type: 'fontFamily', $value: splitCssFamily(source.typography.prose) },
-    mono: { $type: 'fontFamily', $value: splitCssFamily(source.typography.mono) },
-  }
-  const fontWeight = {}
-  for (const [k, v] of Object.entries(source.typography.weights)) {
-    fontWeight[k] = { $type: 'fontWeight', $value: v }
-  }
+  const { weights, scale, ...families } = source.typography
   const regularScale = new Set(['xs', 'sm', 'base'])
-  const typeScale = {}
-  for (const [k, entry] of Object.entries(source.typography.scale)) {
-    const lsPx = Number(((entry.letterSpacingEm ?? 0) * entry.sizePx).toFixed(3))
-    typeScale[k] = {
-      $type: 'typography',
-      $value: {
-        fontFamily: k === 'display' ? '{fontFamily.display}' : '{fontFamily.ui}',
-        fontSize: { value: entry.sizePx, unit: 'px' },
-        fontWeight: regularScale.has(k) ? '{fontWeight.regular}' : '{fontWeight.semibold}',
-        lineHeight: entry.lineHeight,
-        letterSpacing: { value: lsPx, unit: 'px' },
-      },
-    }
-  }
+  const typeScale = mapTokens(scale, (entry, k) => ({
+    $type: 'typography',
+    $value: {
+      fontFamily: k === 'display' ? '{fontFamily.display}' : '{fontFamily.ui}',
+      fontSize: { value: entry.sizePx, unit: 'px' },
+      fontWeight: regularScale.has(k) ? '{fontWeight.regular}' : '{fontWeight.semibold}',
+      lineHeight: entry.lineHeight,
+      letterSpacing: { value: Number(((entry.letterSpacingEm ?? 0) * entry.sizePx).toFixed(3)), unit: 'px' },
+    },
+  }))
   const duration = {
     instant: { $type: 'duration', $value: { value: source.motion.durationInstantMs, unit: 'ms' } },
     fast: { $type: 'duration', $value: { value: source.motion.durationFastMs, unit: 'ms' } },
@@ -103,21 +78,6 @@ function buildCoreTokens(source) {
   const cubicBezier = {
     calm: { $type: 'cubicBezier', $value: source.motion.easeCalm },
     out: { $type: 'cubicBezier', $value: source.motion.easeOut },
-  }
-  const density = {}
-  for (const [mode, entry] of Object.entries(source.density)) {
-    density[mode] = {}
-    for (const [k, v] of Object.entries(entry)) {
-      density[mode][toKebab(k)] = { $type: 'dimension', $value: { value: v, unit: 'px' } }
-    }
-  }
-  const breakpoint = {}
-  for (const [k, v] of Object.entries(source.breakpoints)) {
-    breakpoint[k] = { $type: 'dimension', $value: { value: v, unit: 'px' } }
-  }
-  const zIndex = {}
-  for (const [k, v] of Object.entries(source.zIndex)) {
-    zIndex[k] = { $type: 'number', $value: v }
   }
   const toDtcgColor = (c) => ({
     colorSpace: 'srgb',
@@ -156,17 +116,17 @@ function buildCoreTokens(source) {
 
   return {
     $description: 'Kurofoam core scale, typography, motion, density, and layout tokens (W3C DTCG 2025.10)',
-    space,
-    radius,
-    border,
-    fontFamily,
-    fontWeight,
+    space: mapTokens(source.space, dimension),
+    radius: mapTokens(source.radius, dimension),
+    border: mapTokens(source.border, dimension, toKebab),
+    fontFamily: mapTokens(families, (value) => ({ $type: 'fontFamily', $value: splitCssFamily(value) })),
+    fontWeight: mapTokens(weights, (value) => ({ $type: 'fontWeight', $value: value })),
     typeScale,
     duration,
     cubicBezier,
-    density,
-    breakpoint,
-    zIndex,
+    density: mapTokens(source.density, (entry) => mapTokens(entry, dimension, toKebab)),
+    breakpoint: mapTokens(source.breakpoints, dimension),
+    zIndex: mapTokens(source.zIndex, (value) => ({ $type: 'number', $value: value })),
     shadow,
     scrim,
   }
@@ -217,15 +177,18 @@ function buildManifest(source) {
   const accessibility = {}
   for (const surface of SURFACES) {
     accessibility[surface] = {}
-    for (const mode of MODES) {
-      const p = source.surfaces[surface][mode]
-      const metrics = collectContrastMetrics(p, mode.includes('HighContrast'))
-      accessibility[surface][mode] = {
+    for (const { key, isHighContrast } of MODES) {
+      const p = source.surfaces[surface][key]
+      const metrics = collectContrastMetrics(p, isHighContrast)
+      accessibility[surface][key] = {
         minTextContrastWcag: metrics.minTextContrastWcag,
         minControlContrastWcag: metrics.minControlContrastWcag,
         apcaBodyOnSurface: apcaContrast(p.foreground, p.surface),
         apcaMutedOnSurface: apcaContrast(p.mutedForeground, p.surface),
         apcaPrimaryButton: apcaContrast(p.primaryForeground, p.primary),
+        minChartSeparation: Object.fromEntries(
+          collectChartSeparation(p).map(({ vision, distance }) => [vision, Number(distance.toFixed(1))]),
+        ),
       }
     }
   }
@@ -233,43 +196,32 @@ function buildManifest(source) {
     meta: source.meta,
     roles: ROLES,
     surfaces: SURFACES,
-    modes: MODES,
+    modes: MODES.map((mode) => mode.key),
     accessibility,
     tokens: source,
   }
 }
 
-export function buildDtcgOutputs(source) {
-  const files = new Map()
-  files.set('tokens/dist/core.tokens.json', JSON.stringify(buildCoreTokens(source), null, 2) + '\n')
-  files.set('tokens/dist/kurofoam.resolver.json', JSON.stringify(buildResolver(), null, 2) + '\n')
-  files.set('tokens/dist/manifest.json', JSON.stringify(buildManifest(source), null, 2) + '\n')
+function colorToken(role, hex) {
+  return {
+    $type: 'color',
+    $description: ROLE_DESCRIPTIONS[role],
+    $value: { colorSpace: 'srgb', components: srgbChannels(hex), hex },
+    $extensions: { 'com.greglum.kurofoam': { oklch: hexToOklch(hex) } },
+  }
+}
 
-  for (const surfaceName of SURFACES) {
-    const modes = source.surfaces[surfaceName]
-    for (const mode of MODES) {
-      const doc = {}
-      for (const role of ROLES) {
-        const hex = modes[mode][role]
-        doc[toKebab(role)] = {
-          $type: 'color',
-          $description: ROLE_DESCRIPTIONS[role],
-          $value: {
-            colorSpace: 'srgb',
-            components: srgbChannels(hex),
-            hex,
-          },
-          $extensions: {
-            'com.greglum.kurofoam': {
-              oklch: hexToOklch(hex),
-            },
-          },
-        }
-      }
-      files.set(
-        `tokens/dist/${surfaceName}.${MODE_FILE_SLUGS[mode]}.tokens.json`,
-        JSON.stringify(doc, null, 2) + '\n',
-      )
+export function buildDtcgOutputs(source) {
+  const files = new Map([
+    ['tokens/dist/core.tokens.json', json(buildCoreTokens(source))],
+    ['tokens/dist/kurofoam.resolver.json', json(buildResolver())],
+    ['tokens/dist/manifest.json', json(buildManifest(source))],
+  ])
+  for (const surface of SURFACES) {
+    for (const { key, slug } of MODES) {
+      const palette = source.surfaces[surface][key]
+      const doc = Object.fromEntries(ROLES.map((role) => [toKebab(role), colorToken(role, palette[role])]))
+      files.set(`tokens/dist/${surface}.${slug}.tokens.json`, json(doc))
     }
   }
   return files

@@ -1,6 +1,6 @@
 {
   "name": "@greglum/kurofoam",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Kurofoam enterprise portable coastal design system for Web, React, Tailwind v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI.",
   "type": "module",
   "license": "MIT",
@@ -19,6 +19,9 @@
     "type": "git",
     "url": "git+https://github.com/greglum/kurofoam.git"
   },
+  "bin": {
+    "kurofoam": "bin/kurofoam.mjs"
+  },
   "exports": {
     ".": {
       "types": "./web/index.d.mts",
@@ -35,6 +38,7 @@
     "./tailwind.css": "./web/tailwind.css",
     "./shadcn.css": "./web/shadcn.css",
     "./components.css": "./web/components.css",
+    "./patterns.css": "./web/patterns.css",
     "./font.css": "./web/font.css",
     "./tokens.scss": "./web/tokens.scss",
     "./compat/shelfwake.css": "./web/compat/shelfwake.css",
@@ -57,23 +61,19 @@
     "./tokens/slate/dark-hc": "./tokens/dist/slate.dark-hc.tokens.json"
   },
   "files": [
-    "CHANGELOG.md",
     "DESIGN.md",
     "LICENSE",
     "README.md",
+    "bin/",
     "font/OFL.txt",
-    "font/README.md",
     "font/kurofoam-sans/OFL.txt",
-    "font/kurofoam-sans/README.md",
     "font/kurofoam-sans/kurofoam-sans-latin.woff2",
     "font/kurofoam-text/OFL.txt",
-    "font/kurofoam-text/README.md",
     "font/kurofoam-text/kurofoam-text-latin.woff2",
     "font/kurofoam-text/kurofoam-text-latin-ext.woff2",
     "font/kurofoam-text/kurofoam-text-italic-latin.woff2",
     "font/shelfwake-title.woff2",
-    "tokens/schema.json",
-    "tokens/source.json",
+    "skills/",
     "tokens/dist/",
     "web/"
   ],

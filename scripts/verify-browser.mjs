@@ -5,13 +5,15 @@ import { resolve } from 'node:path'
 import { findChromeBinary, launchPageCdp, startStaticServer } from './lib/cdp.mjs'
 import { contrastRatio } from './lib/color.mjs'
 import { verifyNestedCascade } from './lib/verify-browser-probes.mjs'
+import { verifyPatterns } from './lib/verify-patterns-probe.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const TOKENS = JSON.parse(readFileSync(resolve(ROOT, 'tokens/source.json'), 'utf8'))
 
 function rgbToHex(rgb) {
-  const m = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/)
+  const m = rgb.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/)
   assert.ok(m, `Expected rgb() string, got ${rgb}`)
+  assert.ok(m[4] === undefined || Number(m[4]) === 1, `Expected an opaque color, got ${rgb}`)
   return '#' + [m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, '0')).join('')
 }
 
@@ -24,14 +26,34 @@ function assertHexClose(actualHex, expectedHex, label) {
 }
 
 async function verifyStructureAndFont(cdp) {
-  const s = await cdp.evalExpr(`(() => {
+  const s = await cdp.evalExpr(`(async () => {
+    // Read before the okina probe below loads a face the page itself may not use.
+    const loaded = (family) => [...document.fonts].some((f) => f.family.replace(/["']/g, '') === family && f.status === 'loaded');
+    const sansLoaded = loaded('Kurofoam Sans');
+    const proseLoaded = loaded('Kurofoam Text');
+    // Swapping the fallback must not move the okina, or a fallback font is drawing it.
+    const okina = '\\u02bb';
+    await Promise.all(['Kurofoam Text', 'Shelfwake Title'].map((f) => document.fonts.load('100px "' + f + '"', okina)));
+    const okinaProbe = document.createElement('span');
+    okinaProbe.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;font-weight:400;';
+    okinaProbe.textContent = okina;
+    document.body.append(okinaProbe);
+    const okinaWidths = (prefix) => ['"Shelfwake Title"', 'monospace'].map((fallback) => {
+      okinaProbe.style.fontFamily = prefix + fallback;
+      return okinaProbe.getBoundingClientRect().width;
+    });
+    const okinaBundled = okinaWidths('"Kurofoam Text", ');
+    const okinaFallback = okinaWidths('');
+    okinaProbe.remove();
     const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(el => Number(el.tagName[1]));
     const probe = document.getElementById('btn-layer-probe');
     const skip = document.querySelector('.kf-skip-link');
     return {
-      sansLoaded: [...document.fonts].some(f => f.family.includes('Kurofoam Sans') && f.status === 'loaded'),
-      proseLoaded: [...document.fonts].some(f => f.family.includes('Kurofoam Text') && f.status === 'loaded'),
+      sansLoaded,
+      proseLoaded,
       okinaWidth: (() => { const el = document.getElementById('prose-okina'); return el ? el.getBoundingClientRect().width : 0; })(),
+      okinaBundled,
+      okinaFallback,
       tnumPunctDelta: (() => {
         const probe = document.createElement('span');
         probe.style.cssText = "position:absolute;visibility:hidden;font-family:'Kurofoam Sans';font-size:14px;white-space:nowrap;";
@@ -61,6 +83,8 @@ async function verifyStructureAndFont(cdp) {
   assert.ok(s.sansLoaded, 'Kurofoam Sans webfont must load')
   assert.ok(s.proseLoaded, 'Kurofoam Text prose webfont must load')
   assert.ok(s.okinaWidth > 2, `Kurofoam Text okina must advance (got ${s.okinaWidth}px)`)
+  assert.notEqual(s.okinaFallback[0], s.okinaFallback[1], 'The okina probe needs two fallbacks of different widths')
+  assert.equal(s.okinaBundled[0], s.okinaBundled[1], `Kurofoam Text must draw the okina itself (widths ${s.okinaBundled})`)
   assert.ok(s.tnumPunctDelta <= 0.5, `Kurofoam Sans tnum punctuation must match proportional width (delta ${s.tnumPunctDelta}px)`)
   assert.ok(s.hasLandmarks && s.hasSkipLink)
   for (let i = 1; i < s.headings.length; i++) {
@@ -222,14 +246,19 @@ async function runChecks() {
     await cdp.send('Network.enable')
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false })
 
-    const loadDone = new Promise((res) => {
+    const loadDone = new Promise((res, rej) => {
+      const deadline = Date.now() + 30_000
       const timer = setInterval(() => {
         if (cdp.events.some((e) => e.method === 'Page.loadEventFired')) {
           clearInterval(timer)
           res()
+        } else if (Date.now() > deadline) {
+          clearInterval(timer)
+          rej(new Error('Specimen page did not finish loading within 30s'))
         }
       }, 25)
     })
+    loadDone.catch(() => {}) // The await below reports it; this covers navigate failing first.
     await cdp.send('Page.navigate', { url: `${baseUrl}/specimen/index.html` })
     await loadDone
     await cdp.evalExpr(`(() => {
@@ -243,17 +272,19 @@ async function runChecks() {
     const checkedModes = await verifyEightModes(cdp)
     await verifyNestedCascade(cdp, baseUrl, { tokens: TOKENS, rgbToHex, assertHexClose })
     const targetHeight = await verifyMediaKeyboardAndReflow(cdp)
+    await verifyPatterns(cdp, baseUrl, { rgbToHex })
 
     const errs = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error'))
     const badHttp = cdp.events.filter((e) => e.method === 'Network.responseReceived' && e.params?.response?.status >= 400)
-    assert.equal(errs.length, 0)
-    assert.equal(badHttp.length, 0)
+    assert.equal(errs.length, 0, `Browser errors: ${JSON.stringify(errs.map((e) => e.params))}`)
+    assert.equal(badHttp.length, 0, `Failed requests: ${JSON.stringify(badHttp.map((e) => [e.params.response.status, e.params.response.url]))}`)
 
     console.log(
       JSON.stringify({
         status: 'PASS',
         checkedModes,
         nestedCascade: 'PASS',
+        patterns: 'PASS',
         emulatedMedia: 'PASS',
         keyboardAndDialog: 'PASS',
         reflow320px: 'PASS',
@@ -271,7 +302,7 @@ async function runChecks() {
       })
     }
     server.close()
-    rmSync(userDataDir, { recursive: true, force: true })
+    rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
   }
 }
 

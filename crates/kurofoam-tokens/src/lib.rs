@@ -22,8 +22,13 @@ pub struct ColorToken {
 
 impl ColorToken {
     /// Builds a token from its CSS role name, `#rrggbb` string, and `0x00RRGGBB` value at compile time.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `hex` is above `0x00FF_FFFF`. In a `const` context this is a compile error.
     #[must_use]
     pub const fn new(name: &'static str, hex_str: &'static str, hex: u32) -> Self {
+        assert!(hex <= 0x00FF_FFFF, "hex must use the 0x00RRGGBB layout");
         let [_, r, g, b] = hex.to_be_bytes();
         let rgb = [r, g, b];
         Self {
@@ -197,11 +202,65 @@ pub fn contrast_ratio(lhs: ColorToken, rhs: ColorToken) -> f64 {
 mod tests {
     use super::*;
 
+    const BLACK: ColorToken = ColorToken::new("black", "#000000", 0x0000_0000);
+    const WHITE: ColorToken = ColorToken::new("white", "#ffffff", 0x00FF_FFFF);
+
+    fn assert_close(actual: f64, expected: f64, label: &str) {
+        let difference = if actual > expected { actual - expected } else { expected - actual };
+        assert!(difference < 1e-8, "{label}: got {actual}, expected {expected}");
+    }
+
+    fn assert_contrast(mode: (Surface, Appearance), fg: ColorToken, bg: ColorToken, min: f64) {
+        let ratio = contrast_ratio(fg, bg);
+        assert!(ratio >= min, "{mode:?}: {} on {} is {ratio:.2}, needs {min}", fg.name, bg.name);
+    }
+
+    #[test]
+    #[should_panic(expected = "0x00RRGGBB")]
+    fn color_token_rejects_a_set_top_byte() {
+        let _ = ColorToken::new("invalid", "#112233", 0xFF11_2233);
+    }
+
+    // Expected values come from an independent `x ** 2.4` calculation of the WCAG 2.2 formula.
+    #[test]
+    fn luminance_math_matches_reference_values() {
+        for (value, expected) in [
+            (0.1, 0.003_981_071_705_534_974),
+            (0.25, 0.035_896_823_593_657_35),
+            (0.5, 0.189_464_570_813_799_78),
+            (0.75, 0.501_356_941_302_938_5),
+            (1.0, 1.0),
+        ] {
+            assert_close(pow_2_4(value), expected, "pow_2_4");
+        }
+        for (token, expected) in [
+            (BLACK, 0.0),
+            (WHITE, 1.0),
+            (ColorToken::new("red", "#ff0000", 0x00FF_0000), 0.2126),
+            (ColorToken::new("green", "#00ff00", 0x0000_FF00), 0.7152),
+            (ColorToken::new("blue", "#0000ff", 0x0000_00FF), 0.0722),
+            (ColorToken::new("mid gray", "#808080", 0x0080_8080), 0.215_860_500_113_899_26),
+            // These two grays sit on either side of the 0.04045 sRGB linear threshold.
+            (ColorToken::new("linear side", "#0a0a0a", 0x000A_0A0A), 0.003_035_269_835_488_375),
+            (ColorToken::new("curve side", "#0b0b0b", 0x000B_0B0B), 0.003_346_535_763_899_161),
+        ] {
+            assert_close(relative_luminance(token), expected, token.name);
+        }
+        let gray = ColorToken::new("gray", "#777777", 0x0077_7777);
+        assert_close(contrast_ratio(BLACK, WHITE), 21.0, "black on white");
+        assert_close(contrast_ratio(WHITE, BLACK), 21.0, "white on black");
+        assert_close(contrast_ratio(gray, WHITE), 4.478_089_453_577_214, "gray on white");
+    }
+
     #[test]
     fn canonical_colors_and_hex_channels_match() {
         let light = palette(Surface::Oceanic, Appearance::Light);
         assert_eq!(light.background.hex, 0x00F7_F5ED);
+        assert_eq!(light.background.hex_str, "#f7f5ed");
         assert_eq!(light.background.rgb, [0xF7, 0xF5, 0xED]);
+        for (channel, expected) in light.background.srgb.into_iter().zip([0.968_627, 0.960_784, 0.929_412]) {
+            assert!((expected - 1e-5..expected + 1e-5).contains(&channel), "srgb {channel}, expected {expected}");
+        }
         assert_eq!(light.primary.hex, 0x0017_6359);
         assert_eq!(palette(Surface::Slate, Appearance::Dark).primary.hex, 0x006C_D6CC);
     }
@@ -218,6 +277,7 @@ mod tests {
         for surface in surfaces {
             for (appearance, text_min, ctrl_min, is_hc) in modes {
                 let p = palette(surface, appearance);
+                let mode = (surface, appearance);
                 let grounds = [p.background, p.panel, p.surface, p.muted, p.elevated];
                 let inks = [
                     p.foreground,
@@ -232,13 +292,14 @@ mod tests {
                 ];
                 for bg in grounds {
                     for fg in inks {
-                        assert!(contrast_ratio(fg, bg) >= text_min);
+                        assert_contrast(mode, fg, bg, text_min);
                     }
-                    assert!(contrast_ratio(p.input, bg) >= ctrl_min);
-                    assert!(contrast_ratio(p.ring, bg) >= ctrl_min);
+                    assert_contrast(mode, p.input, bg, ctrl_min);
+                    assert_contrast(mode, p.ring, bg, ctrl_min);
                 }
                 if is_hc {
-                    assert!(contrast_ratio(p.border_strong, p.surface) >= ctrl_min);
+                    assert_contrast(mode, p.border_strong, p.surface, ctrl_min);
+                    assert_contrast(mode, p.border_strong, p.background, ctrl_min);
                 }
                 for (fg, bg) in [
                     (p.primary_foreground, p.primary),
@@ -252,7 +313,7 @@ mod tests {
                     (p.ai_foreground, p.ai),
                     (p.warm_foreground, p.warm),
                 ] {
-                    assert!(contrast_ratio(fg, bg) >= text_min);
+                    assert_contrast(mode, fg, bg, text_min);
                 }
                 for (ink, subtle) in [
                     (p.primary, p.primary_subtle),
@@ -263,12 +324,12 @@ mod tests {
                     (p.ai, p.ai_subtle),
                     (p.warm, p.warm_subtle),
                 ] {
-                    assert!(contrast_ratio(p.foreground, subtle) >= text_min);
-                    assert!(contrast_ratio(ink, subtle) >= text_min);
+                    assert_contrast(mode, p.foreground, subtle, text_min);
+                    assert_contrast(mode, ink, subtle, text_min);
                 }
                 for chart in [p.chart1, p.chart2, p.chart3, p.chart4, p.chart5] {
-                    assert!(contrast_ratio(chart, p.background) >= ctrl_min);
-                    assert!(contrast_ratio(chart, p.surface) >= ctrl_min);
+                    assert_contrast(mode, chart, p.background, ctrl_min);
+                    assert_contrast(mode, chart, p.surface, ctrl_min);
                 }
             }
         }

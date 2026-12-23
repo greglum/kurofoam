@@ -1,0 +1,122 @@
+{
+  "rules": [
+    "Set the surface explicitly: `slate` for dense tools, `oceanic` for editorial and calm consumer screens. Do not mix them on one screen.",
+    "Use one primary action per region. Every other action is secondary or quiet.",
+    "Take color, type, spacing, radius, shadow, and motion from Kurofoam. If nothing fits, report the gap instead of inventing a value.",
+    "Reuse the app's own components first, then Kurofoam classes or modifiers, then semantic tokens. Do not recreate a primitive that exists.",
+    "Group with space. Use `space-2` or `space-3` inside a group, `space-4` inside a section, and `space-8` between sections. If the gaps match, the groups disappear.",
+    "Lead with the main work at full width. On wide screens, put supporting sections side by side instead of in one long column.",
+    "Color never carries meaning alone. Pair it with a label, icon, or shape.",
+    "`ai` marks machine-authored changes awaiting review. `warm` marks editorial highlights. Neither is decoration.",
+    "Chart series use `chart1` to `chart5` in order and stay with their entity when filters change. Status colors never stand in for a series. Label series directly or add a legend.",
+    "Badges are for states that need action and for filters. Counts, dates, and durations are plain text with tabular numerals.",
+    "Design loading, empty, error, and stale states with the main state. An error says what failed and what to do next.",
+    "Use sentence case, short verb-first button labels, and real content in examples.",
+    "Do not add uppercase tracked eyebrows, colored side stripes, nested cards, hover lift, gradient text, glows, or opening rows of equal metric cards."
+  ],
+  "webPage": [
+    "<body class=\"kf-page\">",
+    "  <a class=\"kf-skip-link\" href=\"#main\">Skip to releases</a>",
+    "  <div class=\"kf-app\">",
+    "    <aside class=\"kf-sidebar kf-stack\">...</aside>",
+    "    <main class=\"kf-main kf-stack\" id=\"main\" style=\"--kf-gap: var(--kf-space-8)\">",
+    "      <header class=\"kf-page-head\">...</header>",
+    "      <section class=\"kf-stack\" style=\"--kf-gap: var(--kf-space-3)\">main table, board, or timeline</section>",
+    "      <div class=\"kf-grid\" style=\"--kf-gap: var(--kf-space-8); --kf-grid-min: 300px\">",
+    "        <section class=\"kf-stack\" style=\"--kf-gap: var(--kf-space-3)\">chart</section>",
+    "        <section class=\"kf-stack\" style=\"--kf-gap: var(--kf-space-3)\">form</section>",
+    "      </div>",
+    "    </main>",
+    "  </div>",
+    "</body>"
+  ],
+  "web": [
+    {
+      "group": "Page and layout",
+      "entries": [
+        { "name": "kf-page", "use": "Put on `body`. Sets ground, ink, UI face, size, and line height.", "html": "<body class=\"kf-page\">" },
+        { "name": "kf-app", "parts": ["kf-sidebar", "kf-main"], "use": "Sidebar shell for tools. Collapses to one column below 768px. Set `--kf-main-width` to change the content width.", "html": "<div class=\"kf-app\"><aside class=\"kf-sidebar\">...</aside><main class=\"kf-main kf-stack\">...</main></div>" },
+        { "name": "kf-page-head", "use": "Page title on the left, actions on the right. Wraps when narrow.", "html": "<header class=\"kf-page-head\"><h1 class=\"kf-title\">Releases</h1><button class=\"kf-btn kf-btn-primary\">New release</button></header>" },
+        { "name": "kf-stack", "use": "Vertical rhythm. Set `--kf-gap` to a space token to tighten or loosen.", "html": "<div class=\"kf-stack\" style=\"--kf-gap: var(--kf-space-2)\">...</div>" },
+        { "name": "kf-cluster", "use": "Wrapping row for buttons, filters, and badges." },
+        { "name": "kf-grid", "use": "Equal columns that reflow without breakpoints. Set `--kf-grid-min` for the minimum column width." },
+        { "name": "kf-scroll", "use": "Wide tables and code. Keyboard users need `tabindex=\"0\"`, a role, and a name.", "html": "<div class=\"kf-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Release history\"><table class=\"kf-table\">...</table></div>" }
+      ]
+    },
+    {
+      "group": "Type",
+      "entries": [
+        { "name": "kf-title", "use": "The page title. One per page." },
+        { "name": "kf-heading", "use": "Section, card, and dialog headings. Pick `h2` or `h3` by document order." },
+        { "name": "kf-lead", "use": "One introductory paragraph in the prose face." },
+        { "name": "kf-meta", "use": "Dates, counts, captions, and other secondary text." },
+        { "name": "kf-display", "use": "Display face for a hero heading. Set the size with a `--kf-text-*` token." },
+        { "name": "kf-prose", "use": "Prose face for reading passages and Hawaiian text." },
+        { "name": "kf-num", "use": "Tabular numerals for values that align or change in place." },
+        { "name": "kf-link", "use": "Links inside text. Navigation uses `kf-nav-item`." }
+      ]
+    },
+    {
+      "group": "Actions and choices",
+      "entries": [
+        { "name": "kf-btn", "variants": ["kf-btn-primary", "kf-btn-quiet", "kf-btn-danger", "kf-btn-pill"], "use": "Actions. Bare `kf-btn` is secondary. Danger is only for destructive actions.", "html": "<button type=\"button\" class=\"kf-btn kf-btn-primary\">Save changes</button>" },
+        { "name": "kf-seg", "use": "Two to five short, mutually exclusive views. Buttons carry `aria-pressed`.", "html": "<div class=\"kf-seg\" role=\"group\" aria-label=\"Range\"><button type=\"button\" aria-pressed=\"true\">Week</button><button type=\"button\" aria-pressed=\"false\">Month</button></div>" },
+        { "name": "kf-nav", "parts": ["kf-nav-item"], "use": "Primary navigation. Mark the current page with `aria-current=\"page\"`.", "html": "<nav class=\"kf-nav\" aria-label=\"Main\"><a class=\"kf-nav-item\" href=\"/releases\" aria-current=\"page\">Releases</a></nav>" },
+        { "name": "kf-menu", "parts": ["kf-menu-item", "kf-menu-item-danger"], "use": "Popover list of actions. Uses the native `popover` attribute, and the app sets its position.", "html": "<button type=\"button\" class=\"kf-btn\" popovertarget=\"row-menu\">Actions</button><div id=\"row-menu\" class=\"kf-menu\" popover><button type=\"button\" class=\"kf-menu-item\">Duplicate</button></div>" }
+      ]
+    },
+    {
+      "group": "Forms",
+      "entries": [
+        { "name": "kf-label", "use": "Wraps label text and its field." },
+        { "name": "kf-field", "use": "Text inputs, selects, and textareas. Fills a `kf-label` or `kf-stack`. Set `aria-invalid` and `aria-describedby` on error.", "html": "<label class=\"kf-label\">Release name<input class=\"kf-field\" aria-invalid=\"true\" aria-describedby=\"name-error\"></label><span id=\"name-error\" class=\"kf-error-text\">Enter a release name.</span>" },
+        { "name": "kf-help", "use": "Hint below a field." },
+        { "name": "kf-error-text", "use": "Error below a field. Link it with `aria-describedby`." },
+        { "name": "kf-check", "use": "Label around a native checkbox or radio.", "html": "<label class=\"kf-check\"><input type=\"checkbox\"> Notify the team</label>" }
+      ]
+    },
+    {
+      "group": "Containers",
+      "entries": [
+        { "name": "kf-card", "variants": ["kf-card-elevated"], "use": "One self-contained item. Never nest cards. A plain section with a heading is often enough." },
+        { "name": "kf-panel", "use": "Quiet side or tool area on the panel ground." },
+        { "name": "kf-floating", "use": "Custom drawers and popovers. Prefer `kf-menu` or `kf-dialog` when they fit." },
+        { "name": "kf-dialog", "parts": ["kf-dialog-footer"], "use": "Native `dialog` opened with `showModal()`. The footer holds at most one primary action.", "html": "<dialog class=\"kf-dialog\" aria-labelledby=\"dialog-title\"><h2 id=\"dialog-title\" class=\"kf-heading\">Delete release?</h2><div class=\"kf-dialog-footer\"><button type=\"button\" class=\"kf-btn\">Cancel</button><button type=\"button\" class=\"kf-btn kf-btn-danger\">Delete release</button></div></dialog>" },
+        { "name": "kf-divider", "use": "Hairline between groups when space alone is not enough." }
+      ]
+    },
+    {
+      "group": "Data and status",
+      "entries": [
+        { "name": "kf-table", "use": "Comparable records. Use `th scope`, and wrap wide tables in `kf-scroll`." },
+        { "name": "kf-facts", "use": "A `dl` of label and value pairs. Prefer it to a row of metric cards.", "html": "<dl class=\"kf-facts\"><dt>Owner</dt><dd>Platform</dd><dt>Checks</dt><dd>14 of 14 passed</dd></dl>" },
+        { "name": "kf-badge", "variants": ["kf-badge-primary", "kf-badge-accent", "kf-badge-success", "kf-badge-warning", "kf-badge-danger", "kf-badge-ai", "kf-badge-warm", "kf-badge-solid-primary", "kf-badge-solid-success", "kf-badge-solid-warning", "kf-badge-solid-danger", "kf-badge-solid-ai", "kf-badge-solid-warm"], "use": "A state that needs action, or an active filter. Solid tones are for the one state that must win." },
+        { "name": "kf-callout", "variants": ["kf-callout-info", "kf-callout-success", "kf-callout-warning", "kf-callout-danger", "kf-callout-ai", "kf-callout-warm"], "use": "A message tied to nearby content. Say what happened and the next step.", "html": "<div class=\"kf-callout kf-callout-danger\" role=\"alert\"><strong>Upload failed</strong><span>The file is over 20 MB. Choose a smaller file.</span></div>" },
+        { "name": "kf-progress", "use": "Native `progress` with a label and a visible value.", "html": "<label class=\"kf-label\">Upload, 60%<progress class=\"kf-progress\" max=\"100\" value=\"60\">60%</progress></label>" },
+        { "name": "kf-empty", "use": "Nothing here yet. Say what belongs here and offer one action." },
+        { "name": "kf-skeleton", "use": "Loading placeholder shaped like the content. Set `aria-busy` on the region." }
+      ]
+    },
+    {
+      "group": "Accessibility helpers",
+      "entries": [
+        { "name": "kf-skip-link", "use": "First focusable element. Points at the main content." },
+        { "name": "kf-sr-only", "use": "Text for screen readers only." }
+      ]
+    }
+  ],
+  "swift": [
+    { "api": ".kurofoamSurface(_:)", "symbol": "func kurofoamSurface", "use": "Set `.oceanic` or `.slate` once near the root." },
+    { "api": ".kurofoamDensity(_:)", "symbol": "func kurofoamDensity", "use": "Set `.comfortable` or `.compact` near the root." },
+    { "api": ".kurofoamTint()", "symbol": "func kurofoamTint", "use": "Give native controls the primary color." },
+    { "api": ".kurofoamCard(elevated:cornerRadius:)", "symbol": "func kurofoamCard", "use": "Card fill, border, radius, and padding for one self-contained item. Never nest." },
+    { "api": "KurofoamButtonStyle(role:)", "symbol": "struct KurofoamButtonStyle", "use": "`.primary`, `.secondary`, `.quiet`, or `.danger`. One primary per region. Leave toolbar and sheet buttons native." },
+    { "api": "KurofoamBadge(_:tone:solid:)", "symbol": "struct KurofoamBadge", "use": "A state that needs action. Not for counts or dates." },
+    { "api": ".kurofoamDisplayText()", "symbol": "func kurofoamDisplayText", "use": "Rounded display design for a title that uses a Dynamic Type style." },
+    { "api": ".kurofoamMonospacedDigits()", "symbol": "func kurofoamMonospacedDigits", "use": "Values that align or change in place." },
+    { "api": "KurofoamPalette.palette(for:)", "symbol": "static func palette(for", "use": "Semantic colors for the current surface. `Color.kurofoam` is oceanic and `Color.kurofoamSlate` is slate." },
+    { "api": "KurofoamSpacing", "symbol": "enum KurofoamSpacing", "use": "Padding and stack spacing: `zero` 0, `xxs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 20, `xl` 24, `xxl` 32, `space10` 40, `xxxl` 48, `section` 64." },
+    { "api": "KurofoamRadius", "symbol": "enum KurofoamRadius", "use": "`control` 8, `workbenchCard` 12, `card` 20, `editorial` 28, `pill`." },
+    { "api": "KurofoamMotion.calm(reduceMotion:)", "symbol": "static func calm", "use": "Animation for a user-triggered change. Pass `accessibilityReduceMotion`." }
+  ]
+}
