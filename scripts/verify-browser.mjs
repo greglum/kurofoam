@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { findChromeBinary, launchPageCdp, startStaticServer } from './lib/cdp.mjs'
 import { contrastRatio } from './lib/color.mjs'
 import { verifyNestedCascade } from './lib/verify-browser-probes.mjs'
+import { verifyEditorial } from './lib/verify-editorial-probe.mjs'
 import { verifyPatterns } from './lib/verify-patterns-probe.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -313,6 +314,7 @@ async function runChecks() {
     await verifyNestedCascade(cdp, baseUrl, { tokens: TOKENS, rgbToHex, assertHexClose })
     const targetHeight = await verifyMediaKeyboardAndReflow(cdp)
     await verifyPatterns(cdp, baseUrl, { rgbToHex })
+    await verifyEditorial(cdp, baseUrl, { rgbToHex, tokens: TOKENS })
     await verifyStory(cdp, baseUrl)
 
     const errs = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error'))
@@ -326,6 +328,7 @@ async function runChecks() {
         checkedModes,
         nestedCascade: 'PASS',
         patterns: 'PASS',
+        editorial: 'PASS',
         story: 'PASS',
         emulatedMedia: 'PASS',
         keyboardAndDialog: 'PASS',

@@ -10,7 +10,7 @@
 **One validated design source for web, SwiftUI, and Rust, with a guide and a check for coding agents.**
 
 [![CI](https://github.com/greglum/kurofoam/actions/workflows/ci.yml/badge.svg)](https://github.com/greglum/kurofoam/actions/workflows/ci.yml)
-![Version v0.6.1](https://img.shields.io/badge/release-v0.6.1-176359?style=flat)
+![Version v0.7.0](https://img.shields.io/badge/release-v0.7.0-176359?style=flat)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime_deps-0-1c5a90?style=flat)
 ![WCAG 2.2 AA & AAA](https://img.shields.io/badge/WCAG_2.2-AA_%26_AAA-1c6642?style=flat)
 
@@ -25,7 +25,7 @@
 ### Web and React
 
 ```sh
-pnpm add github:greglum/kurofoam#v0.6.1
+pnpm add github:greglum/kurofoam#v0.7.0
 ```
 
 ```ts
@@ -33,6 +33,7 @@ import '@greglum/kurofoam/css'
 import '@greglum/kurofoam/font.css'
 import '@greglum/kurofoam/components.css' // optional controls, containers, status
 import '@greglum/kurofoam/patterns.css'   // optional page layout, navigation, menus
+import '@greglum/kurofoam/editorial.css'  // optional, with data-style="editorial" on html
 import { applyKurofoamTheme } from '@greglum/kurofoam'
 
 applyKurofoamTheme(document.documentElement, {
@@ -62,54 +63,23 @@ In `shadcn.css`, `--accent` is the menu hover fill. Kurofoam's blue stays on `--
 ### SwiftUI (macOS 15+ and iOS 18+)
 
 ```swift
-dependencies: [
-    .package(url: "https://github.com/greglum/kurofoam.git", from: "0.6.1")
-]
+.package(url: "https://github.com/greglum/kurofoam.git", from: "0.7.0")
 ```
 
-```swift
-import SwiftUI
-import Kurofoam
-
-struct CapacityCard: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: KurofoamSpacing.xs) {
-            Text("Weekly capacity").font(.headline)
-            Text("32h scheduled")
-                .kurofoamMonospacedDigits()
-                .foregroundStyle(Color.kurofoamSlate.mutedForeground)
-        }
-        .kurofoamCard()
-        .kurofoamSurface(.slate)
-    }
-}
-```
-
-Leave system bars and sheets native. See [docs/porting/swiftui.md](docs/porting/swiftui.md).
+Link the `Kurofoam` product, then use `.kurofoamSurface(.slate)`, `.kurofoamCard()`, and `KurofoamButtonStyle`. Leave system bars and sheets native. Setup and examples: [docs/porting/swiftui.md](docs/porting/swiftui.md).
 
 ### Rust, GPUI, and Tauri
 
 ```toml
-[dependencies]
-kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.6.1" }
+kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.7.0" }
 ```
 
-```rust
-use kurofoam_tokens::{palette, radius, space, Appearance, Surface};
-
-let theme = palette(Surface::Slate, Appearance::Dark);
-let bg_hex: u32 = theme.background.hex; // pass directly to gpui::rgb(theme.primary.hex)
-let primary_srgb: [f32; 3] = theme.primary.srgb;
-let card_radius_px: u16 = radius::LG;
-let card_pad_px: u16 = space::S4;
-```
-
-See [docs/porting/rust-gpui-tauri.md](docs/porting/rust-gpui-tauri.md).
+`palette(Surface::Slate, Appearance::Dark)` returns every role as `hex` and `srgb`, beside the `space` and `radius` scales. Setup and examples: [docs/porting/rust-gpui-tauri.md](docs/porting/rust-gpui-tauri.md).
 
 ## Use it with coding agents
 
 - **[skills/kurofoam/SKILL.md](skills/kurofoam/SKILL.md):** a short workflow and rules, with separate references for [web](skills/kurofoam/references/web.md), [SwiftUI](skills/kurofoam/references/swift.md), and [tokens](skills/kurofoam/references/tokens.md). The build fails if they name a class or Swift API that does not exist, or miss a class that does.
-- **`kurofoam check <paths>`:** finds raw colors, unknown `kf-` classes and tokens, retired names, and styling the system rules out. It reads source, so a person still judges layout and hierarchy. It exits 0 when clean, 1 with findings, and 2 when it could not check anything, and skips any named file of an unsupported type with a note on stderr. Waive a finding with a `kurofoam-ignore: <reason>` comment on the same line or alone on the line above, or waive a file that defines tokens or holds color data with `kurofoam-ignore-file: <reason>`.
+- **`kurofoam check <paths>`:** finds raw colors, unknown `kf-` classes and tokens, retired names, and styling the system rules out. Exit codes and waivers are in step 5 of [SKILL.md](skills/kurofoam/SKILL.md).
 
 Agents often skip a skill nobody points them to. Add this to the app's `AGENTS.md` or `CLAUDE.md`:
 
@@ -139,7 +109,7 @@ For a Swift app, copy `skills/kurofoam` into the app's skills folder and run `bi
 
 Both use the same role names in `light`, `dark`, `lightHighContrast`, and `darkHighContrast`. [DESIGN.md](DESIGN.md) has the rules and the full color table, and [manifest.json](tokens/dist/manifest.json) has the measured contrast.
 
-To browse the specimens, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/specimen/` for controls, [page patterns](specimen/patterns.html) or the [hourly chart](specimen/data-story.html).
+To browse the specimens, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/specimen/` for controls, [page patterns](specimen/patterns.html), the [hourly chart](specimen/data-story.html), or the [editorial style](specimen/editorial.html).
 
 ## Package exports
 
@@ -156,6 +126,8 @@ To browse the specimens, run `python3 -m http.server 4173` and open `http://127.
 | `@greglum/kurofoam/shadcn.css` | `web/shadcn.css` | shadcn/ui CSS variable bridge preserving `--kf-accent` |
 | `@greglum/kurofoam/components.css` | `web/components.css` | Opt-in cards, buttons, badges, fields, callouts, tables, modal dialogs |
 | `@greglum/kurofoam/patterns.css` | `web/patterns.css` | Opt-in page layout, type, navigation, menus, and progress |
+| `@greglum/kurofoam/editorial.css` | `web/editorial.css` | Opt-in editorial type and action, with `data-style="editorial"` |
+| `@greglum/kurofoam/editorial-tokens.css` | `web/editorial-tokens.css` | Editorial tokens alone, imported by `editorial.css` |
 | `@greglum/kurofoam/font.css` | `web/font.css` | `@font-face` declarations for `Kurofoam Sans`, `Kurofoam Text`, deprecated `Shelfwake Title`, and their fallbacks |
 | `@greglum/kurofoam/tokens.scss` | `web/tokens.scss` | SCSS scale variables and `$kf-palettes` map |
 | `@greglum/kurofoam/compat/shelfwake.css` | `web/compat/shelfwake.css` | Deprecated v0.1 `--sw-*` and `[data-contrast]` CSS bridge |
@@ -170,21 +142,11 @@ To browse the specimens, run `python3 -m http.server 4173` and open `http://127.
 
 ## Migrating from Shelfwake v0.1
 
-Existing Shelfwake v0.1 apps upgrade without breaking changes:
-
-1. **Web CSS & JS:** Switch `@greglum/shelfwake` to `@greglum/kurofoam`, and optionally import `@greglum/kurofoam/compat/shelfwake.css` (all 23 `--sw-*` color roles, 55 `--sw-*` variables in total) alongside `@greglum/kurofoam/components.css` (retaining `.sw-*`, `.sw-num`, and `.sw-display` selectors) while migrating to `--kf-*` and `.kf-*`.
-2. **HTML attributes:** `[data-shelfwake-theme]` and `.design-theme-{light,dark}` remain supported alongside `[data-theme]`.
-3. **SwiftUI:** Point your package URL at `https://github.com/greglum/kurofoam.git` and import `Kurofoam`, or keep linking the `Shelfwake` target temporarily with deprecation renames (including `ShelfwakeRadius` and the four-tuple `resolveRGB` overload).
-
-These Shelfwake names are deprecated. They stay in every 0.x release and are removed in 1.0.0.
+Shelfwake v0.1 apps upgrade without breaking changes. The deprecated names stay in every 0.x release. See [docs/porting/shelfwake-migration.md](docs/porting/shelfwake-migration.md).
 
 ## Verification
 
-```sh
-./scripts/verify.sh --strict
-```
-
-This checks file length, generated-file drift, contrast and chart separation, Node tests, font binaries, the npm tarball and its strict TypeScript use, rendered CSS in headless Chromium, Swift tests and SwiftLint, Rust tests and Clippy, and secrets. `--strict` fails if a tool is missing. `--skip-tools` runs only the Node and font checks.
+`./scripts/verify.sh --strict` runs every check: generated-file drift, contrast, Node tests, fonts, the npm tarball, headless Chromium, Swift, Rust, and secrets. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 
@@ -195,7 +157,7 @@ This checks file length, generated-file drift, contrast and chart separation, No
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Build pipeline, CSS cascade, and platform guarantees |
 | [docs/porting/](docs/porting/web-react-tailwind.md) | [Web](docs/porting/web-react-tailwind.md), [SwiftUI](docs/porting/swiftui.md), [Rust](docs/porting/rust-gpui-tauri.md), and [DTCG or SCSS](docs/porting/dtcg-and-future-stacks.md) setup |
 | [docs/research/agent-ready-design-systems.md](docs/research/agent-ready-design-systems.md) | Sources behind the agent guide and current standards |
-| [docs/adr/](docs/adr/0001-kurofoam-identity-and-shelfwake-compatibility.md) | Decisions [0001](docs/adr/0001-kurofoam-identity-and-shelfwake-compatibility.md), [0002](docs/adr/0002-layered-css-and-light-dark-cascade.md), [0003](docs/adr/0003-zero-dependency-multi-stack-codegen.md), [0004](docs/adr/0004-warm-role-and-prose-face.md), [0005](docs/adr/0005-kurofoam-sans-and-display-typography.md), [0006](docs/adr/0006-categorical-chart-palette.md), [0007](docs/adr/0007-agent-guide-and-source-check.md), [0008](docs/adr/0008-one-brand-no-app-palettes.md) |
+| [docs/adr/](docs/adr/) | Architecture decisions, numbered from [0001](docs/adr/0001-kurofoam-identity-and-shelfwake-compatibility.md) |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) | Working on this repository |
 | [CHANGELOG.md](CHANGELOG.md) | Releases and migration notes |
 | Fonts | [Kurofoam Sans](font/kurofoam-sans/README.md), [Kurofoam Text](font/kurofoam-text/README.md), [Shelfwake Title](font/README.md) (deprecated) |

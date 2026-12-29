@@ -2,6 +2,7 @@
   "rules": [
     "Set the surface explicitly: `slate` for dense tools and technical graphics, `oceanic` for editorial and calm consumer screens. Do not mix them on one screen.",
     "For data stories, give one comparison most of the space. Label marks in place and verify single observations remain visible at phone width.",
+    "For editorial screens, set `data-style=\"editorial\"` on `html`: hairlines and space instead of cards, one `kf-ed-display`, one `kf-ed-action` per region.",
     "Use one primary action per region. Every other action is secondary or quiet.",
     "Take color, type, spacing, radius, shadow, and motion from Kurofoam. If nothing fits, report the gap instead of inventing a value.",
     "Reuse the app's own components first, then Kurofoam classes or modifiers, then semantic tokens. Do not recreate a primitive that exists.",
@@ -96,6 +97,16 @@
         { "name": "kf-progress", "use": "Native `progress` with a label and a visible value.", "html": "<label class=\"kf-label\">Upload, 60%<progress class=\"kf-progress\" max=\"100\" value=\"60\">60%</progress></label>" },
         { "name": "kf-empty", "use": "Nothing here yet. Say what belongs here and offer one action." },
         { "name": "kf-skeleton", "use": "Loading placeholder shaped like the content. Set `aria-busy` on the region." }
+      ]
+    },
+    {
+      "group": "Editorial style",
+      "entries": [
+        {"name": "kf-ed-page", "use": "Put on `body`, with `data-style=\"editorial\"` on `html` for the coastal paper, green ink, and teal palette."},
+        {"name": "kf-ed-kicker", "use": "Short label above a title. Not a heading."},
+        {"name": "kf-ed-display", "use": "The one large statement on a page. Regular weight, with size and tracking that follow the viewport."},
+        {"name": "kf-ed-lead", "use": "One introductory paragraph under the display line."},
+        {"name": "kf-ed-action", "use": "The one strong teal action in a region. Other actions use `kf-btn`."}
       ]
     },
     {

@@ -51,7 +51,7 @@ function splitCssFamily(value) {
   return value.split(',').map((part) => part.trim().replace(/^['"]|['"]$/g, ''))
 }
 
-const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const json = (value) => JSON.stringify(value) + '\n'
 const dimension = (value) => ({ $type: 'dimension', $value: { value, unit: 'px' } })
 const mapTokens = (group, toToken, keyOf = (key) => key) =>
   Object.fromEntries(Object.entries(group).map(([key, value]) => [keyOf(key), toToken(value, key)]))

@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.7.0] - 2026-12-29
+
+### Added
+- An opt-in editorial style. `data-style="editorial"` on `html` swaps the ground, ink, border, primary, accent, and ring roles for warm coastal paper, deep green ink, and dark teal actions (luminous mint in dark mode), in light, dark, and both high contrast modes. Cards lose their shadow and keep a hairline.
+- `@greglum/kurofoam/editorial.css`: a page ground, fluid display type, a sentence-case label, a lead paragraph, and one teal action. It imports the generated `editorial-tokens.css`, kept out of `kurofoam.css` so pages without the style pay nothing.
+- `--kf-ed-display-size`, `--kf-ed-display-leading`, and `--kf-ed-display-tracking` tokens. Display size and tracking follow the viewport, and tracking tightens as the type grows.
+- An `editorial` section in `tokens/source.json`. The build checks every status and chart role against the editorial grounds on both surfaces.
+- `specimen/editorial.html`, checked in headless Chromium for contrast in every mode, focus, tracking, and 320px reflow.
+- README keeps short Swift and Rust setup and links the full examples. The Shelfwake migration steps moved to `docs/porting/shelfwake-migration.md`.
+
+### Changed
+- `tokens/source.json` writes the space, radius, weight, and density scales on one line each, and the generated DTCG and manifest JSON in `tokens/dist/` is no longer indented. The values did not change. This keeps the npm package under its 200 KB budget.
+
 ## [0.6.1] - 2026-12-28
 
 - Refine Slate surfaces and the display type style. Kurofoam Sans now includes independent spacing letters for the Hawaiian ʻokina and modifier apostrophe.

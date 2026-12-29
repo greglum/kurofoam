@@ -53,6 +53,19 @@ export const ROLES = [
   ...CHART_ROLES,
 ]
 
+// Roles the opt-in editorial style replaces. Its accent roles follow primary, so one teal does both jobs.
+// Status, AI, warm, and chart roles stay with the surface.
+export const EDITORIAL_ROLES = ROLES.slice(0, ROLES.indexOf('ring') + 1).filter((role) => !role.startsWith('accent'))
+export const EDITORIAL_ACCENTS = ['accent', 'accentHover', 'accentForeground', 'accentSubtle']
+
+// The palette a page sees with data-style="editorial" on the given surface and mode.
+export function editorialPalette(source, surface, mode) {
+  const palette = { ...source.surfaces[surface][mode] }
+  for (const [role, modes] of Object.entries(source.editorial.roles)) palette[role] = modes[mode]
+  for (const accent of EDITORIAL_ACCENTS) palette[accent] = palette[accent.replace('accent', 'primary')]
+  return palette
+}
+
 // A hand-kept table that misses or repeats a key would silently drop or double generated output.
 export function assertExactKeys(actual, expected, label) {
   const missing = expected.filter((key) => !actual.includes(key))

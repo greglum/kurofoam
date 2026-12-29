@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { VISION_TYPES, contrastRatio, parseCssRgbColor, parseCssShadowList, perceivedDistance } from './color.mjs'
-import { CHART_ROLES, MODES, ROLES, SURFACES, assertExactKeys } from './model.mjs'
+import { CHART_ROLES, EDITORIAL_ROLES, MODES, ROLES, SURFACES, assertExactKeys, editorialPalette } from './model.mjs'
 
 const GROUNDS = ['background', 'panel', 'surface', 'muted', 'elevated']
 const INK_ROLES = [
@@ -76,6 +76,19 @@ function scaleEntry(entry, label) {
   checkShape({ letterSpacingEm: 0, ...entry }, label, { sizePx: positive, lineHeight: positive, letterSpacingEm: finite })
 }
 
+const hex = pattern(/^#[0-9a-f]{6}$/i, 'a #rrggbb hex color')
+
+// Fluid type grows from minPx at the narrowest viewport to maxPx at the widest.
+function fluidType(entry, label) {
+  checkShape(entry, label, { ...each(['minPx', 'maxPx', 'lineHeight'], positive), ...each(['trackingAtMinEm', 'trackingAtMaxEm'], finite) })
+  assert.ok(entry.minPx < entry.maxPx, `${label}.minPx must be below maxPx`)
+}
+
+function viewportRange(range, label) {
+  checkShape(range, label, { min: u16(1), max: u16(1) })
+  assert.ok(range.min < range.max, `${label}.min must be below max`)
+}
+
 // The one strict boundary: emitters iterate these objects, so each must hold exactly these keys.
 const SOURCE_SHAPE = {
   meta: shape({
@@ -116,6 +129,12 @@ const SOURCE_SHAPE = {
   ),
   breakpoints: shape(each(['sm', 'md', 'lg', 'xl'], u16(1))),
   zIndex: shape(each(['base', 'sticky', 'popover', 'modal', 'toast'], u16())),
+  // The editorial style replaces the ground, ink, and action roles on either surface.
+  editorial: shape({
+    viewportPx: viewportRange,
+    display: fluidType,
+    roles: shape(each(EDITORIAL_ROLES, shape(each(MODES.map((mode) => mode.key), hex)))),
+  }),
   // Palettes get their hex, role, contrast, and chart checks in validateSource.
   surfaces: shape(each(SURFACES, shape(each(MODES.map((mode) => mode.key), present)))),
 }
@@ -185,21 +204,24 @@ export function validateSource(source) {
         )
       }
       assertExactKeys(Object.keys(palette), ROLES, `${surfaceName}.${mode}`)
-      const metrics = collectContrastMetrics(palette, isHighContrast)
-      for (const [entries, min] of [[metrics.textEntries, metrics.textMin], [metrics.controlEntries, metrics.ctrlMin]]) {
-        for (const entry of entries) {
-          assert.ok(
-            entry.ratio >= min,
-            `${surfaceName}.${mode}: ${entry.fg} (${palette[entry.fg]}) on ${entry.bg} (${palette[entry.bg]}) is ${entry.ratio.toFixed(2)}:1 < ${min}:1`,
-          )
-        }
-      }
-      for (const { vision, min, pair, distance } of collectChartSeparation(palette)) {
-        assert.ok(
-          distance >= min,
-          `${surfaceName}.${mode}: ${pair.join(' and ')} are ${distance.toFixed(1)} apart in ${vision} vision < ${min}`,
-        )
-      }
+      checkPalette(palette, `${surfaceName}.${mode}`, isHighContrast)
+      // Status and chart roles stay with the surface, so they must also hold on the editorial grounds.
+      checkPalette(editorialPalette(source, surfaceName, mode), `editorial on ${surfaceName}.${mode}`, isHighContrast)
     }
+  }
+}
+
+function checkPalette(palette, label, isHighContrast) {
+  const metrics = collectContrastMetrics(palette, isHighContrast)
+  for (const [entries, min] of [[metrics.textEntries, metrics.textMin], [metrics.controlEntries, metrics.ctrlMin]]) {
+    for (const entry of entries) {
+      assert.ok(
+        entry.ratio >= min,
+        `${label}: ${entry.fg} (${palette[entry.fg]}) on ${entry.bg} (${palette[entry.bg]}) is ${entry.ratio.toFixed(2)}:1 < ${min}:1`,
+      )
+    }
+  }
+  for (const { vision, min, pair, distance } of collectChartSeparation(palette)) {
+    assert.ok(distance >= min, `${label}: ${pair.join(' and ')} are ${distance.toFixed(1)} apart in ${vision} vision < ${min}`)
   }
 }

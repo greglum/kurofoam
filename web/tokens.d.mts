@@ -66,6 +66,14 @@ export interface KurofoamTypeScaleSpec {
   letterSpacingEm?: number
 }
 
+export interface KurofoamFluidTypeSpec {
+  minPx: number
+  maxPx: number
+  lineHeight: number
+  trackingAtMinEm: number
+  trackingAtMaxEm: number
+}
+
 export interface KurofoamTokens {
   meta: {
     name: string
@@ -109,6 +117,11 @@ export interface KurofoamTokens {
   }
   breakpoints: Record<'sm' | 'md' | 'lg' | 'xl', number>
   zIndex: Record<'base' | 'sticky' | 'popover' | 'modal' | 'toast', number>
+  editorial: {
+    viewportPx: { min: number; max: number }
+    display: KurofoamFluidTypeSpec
+    roles: Record<'background' | 'panel' | 'surface' | 'muted' | 'elevated' | 'foreground' | 'mutedForeground' | 'border' | 'borderStrong' | 'input' | 'primary' | 'primaryHover' | 'primaryForeground' | 'primarySubtle' | 'ring', Record<keyof KurofoamSurfaceModes, string>>
+  }
   surfaces: {
     oceanic: KurofoamSurfaceModes
     slate: KurofoamSurfaceModes

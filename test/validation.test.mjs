@@ -39,6 +39,16 @@ test('validateSource rejects failing High Contrast AAA text contrast (< 7.0:1)',
   assert.throws(() => validateSource(s), /< 7:1/)
 })
 
+test('validateSource checks surface status roles against the editorial grounds', () => {
+  const s = cloneSource()
+  // Passes on the slate grounds but not on a darker editorial muted ground.
+  s.editorial.roles.muted.light = '#c4c4c0'
+  assert.throws(() => validateSource(s), /editorial on (oceanic|slate)\.light: .* on muted/)
+  const r = cloneSource()
+  r.editorial.display.maxPx = r.editorial.display.minPx
+  assert.throws(() => validateSource(r), /display\.minPx must be below maxPx/)
+})
+
 test('validateSource rejects failing AA control border contrast (< 3.0:1)', () => {
   const s = cloneSource()
   s.surfaces.oceanic.light.input = '#e0e6e4'

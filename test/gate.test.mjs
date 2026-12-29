@@ -16,6 +16,8 @@ const TOP_LEVEL = {
   [join('compat', 'shelfwake.css')]: ['@layer kurofoam.tokens'],
   'components.css': ['@layer kurofoam.base', '@layer kurofoam.components'],
   'patterns.css': ['@layer kurofoam.components'],
+  'editorial.css': ['@layer kurofoam.components'],
+  'editorial-tokens.css': ['@layer kurofoam.tokens'],
   'font.css': ['@font-face'],
   'tailwind.css': ['@theme inline'],
 }

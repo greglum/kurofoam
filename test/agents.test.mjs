@@ -69,7 +69,7 @@ test('kurofoam check separates clean, findings, and could-not-check by exit code
 
 test('agent guide cannot drift from shipped classes and Swift API', () => {
   const usage = JSON.parse(read('agents/usage.json'))
-  const css = read('web/components.css') + read('web/patterns.css')
+  const css = read('web/components.css') + read('web/patterns.css') + read('web/editorial.css')
   const swift = read('Sources/Kurofoam/KurofoamModifiers.swift') + read('Sources/Kurofoam/Generated/KurofoamMetrics.swift')
   assert.doesNotThrow(() => validateUsage(usage, css, swift))
   assert.throws(() => validateUsage(usage, `${css} .kf-new {}`, swift), /Undocumented class \.kf-new/)

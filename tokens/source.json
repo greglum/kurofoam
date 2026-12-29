@@ -4,71 +4,27 @@
     "package": "@greglum/kurofoam",
     "swiftModule": "Kurofoam",
     "rustCrate": "kurofoam-tokens",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "prefix": "kf",
     "displayFont": "Kurofoam Sans"
   },
-  "space": {
-    "0": 0,
-    "1": 4,
-    "2": 8,
-    "3": 12,
-    "4": 16,
-    "5": 20,
-    "6": 24,
-    "8": 32,
-    "10": 40,
-    "12": 48,
-    "16": 64
-  },
-  "radius": {
-    "none": 0,
-    "xs": 4,
-    "sm": 6,
-    "md": 8,
-    "lg": 12,
-    "xl": 20,
-    "editorial": 28,
-    "pill": 9999
-  },
+  "space": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64 },
+  "radius": { "none": 0, "xs": 4, "sm": 6, "md": 8, "lg": 12, "xl": 20, "editorial": 28, "pill": 9999 },
   "border": {
     "hairline": 1,
     "focusWidth": 2,
     "focusOffset": 2
   },
   "density": {
-    "comfortable": {
-      "fontSizeBodyPx": 14,
-      "rowPadYPx": 5,
-      "cardPadPx": 16,
-      "controlPadYPx": 7,
-      "controlPadXPx": 14,
-      "controlHeightPx": 36,
-      "tableHeadHeightPx": 40,
-      "tableCellPadYPx": 12
-    },
-    "compact": {
-      "fontSizeBodyPx": 13,
-      "rowPadYPx": 3,
-      "cardPadPx": 12,
-      "controlPadYPx": 5,
-      "controlPadXPx": 10,
-      "controlHeightPx": 32,
-      "tableHeadHeightPx": 32,
-      "tableCellPadYPx": 8
-    }
+    "comfortable": { "fontSizeBodyPx": 14, "rowPadYPx": 5, "cardPadPx": 16, "controlPadYPx": 7, "controlPadXPx": 14, "controlHeightPx": 36, "tableHeadHeightPx": 40, "tableCellPadYPx": 12 },
+    "compact": { "fontSizeBodyPx": 13, "rowPadYPx": 3, "cardPadPx": 12, "controlPadYPx": 5, "controlPadXPx": 10, "controlHeightPx": 32, "tableHeadHeightPx": 32, "tableCellPadYPx": 8 }
   },
   "typography": {
     "display": "'Kurofoam Sans', 'KS Fallback', 'KS Arial', -apple-system, sans-serif",
     "ui": "'Kurofoam Sans', 'KS Fallback', 'KS Arial', -apple-system, 'SF Pro Text', system-ui, sans-serif",
     "prose": "'Kurofoam Text', 'Kurofoam Text Fallback', 'Kurofoam Text Fallback Times', Georgia, 'Times New Roman', serif",
     "mono": "ui-monospace, 'SF Mono', Menlo, monospace",
-    "weights": {
-      "regular": 400,
-      "medium": 500,
-      "semibold": 600,
-      "bold": 700
-    },
+    "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
     "scale": {
       "xs": {
         "sizePx": 12,
@@ -146,6 +102,27 @@
     "popover": 40,
     "modal": 60,
     "toast": 80
+  },
+  "editorial": {
+    "viewportPx": { "min": 320, "max": 1280 },
+    "display": { "minPx": 40, "maxPx": 88, "lineHeight": 1.02, "trackingAtMinEm": -0.02, "trackingAtMaxEm": -0.04 },
+    "roles": {
+      "background": { "light": "#faf9f5", "dark": "#0b1513", "lightHighContrast": "#fcfbf8", "darkHighContrast": "#050c0b" },
+      "panel": { "light": "#f1efe8", "dark": "#071010", "lightHighContrast": "#efede6", "darkHighContrast": "#030807" },
+      "surface": { "light": "#ffffff", "dark": "#111f1c", "lightHighContrast": "#ffffff", "darkHighContrast": "#0c1916" },
+      "muted": { "light": "#ebeae3", "dark": "#182a26", "lightHighContrast": "#e8e7e0", "darkHighContrast": "#12221f" },
+      "elevated": { "light": "#fdfcf9", "dark": "#152420", "lightHighContrast": "#fdfdfb", "darkHighContrast": "#0f1e1b" },
+      "foreground": { "light": "#10261f", "dark": "#e8f3ef", "lightHighContrast": "#06150f", "darkHighContrast": "#f4fbf8" },
+      "mutedForeground": { "light": "#4a5e57", "dark": "#a6bdb6", "lightHighContrast": "#283b35", "darkHighContrast": "#c6dbd5" },
+      "border": { "light": "#dcdfd8", "dark": "#27403a", "lightHighContrast": "#5a6d67", "darkHighContrast": "#779a92" },
+      "borderStrong": { "light": "#85928d", "dark": "#4f6d66", "lightHighContrast": "#4c5f59", "darkHighContrast": "#8aaba3" },
+      "input": { "light": "#687a74", "dark": "#739189", "lightHighContrast": "#3f524c", "darkHighContrast": "#8fb2a9" },
+      "primary": { "light": "#0e5b51", "dark": "#86dcc4", "lightHighContrast": "#0a443c", "darkHighContrast": "#a6efdc" },
+      "primaryHover": { "light": "#0a463f", "dark": "#a9ead8", "lightHighContrast": "#06322c", "darkHighContrast": "#c6f6e9" },
+      "primaryForeground": { "light": "#f7fffc", "dark": "#062019", "lightHighContrast": "#ffffff", "darkHighContrast": "#03130f" },
+      "primarySubtle": { "light": "#dfece8", "dark": "#1a3530", "lightHighContrast": "#e9f0ee", "darkHighContrast": "#17302a" },
+      "ring": { "light": "#13776b", "dark": "#8fe3cc", "lightHighContrast": "#0a443c", "darkHighContrast": "#b0f3e2" }
+    }
   },
   "surfaces": {
     "oceanic": {

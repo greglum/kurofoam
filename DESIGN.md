@@ -17,6 +17,14 @@ Set the surface explicitly instead of relying on the default. Both surfaces shar
 
 Use Slate for technical graphics. Label one event in warm and context in muted foreground. Allow 24px margins at phone width. Use .kf-display for one short heading and tabular digits for aligned values. Check that the smallest observation survives in grayscale.
 
+## Editorial style
+
+Opt in with `data-style="editorial"` on `html` and [web/editorial.css](web/editorial.css) for pages that should read like print.
+
+- **Palette:** warm near-white paper, deep green ink, and one dark teal for actions, links, and focus; luminous mint on deep sea green in dark mode. Status and chart roles stay with the surface, checked on these grounds.
+- **Type:** Kurofoam Sans regular. `kf-ed-display` grows from 40px to 88px as tracking tightens from -0.02em to -0.04em. Labels stay in sentence case.
+- **Structure:** hairlines (`kf-divider`) and space. Cards go flat with a hairline at 8px radius. One `kf-ed-action` per region.
+
 ## Colors
 
 - **Teal (`primary`):** the primary action, the active selection, and focus (`ring`).
@@ -142,7 +150,7 @@ Durations become 0 under reduced motion on web. In SwiftUI, pass `accessibilityR
 
 ## Components
 
-- **Web:** [web/components.css](web/components.css) has controls, containers, and status. [web/patterns.css](web/patterns.css) has page layout, type, navigation, and menus. [references/web.md](skills/kurofoam/references/web.md) lists every class.
+- **Web:** [web/components.css](web/components.css) has controls, containers, and status. [web/patterns.css](web/patterns.css) has page layout, type, navigation, and menus. [web/editorial.css](web/editorial.css) has the editorial style. [references/web.md](skills/kurofoam/references/web.md) lists every class.
 - **SwiftUI:** cards, buttons, and badges are Kurofoam. Bars, sheets, lists, and fields stay native. See [references/swift.md](skills/kurofoam/references/swift.md).
 - **One primary action per region**, including dialog footers and toolbars.
 - **Badges** mark states that need a person to act, and active filters. Durations, counts, and timestamps are muted text.

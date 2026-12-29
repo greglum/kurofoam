@@ -1,3 +1,4 @@
+import { buildEditorialCss } from './emit-web-editorial.mjs'
 import { buildJsTokens } from './emit-web-types.mjs'
 import { parseCssRgbColor, parseCssShadowList, rgbaToHex8 } from './lib/color.mjs'
 import { CHART_ROLES, ROLES, SURFACES, toKebab } from './lib/model.mjs'
@@ -141,6 +142,8 @@ function compactCss(css) {
     .replace(/([:,(-])0\.(\d)/g, '$1.$2')
 }
 
+const ADAPTIVE_SEL = '[data-surface],[data-theme],[data-kurofoam-theme],[data-shelfwake-theme],[data-contrast],.dark,.design-theme-light,.design-theme-dark'
+
 function buildKurofoamCss(source) {
   const cmp = source.density.compact
   const com = source.density.comfortable
@@ -168,7 +171,7 @@ function buildKurofoamCss(source) {
     formatSurfaceContrastVars(source, ROLES),
     buildCoreAliases(),
     '}',
-    ':root,[data-surface],[data-theme],[data-kurofoam-theme],[data-shelfwake-theme],[data-contrast],.dark,.design-theme-light,.design-theme-dark{',
+    `:root,${ADAPTIVE_SEL}{`,
     '  ' + SURFACE_ADAPTIVE_VARS.join(''),
     '}',
     '@media (prefers-reduced-motion:reduce){:root{--kf-duration-instant:0ms;--kf-duration-fast:0ms;--kf-duration-base:0ms;--kf-duration-slow:0ms}}',
@@ -340,6 +343,7 @@ function buildScss(source) {
 export function buildWebOutputs(source) {
   const files = new Map()
   files.set('web/kurofoam.css', buildKurofoamCss(source))
+  files.set('web/editorial-tokens.css', compactCss(buildEditorialCss(source, ADAPTIVE_SEL, buildCoreAliases())))
   files.set('web/tailwind.css', buildTailwindCss(source))
   files.set('web/shadcn.css', buildShadcnCss(source))
   files.set('web/compat/shelfwake.css', buildShelfwakeCompatCss())

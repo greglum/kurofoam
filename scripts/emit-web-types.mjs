@@ -30,6 +30,14 @@ export interface KurofoamTypeScaleSpec {
   letterSpacingEm?: number
 }
 
+export interface KurofoamFluidTypeSpec {
+  minPx: number
+  maxPx: number
+  lineHeight: number
+  trackingAtMinEm: number
+  trackingAtMaxEm: number
+}
+
 export interface KurofoamTokens {
   meta: {
 ${fields(source.meta, 'string', '    ')}
@@ -55,6 +63,11 @@ ${elevationFields}
   }
   breakpoints: Record<${union(source.breakpoints)}, number>
   zIndex: Record<${union(source.zIndex)}, number>
+  editorial: {
+    viewportPx: { min: number; max: number }
+    display: KurofoamFluidTypeSpec
+    roles: Record<${union(source.editorial.roles)}, Record<keyof KurofoamSurfaceModes, string>>
+  }
   surfaces: {
 ${fields(source.surfaces, 'KurofoamSurfaceModes', '    ')}
   }

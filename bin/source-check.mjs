@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 
 const WEB_DIR = resolve(import.meta.dirname, '..', 'web')
-const PACKAGE_CSS = ['kurofoam.css', 'components.css', 'patterns.css', 'shadcn.css']
+const PACKAGE_CSS = ['kurofoam.css', 'components.css', 'patterns.css', 'editorial.css', 'editorial-tokens.css', 'shadcn.css']
 const STYLE_EXTS = new Set(['.css', '.scss'])
 const EXTS = new Set([...STYLE_EXTS, '.html', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.vue', '.svelte', '.astro', '.swift'])
 const TEST_FILE = /\.(?:test|spec)\.\w+$/

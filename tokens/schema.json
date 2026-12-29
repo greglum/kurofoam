@@ -15,6 +15,7 @@
     "elevation",
     "breakpoints",
     "zIndex",
+    "editorial",
     "surfaces"
   ],
   "properties": {
@@ -183,6 +184,40 @@
         "toast": { "type": "integer", "minimum": 0, "maximum": 65535 }
       }
     },
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["viewportPx", "display", "roles"],
+      "properties": {
+        "viewportPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "max": { "type": "integer", "minimum": 1, "maximum": 65535 }
+          }
+        },
+        "display": { "$ref": "#/$defs/fluidType" },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "background", "panel", "surface", "muted", "elevated",
+            "foreground", "mutedForeground", "border", "borderStrong", "input",
+            "primary", "primaryHover", "primaryForeground", "primarySubtle", "ring"
+          ],
+          "propertyNames": {
+            "enum": [
+              "background", "panel", "surface", "muted", "elevated",
+              "foreground", "mutedForeground", "border", "borderStrong", "input",
+              "primary", "primaryHover", "primaryForeground", "primarySubtle", "ring"
+            ]
+          },
+          "additionalProperties": { "$ref": "#/$defs/modeColors" }
+        }
+      }
+    },
     "surfaces": {
       "type": "object",
       "additionalProperties": false,
@@ -195,6 +230,29 @@
   },
   "$defs": {
     "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "fluidType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minPx", "maxPx", "lineHeight", "trackingAtMinEm", "trackingAtMaxEm"],
+      "properties": {
+        "minPx": { "type": "number", "exclusiveMinimum": 0 },
+        "maxPx": { "type": "number", "exclusiveMinimum": 0 },
+        "lineHeight": { "type": "number", "exclusiveMinimum": 0 },
+        "trackingAtMinEm": { "type": "number" },
+        "trackingAtMaxEm": { "type": "number" }
+      }
+    },
+    "modeColors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark", "lightHighContrast", "darkHighContrast"],
+      "properties": {
+        "light": { "$ref": "#/$defs/hexColor" },
+        "dark": { "$ref": "#/$defs/hexColor" },
+        "lightHighContrast": { "$ref": "#/$defs/hexColor" },
+        "darkHighContrast": { "$ref": "#/$defs/hexColor" }
+      }
+    },
     "densityMode": {
       "type": "object",
       "additionalProperties": false,
