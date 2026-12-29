@@ -182,12 +182,12 @@ pub const OCEANIC: SurfaceSet = SurfaceSet {
 };
 
 pub const SLATE_LIGHT: Palette = Palette {
-    background: ColorToken::new("background", "#edf1f3", 0x00ED_F1F3),
-    panel: ColorToken::new("panel", "#e3e9ec", 0x00E3_E9EC),
+    background: ColorToken::new("background", "#eff1ee", 0x00EF_F1EE),
+    panel: ColorToken::new("panel", "#e4e9e6", 0x00E4_E9E6),
     surface: ColorToken::new("surface", "#ffffff", 0x00FF_FFFF),
     muted: ColorToken::new("muted", "#d6dfe4", 0x00D6_DFE4),
     elevated: ColorToken::new("elevated", "#f6f9fa", 0x00F6_F9FA),
-    foreground: ColorToken::new("foreground", "#17252b", 0x0017_252B),
+    foreground: ColorToken::new("foreground", "#192623", 0x0019_2623),
     muted_foreground: ColorToken::new("muted-foreground", "#445a64", 0x0044_5A64),
     border: ColorToken::new("border", "#c8d5db", 0x00C8_D5DB),
     border_strong: ColorToken::new("border-strong", "#78868c", 0x0078_868C),
@@ -225,13 +225,13 @@ pub const SLATE_LIGHT: Palette = Palette {
 };
 
 pub const SLATE_DARK: Palette = Palette {
-    background: ColorToken::new("background", "#131b20", 0x0013_1B20),
-    panel: ColorToken::new("panel", "#0e1519", 0x000E_1519),
-    surface: ColorToken::new("surface", "#1c272e", 0x001C_272E),
-    muted: ColorToken::new("muted", "#24323b", 0x0024_323B),
-    elevated: ColorToken::new("elevated", "#273640", 0x0027_3640),
-    foreground: ColorToken::new("foreground", "#e5eef2", 0x00E5_EEF2),
-    muted_foreground: ColorToken::new("muted-foreground", "#a8bac4", 0x00A8_BAC4),
+    background: ColorToken::new("background", "#101719", 0x0010_1719),
+    panel: ColorToken::new("panel", "#0b1113", 0x000B_1113),
+    surface: ColorToken::new("surface", "#1b2528", 0x001B_2528),
+    muted: ColorToken::new("muted", "#242f33", 0x0024_2F33),
+    elevated: ColorToken::new("elevated", "#293539", 0x0029_3539),
+    foreground: ColorToken::new("foreground", "#e9efeb", 0x00E9_EFEB),
+    muted_foreground: ColorToken::new("muted-foreground", "#afbfbd", 0x00AF_BFBD),
     border: ColorToken::new("border", "#3c4f5a", 0x003C_4F5A),
     border_strong: ColorToken::new("border-strong", "#63747d", 0x0063_747D),
     input: ColorToken::new("input", "#839aa6", 0x0083_9AA6),

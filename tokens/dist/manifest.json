@@ -4,7 +4,7 @@
     "package": "@greglum/kurofoam",
     "swiftModule": "Kurofoam",
     "rustCrate": "kurofoam-tokens",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "prefix": "kf",
     "displayFont": "Kurofoam Sans"
   },
@@ -130,10 +130,10 @@
         }
       },
       "dark": {
-        "minTextContrastWcag": 5.85,
-        "minControlContrastWcag": 3.85,
-        "apcaBodyOnSurface": -92.7,
-        "apcaMutedOnSurface": -60.5,
+        "minTextContrastWcag": 5.93,
+        "minControlContrastWcag": 3.96,
+        "apcaBodyOnSurface": -93.8,
+        "apcaMutedOnSurface": -63.4,
         "apcaPrimaryButton": 71.2,
         "minChartSeparation": {
           "normal": 15.6,
@@ -176,7 +176,7 @@
       "package": "@greglum/kurofoam",
       "swiftModule": "Kurofoam",
       "rustCrate": "kurofoam-tokens",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "prefix": "kf",
       "displayFont": "Kurofoam Sans"
     },
@@ -502,12 +502,12 @@
       },
       "slate": {
         "light": {
-          "background": "#edf1f3",
-          "panel": "#e3e9ec",
+          "background": "#eff1ee",
+          "panel": "#e4e9e6",
           "surface": "#ffffff",
           "muted": "#d6dfe4",
           "elevated": "#f6f9fa",
-          "foreground": "#17252b",
+          "foreground": "#192623",
           "mutedForeground": "#445a64",
           "border": "#c8d5db",
           "borderStrong": "#78868c",
@@ -544,13 +544,13 @@
           "chart5": "#80382b"
         },
         "dark": {
-          "background": "#131b20",
-          "panel": "#0e1519",
-          "surface": "#1c272e",
-          "muted": "#24323b",
-          "elevated": "#273640",
-          "foreground": "#e5eef2",
-          "mutedForeground": "#a8bac4",
+          "background": "#101719",
+          "panel": "#0b1113",
+          "surface": "#1b2528",
+          "muted": "#242f33",
+          "elevated": "#293539",
+          "foreground": "#e9efeb",
+          "mutedForeground": "#afbfbd",
           "border": "#3c4f5a",
           "borderStrong": "#63747d",
           "input": "#839aa6",

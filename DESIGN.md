@@ -9,9 +9,13 @@ This file holds the visual contract. Agents building a screen should start with 
 | Surface | Character | Use for | Set with |
 | --- | --- | --- | --- |
 | `oceanic` (default) | Warm paper, sea-glass tints, deep blue-green dark | Editorial sites, journals, portfolios, calm consumer tools | `data-surface="oceanic"`, `.kurofoamSurface(.oceanic)`, `Surface::Oceanic` |
-| `slate` | Cool blue-grey, agave teal, flat cards | Workbenches, calendars, tables, multi-pane desktop tools | `data-surface="slate"`, `.kurofoamSurface(.slate)`, `Surface::Slate` |
+| `slate` | Mineral grey, agave teal, flat cards | Workbenches, calendars, tables, data stories | `data-surface="slate"`, `.kurofoamSurface(.slate)`, `Surface::Slate` |
 
 Set the surface explicitly instead of relying on the default. Both surfaces share role names and four appearances: `light`, `dark`, `lightHighContrast`, and `darkHighContrast`.
+
+## Data stories
+
+Use Slate for technical graphics. Label one event in warm and context in muted foreground. Allow 24px margins at phone width. Use .kf-display for one short heading and tabular digits for aligned values. Check that the smallest observation survives in grayscale.
 
 ## Colors
 
@@ -40,13 +44,13 @@ Every build checks these limits:
 
 | Role | Oceanic Light | Oceanic Dark | Slate Light | Slate Dark | Job |
 | --- | --- | --- | --- | --- | --- |
-| `background` | `#f7f5ed` | `#091518` | `#edf1f3` | `#131b20` | Canvas background |
-| `panel` | `#edeae0` | `#060f12` | `#e3e9ec` | `#0e1519` | Sidebars, shelves, chrome |
-| `surface` | `#fbfdfc` | `#112327` | `#ffffff` | `#1c272e` | Cards, inputs, list containers |
-| `muted` | `#dcebe7` | `#183137` | `#d6dfe4` | `#24323b` | Quiet fills, hover states, chips |
-| `elevated` | `#edf4f1` | `#162a2e` | `#f6f9fa` | `#273640` | Popovers, featured cards |
-| `foreground` | `#112923` | `#eaf5f1` | `#17252b` | `#e5eef2` | Primary text and headings |
-| `mutedForeground` | `#435e55` | `#aac1bc` | `#445a64` | `#a8bac4` | Secondary labels and metadata |
+| `background` | `#f7f5ed` | `#091518` | `#eff1ee` | `#101719` | Canvas background |
+| `panel` | `#edeae0` | `#060f12` | `#e4e9e6` | `#0b1113` | Sidebars, shelves, chrome |
+| `surface` | `#fbfdfc` | `#112327` | `#ffffff` | `#1b2528` | Cards, inputs, list containers |
+| `muted` | `#dcebe7` | `#183137` | `#d6dfe4` | `#242f33` | Quiet fills, hover states, chips |
+| `elevated` | `#edf4f1` | `#162a2e` | `#f6f9fa` | `#293539` | Popovers, featured cards |
+| `foreground` | `#112923` | `#eaf5f1` | `#192623` | `#e9efeb` | Primary text and headings |
+| `mutedForeground` | `#435e55` | `#aac1bc` | `#445a64` | `#afbfbd` | Secondary labels and metadata |
 | `border` | `#bdcdc7` | `#37545a` | `#c8d5db` | `#3c4f5a` | Quiet structural hairlines |
 | `borderStrong` | `#768a84` | `#556f74` | `#78868c` | `#63747d` | High-contrast structural borders |
 | `input` | `#627b73` | `#75958f` | `#5d747f` | `#839aa6` | Control and field outlines (>= 3:1) |
@@ -86,7 +90,7 @@ Every build checks these limits:
 ## Typography
 
 - **[Kurofoam Sans](font/kurofoam-sans/README.md):** web controls, labels, tables, and headings. Weights 400 to 700.
-- **[Kurofoam Text](font/kurofoam-text/README.md):** web prose at 14px to 20px, and all Hawaiian text, because it draws the okina (`U+02BB`).
+- **[Kurofoam Text](font/kurofoam-text/README.md):** web prose at 14px to 20px. Both faces support the spacing ʻokina (U+02BB).
 - **SF Pro text styles:** all Apple text, so Dynamic Type and Bold Text work. Use `.kurofoamDisplayText()` for rounded titles.
 - **SF Mono or Menlo:** code.
 - **Numbers that align or change:** tabular numerals with `.kf-num` or `.kurofoamMonospacedDigits()`.
