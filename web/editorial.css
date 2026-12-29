@@ -1,0 +1,76 @@
+/* Opt-in editorial style. Import after kurofoam.css and font.css, and set data-style="editorial"
+   on html for the paper, green ink, and teal palette. */
+@layer kurofoam.tokens, kurofoam.base, kurofoam.components;
+@import "./editorial-tokens.css";
+
+@layer kurofoam.components {
+  @font-feature-values "Kurofoam Sans" {
+    @styleset { kf-display-forms: 5 7 10 11; }
+  }
+
+  .kf-ed-page {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--kf-font-ui);
+    font-size: var(--kf-text-md);
+    line-height: var(--kf-leading-base);
+  }
+
+  .kf-ed-display,
+  .kf-ed-lead { margin: 0; }
+
+  .kf-ed-display {
+    font-family: var(--kf-font-display);
+    font-size: var(--kf-ed-display-size);
+    font-weight: var(--kf-weight-regular);
+    font-variant-alternates: styleset(kf-display-forms);
+    line-height: var(--kf-ed-display-leading);
+    letter-spacing: var(--kf-ed-display-tracking);
+    text-wrap: balance;
+  }
+
+  .kf-ed-lead {
+    max-width: 60ch;
+    font-size: var(--kf-text-lg);
+    letter-spacing: var(--kf-tracking-lg);
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+
+  /* One teal pill per region; other actions use kf-btn. No transition, so text and fill flip together. */
+  .kf-ed-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kf-space-2);
+    min-height: calc(var(--kf-control-height) + var(--kf-space-1));
+    padding: 0 var(--kf-space-5);
+    border: var(--kf-border-hairline) solid transparent;
+    border-radius: var(--kf-radius-pill);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: inherit;
+    font-weight: var(--kf-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kf-ed-action[hidden]:not([hidden="until-found"]) { display: none; }
+
+  .kf-ed-action:hover:where(:not(:disabled, [aria-disabled="true"])) { background: var(--primary-hover); }
+
+  .kf-ed-action:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .kf-ed-action:focus-visible {
+    outline: var(--kf-focus-width) solid var(--ring);
+    outline-offset: var(--kf-focus-offset);
+  }
+
+  @media (pointer: coarse) {
+    .kf-ed-action { min-height: 44px; }
+  }
+}

@@ -25,3 +25,12 @@
     --sidebar-ring: var(--ring);
   }
 }
+
+/* Editorial links use primary; menus stay muted. */
+@layer kurofoam.base {
+  [data-style="editorial"], [data-style="editorial"] :is([data-surface], [data-theme], [data-kurofoam-theme], [data-contrast], .dark) {
+    --kf-accent: var(--primary);
+    --accent: var(--muted);
+    --accent-foreground: var(--foreground);
+  }
+}

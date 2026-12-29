@@ -45,13 +45,14 @@ Values change with surface, theme, and contrast, so use names, never copied hex.
 | `chart4` | Categorical series 4, violet |
 | `chart5` | Categorical series 5, clay |
 
-With `shadcn.css`, `--accent` is the menu hover fill and `--kf-accent` is the blue.
+With `shadcn.css`, `--accent` is the menu hover fill and `--kf-accent` is the accent color.
 
 ## Scales
 
 - **Space (`--kf-space-*`), px:** `0` 0, `1` 4, `2` 8, `3` 12, `4` 16, `5` 20, `6` 24, `8` 32, `10` 40, `12` 48, `16` 64
 - **Radius (`--kf-radius-*`), px:** `none` 0, `xs` 4, `sm` 6, `md` 8, `lg` 12, `xl` 20, `editorial` 28, `pill` 9999. Prefer `--kf-card-radius` and `--kf-tile-radius`, which follow the surface.
 - **Text (`--kf-text-*`), px:** `xs` 12, `sm` 13, `base` 14, `md` 16, `lg` 20, `xl` 24, `2xl` 32, `display` 44. Each has a matching `--kf-leading-*` and `--kf-tracking-*`.
+- **Editorial:** `data-style="editorial"` swaps ground, ink, border, primary, accent, and ring for paper, green ink, and teal. `--kf-ed-display-size` and `--kf-ed-display-tracking` follow the viewport.
 - **Layers (`--kf-z-*`):** `base` 0, `sticky` 20, `popover` 40, `modal` 60, `toast` 80
 - **Density:** control height 36px comfortable, 32px compact. Use `--kf-control-height`, `--kf-card-pad`, and `--kf-font-size-body`.
 

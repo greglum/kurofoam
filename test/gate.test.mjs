@@ -12,10 +12,12 @@ const WEB = resolve(import.meta.dirname, '../web')
 // The only blocks each shipped stylesheet may open at its top level. A new stylesheet has to be listed here.
 const TOP_LEVEL = {
   'kurofoam.css': ['@layer kurofoam.tokens'],
-  'shadcn.css': ['@layer kurofoam.tokens'],
+  'shadcn.css': ['@layer kurofoam.tokens', '@layer kurofoam.base'],
   [join('compat', 'shelfwake.css')]: ['@layer kurofoam.tokens'],
   'components.css': ['@layer kurofoam.base', '@layer kurofoam.components'],
   'patterns.css': ['@layer kurofoam.components'],
+  'editorial.css': ['@layer kurofoam.components'],
+  'editorial-tokens.css': ['@layer kurofoam.tokens'],
   'font.css': ['@font-face'],
   'tailwind.css': ['@theme inline'],
 }

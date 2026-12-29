@@ -39,6 +39,19 @@ test('validateSource rejects failing High Contrast AAA text contrast (< 7.0:1)',
   assert.throws(() => validateSource(s), /< 7:1/)
 })
 
+test('validateSource checks surface status roles against the editorial grounds', () => {
+  const s = cloneSource()
+  // Editorial ink still passes on this muted ground; the Oceanic success role does not.
+  s.editorial.roles.muted.lightHighContrast = '#cecece'
+  assert.throws(() => validateSource(s), /editorial on oceanic\.lightHighContrast: success .* on muted/)
+  const r = cloneSource()
+  r.editorial.display.maxPx = r.editorial.display.minPx * 4
+  assert.throws(() => validateSource(r), /must not scale in proportion/)
+  // Fractional sizes whose products differ only by float rounding.
+  Object.assign(r.editorial, { viewportPx: { min: 320, max: 900 }, display: { ...r.editorial.display, minPx: 35.2, maxPx: 99 } })
+  assert.throws(() => validateSource(r), /must not scale in proportion/)
+})
+
 test('validateSource rejects failing AA control border contrast (< 3.0:1)', () => {
   const s = cloneSource()
   s.surfaces.oceanic.light.input = '#e0e6e4'

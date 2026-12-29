@@ -5,6 +5,7 @@
 @import "@greglum/kurofoam/font.css";
 @import "@greglum/kurofoam/components.css";
 @import "@greglum/kurofoam/patterns.css";
+@import "@greglum/kurofoam/editorial.css"; /* only for the editorial style */
 ```
 
 Set `data-surface`, `data-theme`, `data-contrast`, and `data-density` on `html`, or call `applyKurofoamTheme`. With Tailwind v4 or shadcn/ui, also import `tailwind.css` and `shadcn.css`, and put this line before `@import "tailwindcss"`:
@@ -110,6 +111,13 @@ This is the whole class list. A `kf-` class that is not here does not exist.
   - `<label class="kf-label">Upload, 60%<progress class="kf-progress" max="100" value="60">60%</progress></label>`
 - `kf-empty`: Nothing here yet. Say what belongs here and offer one action.
 - `kf-skeleton`: Loading placeholder shaped like the content. Set `aria-busy` on the region.
+
+## Editorial style
+
+- `kf-ed-page`: Put on `body`.
+- `kf-ed-display`: One large statement per page. Size and tracking follow the viewport.
+- `kf-ed-lead`: One introductory paragraph under the display line.
+- `kf-ed-action`: The one teal action in a region. Others use `kf-btn`.
 
 ## Accessibility helpers
 

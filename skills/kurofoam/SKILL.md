@@ -3,7 +3,7 @@ name: kurofoam
 description: Build, restyle, or review UI with the Kurofoam design system (web, React, Tailwind, shadcn/ui, SwiftUI). Use for any screen, component, theme, color, chart, or layout work in an app that depends on Kurofoam. Not for backend-only changes.
 ---
 
-# Kurofoam 0.6.1
+# Kurofoam 0.7.0
 
 ## Workflow
 
@@ -21,6 +21,7 @@ description: Build, restyle, or review UI with the Kurofoam design system (web, 
 
 - Set the surface explicitly: `slate` for dense tools and technical graphics, `oceanic` for editorial and calm consumer screens. Do not mix them on one screen.
 - For data stories, give one comparison most of the space. Label marks in place and verify single observations remain visible at phone width.
+- For editorial screens, set `data-style="editorial"` on `html`: hairlines and space instead of cards, one `kf-ed-display`, one `kf-ed-action` per region.
 - Use one primary action per region. Every other action is secondary or quiet.
 - Take color, type, spacing, radius, shadow, and motion from Kurofoam. If nothing fits, report the gap instead of inventing a value.
 - Reuse the app's own components first, then Kurofoam classes or modifiers, then semantic tokens. Do not recreate a primitive that exists.

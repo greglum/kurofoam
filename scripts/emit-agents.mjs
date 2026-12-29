@@ -6,7 +6,7 @@ import { buildSwiftOutputs } from './emit-swift.mjs'
 import { toKebab } from './lib/model.mjs'
 
 const SKILL_DIR = 'skills/kurofoam'
-const WEB_CSS = ['web/components.css', 'web/patterns.css']
+const WEB_CSS = ['web/components.css', 'web/patterns.css', 'web/editorial.css']
 
 const entryClasses = (e) => [e.name, ...(e.variants ?? []), ...(e.parts ?? [])]
 const code = (items) => items.map((i) => `\`${i}\``).join(', ')
@@ -63,6 +63,7 @@ function buildWeb(usage) {
     '@import "@greglum/kurofoam/font.css";',
     '@import "@greglum/kurofoam/components.css";',
     '@import "@greglum/kurofoam/patterns.css";',
+    '@import "@greglum/kurofoam/editorial.css"; /* only for the editorial style */',
     '```',
     '',
     'Set `data-surface`, `data-theme`, `data-contrast`, and `data-density` on `html`, or call `applyKurofoamTheme`. With Tailwind v4 or shadcn/ui, also import `tailwind.css` and `shadcn.css`, and put this line before `@import "tailwindcss"`:',
@@ -125,13 +126,14 @@ Values change with surface, theme, and contrast, so use names, never copied hex.
 | --- | --- |
 ${DOC_ROLES.map(([role, job]) => `| \`${toKebab(role)}\` | ${job} |`).join('\n')}
 
-With \`shadcn.css\`, \`--accent\` is the menu hover fill and \`--kf-accent\` is the blue.
+With \`shadcn.css\`, \`--accent\` is the menu hover fill and \`--kf-accent\` is the accent color.
 
 ## Scales
 
 - **Space (\`--kf-space-*\`), px:** ${px(source.space)}
 - **Radius (\`--kf-radius-*\`), px:** ${px(source.radius)}. Prefer \`--kf-card-radius\` and \`--kf-tile-radius\`, which follow the surface.
 - **Text (\`--kf-text-*\`), px:** ${px(Object.fromEntries(Object.entries(typography.scale).map(([k, v]) => [k, v.sizePx])))}. Each has a matching \`--kf-leading-*\` and \`--kf-tracking-*\`.
+- **Editorial:** \`data-style="editorial"\` swaps ground, ink, border, primary, accent, and ring for paper, green ink, and teal. \`--kf-ed-display-size\` and \`--kf-ed-display-tracking\` follow the viewport.
 - **Layers (\`--kf-z-*\`):** ${px(source.zIndex)}
 - **Density:** control height ${density.comfortable.controlHeightPx}px comfortable, ${density.compact.controlHeightPx}px compact. Use \`--kf-control-height\`, \`--kf-card-pad\`, and \`--kf-font-size-body\`.
 
