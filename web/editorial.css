@@ -15,20 +15,10 @@
     font-family: var(--kf-font-ui);
     font-size: var(--kf-text-md);
     line-height: var(--kf-leading-base);
-    -webkit-font-smoothing: antialiased;
   }
 
-  /* Regular is the lightest Kurofoam Sans weight, so size and tracking carry the lightness. */
-  .kf-ed-kicker,
   .kf-ed-display,
   .kf-ed-lead { margin: 0; }
-
-  .kf-ed-kicker {
-    font-size: var(--kf-text-xs);
-    line-height: var(--kf-leading-xs);
-    font-weight: var(--kf-weight-medium);
-    color: var(--muted-foreground);
-  }
 
   .kf-ed-display {
     font-family: var(--kf-font-display);
@@ -48,7 +38,7 @@
     text-wrap: pretty;
   }
 
-  /* The one teal pill per region. Other actions use kf-btn. */
+  /* One teal pill per region; other actions use kf-btn. No transition, so text and fill flip together. */
   .kf-ed-action {
     box-sizing: border-box;
     display: inline-flex;
@@ -64,8 +54,9 @@
     font-weight: var(--kf-weight-medium);
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--kf-duration-fast) var(--kf-ease-out);
   }
+
+  .kf-ed-action[hidden]:not([hidden="until-found"]) { display: none; }
 
   .kf-ed-action:hover:where(:not(:disabled, [aria-disabled="true"])) { background: var(--primary-hover); }
 

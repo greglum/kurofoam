@@ -260,6 +260,15 @@ function buildShadcnCss(source) {
     '  }',
     '}',
     '',
+    '/* Editorial: links take the editorial primary and menus keep the muted fill, in any import order. */',
+    '@layer kurofoam.base {',
+    '  [data-style="editorial"], [data-style="editorial"] :is([data-surface], [data-theme], [data-kurofoam-theme], [data-contrast], .dark) {',
+    '    --kf-accent: var(--primary);',
+    '    --accent: var(--muted);',
+    '    --accent-foreground: var(--foreground);',
+    '  }',
+    '}',
+    '',
   ].join('\n')
 }
 

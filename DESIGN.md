@@ -22,7 +22,7 @@ Use Slate for technical graphics. Label one event in warm and context in muted f
 Opt in with `data-style="editorial"` on `html` and [web/editorial.css](web/editorial.css) for pages that should read like print.
 
 - **Palette:** warm near-white paper, deep green ink, and one dark teal for actions, links, and focus; luminous mint on deep sea green in dark mode. Status and chart roles stay with the surface, checked on these grounds.
-- **Type:** Kurofoam Sans regular. `kf-ed-display` grows from 40px to 88px as tracking tightens from -0.02em to -0.04em. Labels stay in sentence case.
+- **Type:** Kurofoam Sans regular. `kf-ed-display` grows from 40px to 88px as tracking tightens from -0.02em to -0.04em. Labels use `kf-meta` in sentence case.
 - **Structure:** hairlines (`kf-divider`) and space. Cards go flat with a hairline at 8px radius. One `kf-ed-action` per region.
 
 ## Colors
@@ -127,7 +127,7 @@ The scale runs from `xs` (12px) to `display` (44px). [Shelfwake Title](font/READ
 | Tile (`--kf-tile-radius`) | 12px | 8px |
 | Control | 8px | 8px |
 
-Editorial cards may use 28px. Pills are for badges and filters.
+Editorial cards may use 28px. Pills are for badges and filters. The editorial style uses 8px cards and one pill action.
 
 ## Motion & Micro-interaction
 

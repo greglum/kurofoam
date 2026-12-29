@@ -193,6 +193,10 @@ export function validateSource(source) {
   for (const [section, check] of Object.entries(SOURCE_SHAPE)) check(source[section], section)
   assertExactKeys(Object.keys(source), Object.keys(SOURCE_SHAPE), 'Token source')
 
+  // Size growing in proportion to the viewport leaves the em + vw tracking equation without a solution.
+  const { display, viewportPx } = source.editorial
+  assert.ok(display.minPx * viewportPx.max !== display.maxPx * viewportPx.min, 'editorial.display must not scale in proportion to viewportPx')
+
   for (const surfaceName of SURFACES) {
     for (const { key: mode, isHighContrast } of MODES) {
       const palette = source.surfaces[surfaceName][mode]

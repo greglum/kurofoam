@@ -20,7 +20,7 @@ export async function verifyEditorial(cdp, baseUrl, { rgbToHex, tokens }) {
           for (const [k, v] of Object.entries(${JSON.stringify({ surface, theme, contrast })})) root.setAttribute('data-' + k, v);
           const page = getComputedStyle(document.body).backgroundColor;
           const cs = (sel) => getComputedStyle(document.querySelector(sel));
-          const text = ['.kf-ed-display', '.kf-ed-lead', '.kf-ed-kicker', '#row-link', '.kf-facts > dt', '#refresh']
+          const text = ['.kf-ed-display', '.kf-ed-lead', '.kf-meta', '#row-link', '.kf-facts > dt', '#refresh']
             .map((sel) => ({ sel, fg: cs(sel).color, bg: page }));
           text.push({ sel: '#action', fg: cs('#action').color, bg: cs('#action').backgroundColor });
           return { page, text };
@@ -48,7 +48,7 @@ export async function verifyEditorial(cdp, baseUrl, { rgbToHex, tokens }) {
   const card = await cdp.evalExpr(`(() => { const cs = getComputedStyle(document.getElementById('card')); return { shadow: cs.boxShadow, radius: cs.borderRadius }; })()`)
   assert.deepEqual({ ...card, shadow: card.shadow.replace('rgba(0, 0, 0, 0) 0px 0px 0px 0px', 'none') }, { shadow: 'none', radius: '8px' }, 'editorial cards are flat with a small radius')
 
-  await cdp.evalExpr(`document.getElementById('display').scrollIntoView(); document.querySelector('.kf-ed-kicker').tabIndex = -1; document.querySelector('.kf-ed-kicker').focus()`)
+  await cdp.evalExpr(`document.getElementById('display').scrollIntoView(); document.querySelector('.kf-meta').tabIndex = -1; document.querySelector('.kf-meta').focus()`)
   await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab' })
   await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab' })
   const focus = await cdp.evalExpr(`(() => {
@@ -58,6 +58,40 @@ export async function verifyEditorial(cdp, baseUrl, { rgbToHex, tokens }) {
   const { ring, page, ...shown } = focus
   assert.deepEqual(shown, { id: 'action', style: 'solid', width: '2px' }, 'the teal action takes a visible focus ring')
   assert.ok(contrastRatio(rgbToHex(ring), rgbToHex(page)) >= 3, 'focus ring is under 3:1 on the page')
+
+  // With normal motion, text and fill must flip together the moment the theme changes.
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
+  for (const theme of ['dark', 'light']) {
+    const flip = await cdp.evalExpr(`(() => {
+      document.documentElement.setAttribute('data-theme', '${theme}');
+      const cs = getComputedStyle(document.getElementById('action'));
+      return { fg: cs.color, bg: cs.backgroundColor };
+    })()`)
+    const ratio = contrastRatio(rgbToHex(flip.fg), rgbToHex(flip.bg))
+    assert.ok(ratio >= 4.5, `action text is ${ratio.toFixed(2)}:1 right after switching to ${theme}`)
+  }
+  assert.equal(await cdp.evalExpr(`(() => { const a = document.getElementById('action'); a.hidden = true; const d = getComputedStyle(a).display; a.hidden = false; return d; })()`), 'none', 'hidden must hide the action')
+
+  // The shadcn bridge must keep links on the editorial primary and menu fills muted, at the root and nested.
+  const bridge = await cdp.evalExpr(`new Promise((resolve) => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '../web/shadcn.css' });
+    link.onload = () => {
+      const nested = Object.assign(document.createElement('div'), { innerHTML: '<a class="kf-link" href="#">x</a><span style="background: var(--accent)">x</span><span style="background: var(--muted)">x</span>' });
+      nested.setAttribute('data-surface', 'oceanic');
+      document.getElementById('main').append(nested);
+      const color = (el, prop) => getComputedStyle(el)[prop];
+      const [a, accent, muted] = nested.children;
+      resolve({
+        root: color(document.getElementById('row-link'), 'color') === color(document.getElementById('action'), 'backgroundColor'),
+        nestedLink: color(a, 'color') === color(document.getElementById('action'), 'backgroundColor'),
+        nestedMenu: color(accent, 'backgroundColor') === color(muted, 'backgroundColor'),
+      });
+      nested.remove();
+      link.remove();
+    };
+    document.head.append(link);
+  })`)
+  assert.deepEqual(bridge, { root: true, nestedLink: true, nestedMenu: true }, 'shadcn bridge under the editorial style')
 
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 700, deviceScaleFactor: 2, mobile: true })

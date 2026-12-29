@@ -114,11 +114,10 @@ This is the whole class list. A `kf-` class that is not here does not exist.
 
 ## Editorial style
 
-- `kf-ed-page`: Put on `body`, with `data-style="editorial"` on `html` for the coastal paper, green ink, and teal palette.
-- `kf-ed-kicker`: Short label above a title. Not a heading.
-- `kf-ed-display`: The one large statement on a page. Regular weight, with size and tracking that follow the viewport.
+- `kf-ed-page`: Put on `body`.
+- `kf-ed-display`: One large statement per page. Size and tracking follow the viewport.
 - `kf-ed-lead`: One introductory paragraph under the display line.
-- `kf-ed-action`: The one strong teal action in a region. Other actions use `kf-btn`.
+- `kf-ed-action`: The one teal action in a region. Others use `kf-btn`.
 
 ## Accessibility helpers
 

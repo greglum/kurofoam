@@ -102,11 +102,10 @@
     {
       "group": "Editorial style",
       "entries": [
-        {"name": "kf-ed-page", "use": "Put on `body`, with `data-style=\"editorial\"` on `html` for the coastal paper, green ink, and teal palette."},
-        {"name": "kf-ed-kicker", "use": "Short label above a title. Not a heading."},
-        {"name": "kf-ed-display", "use": "The one large statement on a page. Regular weight, with size and tracking that follow the viewport."},
+        {"name": "kf-ed-page", "use": "Put on `body`."},
+        {"name": "kf-ed-display", "use": "One large statement per page. Size and tracking follow the viewport."},
         {"name": "kf-ed-lead", "use": "One introductory paragraph under the display line."},
-        {"name": "kf-ed-action", "use": "The one strong teal action in a region. Other actions use `kf-btn`."}
+        {"name": "kf-ed-action", "use": "The one teal action in a region. Others use `kf-btn`."}
       ]
     },
     {
