@@ -10,7 +10,7 @@
 **One validated design source for web, SwiftUI, and Rust, with a guide and a check for coding agents.**
 
 [![CI](https://github.com/greglum/kurofoam/actions/workflows/ci.yml/badge.svg)](https://github.com/greglum/kurofoam/actions/workflows/ci.yml)
-![Version v0.6.0](https://img.shields.io/badge/release-v0.6.0-176359?style=flat)
+![Version v0.6.1](https://img.shields.io/badge/release-v0.6.1-176359?style=flat)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime_deps-0-1c5a90?style=flat)
 ![WCAG 2.2 AA & AAA](https://img.shields.io/badge/WCAG_2.2-AA_%26_AAA-1c6642?style=flat)
 
@@ -25,7 +25,7 @@
 ### Web and React
 
 ```sh
-pnpm add github:greglum/kurofoam#v0.6.0
+pnpm add github:greglum/kurofoam#v0.6.1
 ```
 
 ```ts
@@ -63,7 +63,7 @@ In `shadcn.css`, `--accent` is the menu hover fill. Kurofoam's blue stays on `--
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/greglum/kurofoam.git", from: "0.6.0")
+    .package(url: "https://github.com/greglum/kurofoam.git", from: "0.6.1")
 ]
 ```
 
@@ -91,7 +91,7 @@ Leave system bars and sheets native. See [docs/porting/swiftui.md](docs/porting/
 
 ```toml
 [dependencies]
-kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.6.0" }
+kurofoam-tokens = { git = "https://github.com/greglum/kurofoam.git", tag = "v0.6.1" }
 ```
 
 ```rust
@@ -134,12 +134,12 @@ For a Swift app, copy `skills/kurofoam` into the app's skills folder and run `bi
 | | `oceanic` (default) | `slate` |
 | --- | --- | --- |
 | Use for | Editorial sites, journals, calm tools | Workbenches, tables, calendars, multi-pane apps |
-| Canvas | Warm paper, or deep blue-green in dark | Cool blue-grey, or graphite in dark |
+| Canvas | Warm paper, or deep blue-green in dark | Mineral grey, or graphite in dark |
 | Cards | 20px radius, soft shadow in light mode | 12px radius, flat with a hairline |
 
 Both use the same role names in `light`, `dark`, `lightHighContrast`, and `darkHighContrast`. [DESIGN.md](DESIGN.md) has the rules and the full color table, and [manifest.json](tokens/dist/manifest.json) has the measured contrast.
 
-To browse the specimens, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/specimen/` or `/specimen/patterns.html`.
+To browse the specimens, run `python3 -m http.server 4173` and open `http://127.0.0.1:4173/specimen/` for controls, [page patterns](specimen/patterns.html) or the [hourly chart](specimen/data-story.html).
 
 ## Package exports
 

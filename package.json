@@ -1,6 +1,6 @@
 {
   "name": "@greglum/kurofoam",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Kurofoam enterprise portable coastal design system for Web, React, Tailwind v4, shadcn/ui, Tauri, Rust/GPUI, and SwiftUI.",
   "type": "module",
   "license": "MIT",

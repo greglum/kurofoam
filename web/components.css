@@ -40,10 +40,16 @@
     font-variant-numeric: tabular-nums;
   }
 
+  @font-feature-values "Kurofoam Sans" {
+    @styleset { kf-display-forms: 5 7 10 11; }
+  }
+
   .kf-display {
     font-family: var(--kf-font-display);
-    font-weight: var(--kf-weight-semibold);
+    font-weight: var(--kf-weight-medium);
+    font-variant-alternates: styleset(kf-display-forms);
     letter-spacing: var(--kf-tracking-display);
+    text-wrap: balance;
   }
 
   .sw-display {
@@ -105,10 +111,8 @@
     color: var(--foreground);
     cursor: pointer;
     text-decoration: none;
-    transition:
-      background-color var(--kf-duration-fast) var(--kf-ease-calm),
-      border-color var(--kf-duration-fast) var(--kf-ease-calm),
-      color var(--kf-duration-fast) var(--kf-ease-calm);
+    /* Keep text and fill in sync on the first frame of a theme change. */
+    transition: border-color var(--kf-duration-fast) var(--kf-ease-calm);
   }
 
   .kf-btn:hover:not(:disabled, [aria-disabled="true"]),

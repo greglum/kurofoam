@@ -343,7 +343,7 @@
           "value": 44,
           "unit": "px"
         },
-        "fontWeight": "{fontWeight.semibold}",
+        "fontWeight": "{fontWeight.medium}",
         "lineHeight": 1.05,
         "letterSpacing": {
           "value": -1.1,

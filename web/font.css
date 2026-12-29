@@ -1,6 +1,6 @@
 /* Kurofoam Sans: the UI and default display face, a subset of Instrument Sans (SIL OFL 1.1)
    pinned at wdth 100, weights 400 to 700. Keeps narrow punctuation under tnum and an unslashed
-   zero. For prose containing the Hawaiian okina (U+02BB), use Kurofoam Text. */
+   zero. Includes the spacing ʻokina and vowels with kahakō. */
 @font-face {
   font-family: 'Kurofoam Sans';
   src: url('../font/kurofoam-sans/kurofoam-sans-latin.woff2') format('woff2');
@@ -8,7 +8,7 @@
   font-style: normal;
   font-display: swap;
   unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B7, U+00C0-00FF, U+0100-0101, U+0112-0113, U+012A-012B,
-    U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+014C-014D, U+016A-016B, U+0131, U+0152-0153, U+02BB-02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026,
     U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
 }
 

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.6.1] - 2026-12-28
+
+- Refine Slate surfaces and the display type style. Kurofoam Sans now includes independent spacing letters for the Hawaiian ʻokina and modifier apostrophe.
+- Keep button text legible during light and dark mode changes.
+- Add a responsive hourly chart specimen, data storytelling guidance and checks for chart totals, narrow screens and theme changes.
+
 ## [0.6.0] - 2026-12-23
 
 ### Added

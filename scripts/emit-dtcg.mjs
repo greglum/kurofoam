@@ -64,7 +64,7 @@ function buildCoreTokens(source) {
     $value: {
       fontFamily: k === 'display' ? '{fontFamily.display}' : '{fontFamily.ui}',
       fontSize: { value: entry.sizePx, unit: 'px' },
-      fontWeight: regularScale.has(k) ? '{fontWeight.regular}' : '{fontWeight.semibold}',
+      fontWeight: k === 'display' ? '{fontWeight.medium}' : regularScale.has(k) ? '{fontWeight.regular}' : '{fontWeight.semibold}',
       lineHeight: entry.lineHeight,
       letterSpacing: { value: Number(((entry.letterSpacingEm ?? 0) * entry.sizePx).toFixed(3)), unit: 'px' },
     },

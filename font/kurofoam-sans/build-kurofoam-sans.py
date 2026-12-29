@@ -41,10 +41,10 @@ WEIGHTS = (400, 700)
 LATIN = (
     "U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B7,U+00C0-00FF,"
     "U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B,"
-    "U+0131,U+0152-0153,U+02BC,U+2013-2014,U+2018-2019,U+201C-201D,"
+    "U+0131,U+0152-0153,U+02BB-02BC,U+2013-2014,U+2018-2019,U+201C-201D,"
     "U+2022,U+2026,U+20AC,U+2122,U+2190-2193,U+2212,U+FEFF,U+FFFD"
 )
-FEATURES = ["kern", "liga", "calt", "ccmp", "locl", "tnum", "lnum"]
+FEATURES = ["kern", "liga", "calt", "ccmp", "locl", "tnum", "lnum", "ss05", "ss07", "ss10", "ss11"]
 KAHAKO = [0x0100, 0x0101, 0x0112, 0x0113, 0x012A, 0x012B, 0x014C, 0x014D, 0x016A, 0x016B]
 DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 NARROW_PUNCT = {"comma", "period", "colon"}
@@ -118,6 +118,20 @@ def build(data: bytes, out: Path) -> dict:
     font.save(buffer)
     font = TTFont(io.BytesIO(buffer.getvalue()), recalcTimestamp=False)
     rename(font)
+    # Give the spacing letters their own glyphs to avoid quotation-mark
+    # kerning in words such as ʻĀina. Keep outline and advance variations.
+    font.ensureDecompiled()
+    for code, origin in [(0x02BB, "quoteleft"), (0x02BC, "quoteright")]:
+        glyph = f"uni{code:04X}"
+        font["glyf"][glyph] = font["glyf"][origin]
+        font["hmtx"][glyph] = font["hmtx"][origin]
+        font["gvar"].variations[glyph] = font["gvar"].variations[origin]
+        widths = font["HVAR"].table.AdvWidthMap.mapping
+        widths[glyph] = widths[origin]
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[code] = glyph
+    font.setGlyphOrder(font["glyf"].glyphOrder)
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = FEATURES
@@ -129,9 +143,15 @@ def build(data: bytes, out: Path) -> dict:
     subsetter.populate(unicodes=subset.parse_unicodes(LATIN))
     subsetter.subset(font)
     cmap = font.getBestCmap()
-    missing = [f"U+{code:04X}" for code in KAHAKO if code not in cmap]
+    missing = [f"U+{code:04X}" for code in [*KAHAKO, 0x02BB, 0x02BC] if code not in cmap]
     if missing:
-        sys.exit(f"{out.name}: missing Hawaiian kahako codepoints {missing}")
+        sys.exit(f"{out.name}: missing required codepoints {missing}")
+    if cmap[0x02BB] == cmap[0x02BC] or any(cmap[c] == cmap[q] or font["hmtx"][cmap[c]][0] <= 0
+            for c, q in [(0x02BB, 0x2018), (0x02BC, 0x2019)]):
+        sys.exit("Expected a distinct spacing okina")
+    retained = {r.FeatureTag for r in font["GSUB"].table.FeatureList.FeatureRecord}
+    if any(tag.startswith("ss") and tag not in retained for tag in FEATURES):
+        sys.exit("Display alternates lost in subsetting")
     verify_tnum(font)
     font.flavor = "woff2"
     font.save(out)

@@ -1,6 +1,7 @@
 {
   "rules": [
-    "Set the surface explicitly: `slate` for dense tools, `oceanic` for editorial and calm consumer screens. Do not mix them on one screen.",
+    "Set the surface explicitly: `slate` for dense tools and technical graphics, `oceanic` for editorial and calm consumer screens. Do not mix them on one screen.",
+    "For data stories, give one comparison most of the space. Label marks in place and verify single observations remain visible at phone width.",
     "Use one primary action per region. Every other action is secondary or quiet.",
     "Take color, type, spacing, radius, shadow, and motion from Kurofoam. If nothing fits, report the gap instead of inventing a value.",
     "Reuse the app's own components first, then Kurofoam classes or modifiers, then semantic tokens. Do not recreate a primitive that exists.",
@@ -50,8 +51,8 @@
         { "name": "kf-heading", "use": "Section, card, and dialog headings. Pick `h2` or `h3` by document order." },
         { "name": "kf-lead", "use": "One introductory paragraph in the prose face." },
         { "name": "kf-meta", "use": "Dates, counts, captions, and other secondary text." },
-        { "name": "kf-display", "use": "Display face for a hero heading. Set the size with a `--kf-text-*` token." },
-        { "name": "kf-prose", "use": "Prose face for reading passages and Hawaiian text." },
+        { "name": "kf-display", "use": "Medium weight and alternate glyphs for a short, balanced heading. Set the size with a `--kf-text-*` token." },
+        { "name": "kf-prose", "use": "Prose face for reading passages. Both families support Hawaiʻi." },
         { "name": "kf-num", "use": "Tabular numerals for values that align or change in place." },
         { "name": "kf-link", "use": "Links inside text. Navigation uses `kf-nav-item`." }
       ]

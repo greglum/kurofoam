@@ -6,7 +6,7 @@ In `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/greglum/kurofoam.git", from: "0.6.0")
+    .package(url: "https://github.com/greglum/kurofoam.git", from: "0.6.1")
 ]
 ```
 
@@ -16,7 +16,7 @@ Or in XcodeGen `project.yml`:
 packages:
   Kurofoam:
     url: https://github.com/greglum/kurofoam.git
-    from: 0.6.0
+    from: 0.6.1
 ```
 
 Link product `Kurofoam` (or keep `Shelfwake` temporarily during incremental v0.1 migration; it preserves `ShelfwakeRadius` `.xs`/`.sm`/`.md`/`.lg` and the four-tuple `resolveRGB` overload).

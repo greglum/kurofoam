@@ -56,8 +56,8 @@ This is the whole class list. A `kf-` class that is not here does not exist.
 - `kf-heading`: Section, card, and dialog headings. Pick `h2` or `h3` by document order.
 - `kf-lead`: One introductory paragraph in the prose face.
 - `kf-meta`: Dates, counts, captions, and other secondary text.
-- `kf-display`: Display face for a hero heading. Set the size with a `--kf-text-*` token.
-- `kf-prose`: Prose face for reading passages and Hawaiian text.
+- `kf-display`: Medium weight and alternate glyphs for a short, balanced heading. Set the size with a `--kf-text-*` token.
+- `kf-prose`: Prose face for reading passages. Both families support Hawaiʻi.
 - `kf-num`: Tabular numerals for values that align or change in place.
 - `kf-link`: Links inside text. Navigation uses `kf-nav-item`.
 

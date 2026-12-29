@@ -25,6 +25,36 @@ function assertHexClose(actualHex, expectedHex, label) {
   }
 }
 
+async function verifyStory(cdp, baseUrl) {
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 840, deviceScaleFactor: 1, mobile: false })
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
+  await cdp.send('Page.navigate', { url: baseUrl + '/specimen/data-story.html' })
+  const ready = "location.pathname.endsWith('/data-story.html') && document.readyState === 'complete'"
+  for (let i = 0; i < 200 && !(await cdp.evalExpr(ready)); i++) await new Promise((r) => setTimeout(r, 25))
+  assert.ok(await cdp.evalExpr(ready), 'Data story failed to load')
+  const proof = await cdp.evalExpr(`(async () => {
+    await document.fonts.ready
+    const toggle = document.getElementById('light')
+    const quiet = document.getElementById('more')
+    const colors = () => [getComputedStyle(quiet).color, getComputedStyle(document.body).backgroundColor]
+    colors()
+    const samples = [0, 1].map(() => { toggle.click(); return colors() })
+    return {
+      samples,
+      fits: document.documentElement.scrollWidth <= innerWidth,
+      rows: [...document.querySelectorAll('.day')].map(row =>
+        [row.querySelectorAll('rect').length, Number(row.querySelector('output').value)]),
+    }
+  })()`)
+  assert.ok(proof.fits, 'Data story overflows at 320px')
+  assert.equal(proof.rows.length, 7)
+  assert.ok(proof.rows.every(([marks, total]) => marks === total), 'Daily totals must match the drawn marks')
+  assert.notEqual(proof.samples[0][1], proof.samples[1][1])
+  for (const [fg, bg] of proof.samples) {
+    assert.ok(contrastRatio(rgbToHex(fg), rgbToHex(bg)) >= 4.5, 'Quiet button lost contrast during theme change')
+  }
+}
+
 async function verifyStructureAndFont(cdp) {
   const s = await cdp.evalExpr(`(async () => {
     // Read before the okina probe below loads a face the page itself may not use.
@@ -33,7 +63,7 @@ async function verifyStructureAndFont(cdp) {
     const proseLoaded = loaded('Kurofoam Text');
     // Swapping the fallback must not move the okina, or a fallback font is drawing it.
     const okina = '\\u02bb';
-    await Promise.all(['Kurofoam Text', 'Shelfwake Title'].map((f) => document.fonts.load('100px "' + f + '"', okina)));
+    await Promise.all(['Kurofoam Sans', 'Kurofoam Text', 'Shelfwake Title'].map((f) => document.fonts.load('100px "' + f + '"', okina)));
     const okinaProbe = document.createElement('span');
     okinaProbe.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;font-weight:400;';
     okinaProbe.textContent = okina;
@@ -43,7 +73,13 @@ async function verifyStructureAndFont(cdp) {
       return okinaProbe.getBoundingClientRect().width;
     });
     const okinaBundled = okinaWidths('"Kurofoam Text", ');
+    const sansWidths = okinaWidths('"Kurofoam Sans", ');
     const okinaFallback = okinaWidths('');
+    okinaProbe.style.fontFamily = '"Kurofoam Sans"';
+    okinaProbe.textContent = 'AʻA Lʻa ʻĀ';
+    const kerned = okinaProbe.getBoundingClientRect().width;
+    okinaProbe.style.fontKerning = 'none';
+    const unkerned = okinaProbe.getBoundingClientRect().width;
     okinaProbe.remove();
     const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(el => Number(el.tagName[1]));
     const probe = document.getElementById('btn-layer-probe');
@@ -53,6 +89,8 @@ async function verifyStructureAndFont(cdp) {
       proseLoaded,
       okinaWidth: (() => { const el = document.getElementById('prose-okina'); return el ? el.getBoundingClientRect().width : 0; })(),
       okinaBundled,
+      sansWidths,
+      okinaKernDelta: Math.abs(kerned - unkerned),
       okinaFallback,
       tnumPunctDelta: (() => {
         const probe = document.createElement('span');
@@ -84,6 +122,8 @@ async function verifyStructureAndFont(cdp) {
   assert.ok(s.proseLoaded, 'Kurofoam Text prose webfont must load')
   assert.ok(s.okinaWidth > 2, `Kurofoam Text okina must advance (got ${s.okinaWidth}px)`)
   assert.notEqual(s.okinaFallback[0], s.okinaFallback[1], 'The okina probe needs two fallbacks of different widths')
+  assert.ok(s.sansWidths[0] > 0 && s.sansWidths[0] === s.sansWidths[1], 'Kurofoam Sans must draw a spacing okina')
+  assert.ok(s.okinaKernDelta < 0.5, 'Spacing letters must not inherit quote kerning')
   assert.equal(s.okinaBundled[0], s.okinaBundled[1], `Kurofoam Text must draw the okina itself (widths ${s.okinaBundled})`)
   assert.ok(s.tnumPunctDelta <= 0.5, `Kurofoam Sans tnum punctuation must match proportional width (delta ${s.tnumPunctDelta}px)`)
   assert.ok(s.hasLandmarks && s.hasSkipLink)
@@ -273,6 +313,7 @@ async function runChecks() {
     await verifyNestedCascade(cdp, baseUrl, { tokens: TOKENS, rgbToHex, assertHexClose })
     const targetHeight = await verifyMediaKeyboardAndReflow(cdp)
     await verifyPatterns(cdp, baseUrl, { rgbToHex })
+    await verifyStory(cdp, baseUrl)
 
     const errs = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error'))
     const badHttp = cdp.events.filter((e) => e.method === 'Network.responseReceived' && e.params?.response?.status >= 400)
@@ -285,6 +326,7 @@ async function runChecks() {
         checkedModes,
         nestedCascade: 'PASS',
         patterns: 'PASS',
+        story: 'PASS',
         emulatedMedia: 'PASS',
         keyboardAndDialog: 'PASS',
         reflow320px: 'PASS',

@@ -35,3 +35,7 @@ Build-time assertions in `font/kurofoam-sans/build-kurofoam-sans.py` enforce SHA
 - Every Kurofoam web app gets one cohesive, minimalist foundry sans for display and UI chrome, paired with Source Serif 4 (`Kurofoam Text`) for editorial prose and `SF Mono` / `Menlo` for code.
 - `.sw-display` explicitly binds `'Shelfwake Title'` so legacy v0.1 to v0.3 consumers keep rendering identically while migrating to `.kf-display`.
 - `font/shelfwake-title.ttf` remains tracked in git for desktop installation and `scripts/verify-font.py`, and is omitted from the npm tarball.
+
+## December 28 update
+
+The new subset adds distinct spacing letters for U+02BB and U+02BC. Kurofoam Sans can now set Hawaiian labels. The display style uses medium weight with four family-specific alternate forms. See [the build notes](../../font/kurofoam-sans/BUILD.md).
