@@ -70,7 +70,7 @@ export async function verifyEditorial(cdp, baseUrl, { rgbToHex, tokens }) {
     const ratio = contrastRatio(rgbToHex(flip.fg), rgbToHex(flip.bg))
     assert.ok(ratio >= 4.5, `action text is ${ratio.toFixed(2)}:1 right after switching to ${theme}`)
   }
-  assert.equal(await cdp.evalExpr(`(() => { const a = document.getElementById('action'); a.hidden = true; const d = getComputedStyle(a).display; a.hidden = false; return d; })()`), 'none', 'hidden must hide the action')
+  assert.equal(await cdp.evalExpr(`(() => { const sheet = document.querySelector('link[href$="components.css"]'); sheet.disabled = true; const a = document.getElementById('action'); a.hidden = true; const d = getComputedStyle(a).display; a.hidden = false; sheet.disabled = false; return d; })()`), 'none', 'hidden must hide the action')
 
   // The shadcn bridge must keep links on the editorial primary and menu fills muted, at the root and nested.
   const bridge = await cdp.evalExpr(`new Promise((resolve) => {

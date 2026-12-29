@@ -47,6 +47,9 @@ test('validateSource checks surface status roles against the editorial grounds',
   const r = cloneSource()
   r.editorial.display.maxPx = r.editorial.display.minPx * 4
   assert.throws(() => validateSource(r), /must not scale in proportion/)
+  // Fractional sizes whose products differ only by float rounding.
+  Object.assign(r.editorial, { viewportPx: { min: 320, max: 900 }, display: { ...r.editorial.display, minPx: 35.2, maxPx: 99 } })
+  assert.throws(() => validateSource(r), /must not scale in proportion/)
 })
 
 test('validateSource rejects failing AA control border contrast (< 3.0:1)', () => {

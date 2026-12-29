@@ -126,7 +126,7 @@ Values change with surface, theme, and contrast, so use names, never copied hex.
 | --- | --- |
 ${DOC_ROLES.map(([role, job]) => `| \`${toKebab(role)}\` | ${job} |`).join('\n')}
 
-With \`shadcn.css\`, \`--accent\` is the menu hover fill and \`--kf-accent\` is the blue.
+With \`shadcn.css\`, \`--accent\` is the menu hover fill and \`--kf-accent\` is the accent color.
 
 ## Scales
 

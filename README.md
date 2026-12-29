@@ -58,7 +58,7 @@ Declare the layer order first, so utilities override Kurofoam without `!importan
 @import "@greglum/kurofoam/shadcn.css";
 ```
 
-In `shadcn.css`, `--accent` is the menu hover fill. Kurofoam's blue stays on `--kf-accent`.
+In `shadcn.css`, `--accent` is the menu hover fill. Kurofoam's accent (teal in the editorial style) stays on `--kf-accent`.
 
 ### SwiftUI (macOS 15+ and iOS 18+)
 

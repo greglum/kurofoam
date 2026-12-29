@@ -28,7 +28,7 @@ Opt in with `data-style="editorial"` on `html` and [web/editorial.css](web/edito
 ## Colors
 
 - **Teal (`primary`):** the primary action, the active selection, and focus (`ring`).
-- **Ocean blue (`accent`):** links, secondary emphasis, and calendar blocks. With `shadcn.css` loaded, `--accent` is retargeted to the menu hover fill (`--muted`) and `--kf-accent` keeps the blue.
+- **Ocean blue (`accent`):** links, secondary emphasis, and calendar blocks. With `shadcn.css` loaded, `--accent` is retargeted to the menu hover fill (`--muted`) and `--kf-accent` keeps the accent (teal in the editorial style).
 - **Green (`success`):** passed or verified.
 - **Amber (`warning`):** late items, overruns, and cautions.
 - **Red (`danger`):** failures, destructive actions, and live recording.
@@ -127,7 +127,7 @@ The scale runs from `xs` (12px) to `display` (44px). [Shelfwake Title](font/READ
 | Tile (`--kf-tile-radius`) | 12px | 8px |
 | Control | 8px | 8px |
 
-Editorial cards may use 28px. Pills are for badges and filters. The editorial style uses 8px cards and one pill action.
+Feature cards may use 28px (`--kf-radius-editorial`); the editorial style uses 8px. Pills are for badges, filters, and its one action.
 
 ## Motion & Micro-interaction
 

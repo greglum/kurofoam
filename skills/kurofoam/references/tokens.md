@@ -45,7 +45,7 @@ Values change with surface, theme, and contrast, so use names, never copied hex.
 | `chart4` | Categorical series 4, violet |
 | `chart5` | Categorical series 5, clay |
 
-With `shadcn.css`, `--accent` is the menu hover fill and `--kf-accent` is the blue.
+With `shadcn.css`, `--accent` is the menu hover fill and `--kf-accent` is the accent color.
 
 ## Scales
 

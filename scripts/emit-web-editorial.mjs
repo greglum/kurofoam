@@ -1,4 +1,4 @@
-import { EDITORIAL_ACCENTS, EDITORIAL_ROLES, toKebab } from './lib/model.mjs'
+import { EDITORIAL_ACCENTS, EDITORIAL_ROLES, solveFluidTracking, toKebab } from './lib/model.mjs'
 
 // Opt-in editorial style: fluid type tokens on :root, plus ground, ink, and action roles under data-style="editorial".
 const round = (n) => Number(n.toFixed(4))
@@ -11,14 +11,11 @@ function fluidSize({ minPx, maxPx }, { min, max }) {
   return `clamp(${rem(minPx)},${rem(minPx - slope * min)} + ${round(slope * 100)}vw,${rem(maxPx)})`
 }
 
-// Tracking tightens as the type grows. Solve X em + Y vw so it hits each end, then clamp in em.
-function fluidTracking({ minPx, maxPx, trackingAtMinEm: a, trackingAtMaxEm: b }, { min, max }) {
-  const [b1, b2] = [min / 100, max / 100]
-  const det = minPx * b2 - maxPx * b1
-  const x = (a * minPx * b2 - b * maxPx * b1) / det
-  const y = (minPx * b * maxPx - maxPx * a * minPx) / det
-  const [lo, hi] = [Math.min(a, b), Math.max(a, b)]
-  return `clamp(${round(lo)}em,${round(x)}em ${y < 0 ? '-' : '+'} ${round(Math.abs(y))}vw,${round(hi)}em)`
+// Tracking tightens as the type grows: X em + Y vw from the shared solver, clamped in em.
+function fluidTracking(spec, viewport) {
+  const { x, y } = solveFluidTracking(spec, viewport)
+  const { trackingAtMinEm: a, trackingAtMaxEm: b } = spec
+  return `clamp(${round(Math.min(a, b))}em,${round(x)}em ${y < 0 ? '-' : '+'} ${round(Math.abs(y))}vw,${round(Math.max(a, b))}em)`
 }
 
 function buildEditorialScaleVars(source) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { VISION_TYPES, contrastRatio, parseCssRgbColor, parseCssShadowList, perceivedDistance } from './color.mjs'
-import { CHART_ROLES, EDITORIAL_ROLES, MODES, ROLES, SURFACES, assertExactKeys, editorialPalette } from './model.mjs'
+import { CHART_ROLES, EDITORIAL_ROLES, MODES, ROLES, SURFACES, assertExactKeys, editorialPalette, solveFluidTracking } from './model.mjs'
 
 const GROUNDS = ['background', 'panel', 'surface', 'muted', 'elevated']
 const INK_ROLES = [
@@ -194,8 +194,7 @@ export function validateSource(source) {
   assertExactKeys(Object.keys(source), Object.keys(SOURCE_SHAPE), 'Token source')
 
   // Size growing in proportion to the viewport leaves the em + vw tracking equation without a solution.
-  const { display, viewportPx } = source.editorial
-  assert.ok(display.minPx * viewportPx.max !== display.maxPx * viewportPx.min, 'editorial.display must not scale in proportion to viewportPx')
+  assert.ok(solveFluidTracking(source.editorial.display, source.editorial.viewportPx), 'editorial.display must not scale in proportion to viewportPx')
 
   for (const surfaceName of SURFACES) {
     for (const { key: mode, isHighContrast } of MODES) {
