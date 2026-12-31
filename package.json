@@ -86,6 +86,6 @@
     "verify": "./scripts/verify.sh"
   },
   "devDependencies": {
-    "typescript": "5.8.3"
+    "typescript": "7.1.2"
   }
 }
